@@ -1,5 +1,13 @@
 # Changelog
 
+## Not yet in a version
+
+The repository is now a collection, `synthetic-interposer-pdks`. Interposer X is its first kit and
+keeps its files where they were; its description moved from `README.md` to `INTERPOSER_X.md`. No layer,
+rule or value changed.
+
+The versions below are versions of Interposer X.
+
 ## 0.2.0
 
 The routing descriptor now names the metals to route on, M1 to TM

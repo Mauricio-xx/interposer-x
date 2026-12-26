@@ -1,120 +1,43 @@
-# Interposer X
+# Synthetic interposer PDKs
 
-Interposer X is an open design kit for a silicon interposer that does not exist. Its process,
-"process X", is fictional: its layers, dimensions and limits were chosen for this example. It
-describes no real process, and nothing drawn with it can be fabricated. It is a personal
-demonstrator of its author, not a product or an offer of IHP.
+A collection of open design kits (PDKs) for interposers that do not exist. Every kit here is
+invented: its process is fictional, its layers, dimensions and limits were chosen for the kit, and
+nothing drawn with it can be fabricated. None of them describes the process of a foundry. The
+collection is a personal project of its author, not a product or an offer of IHP.
 
 ## Why it exists
 
-An assembly design kit (ADK) holds the rules for placing several dies on one interposer. Such rules
-should work for more than one interposer. With a single interposer at hand, nobody can tell whether
-they do.
+A design flow for chiplets has to work with more than one kind of interposer. Design kits of real
+interposers are few, and most cannot be shared. An invented kit can be shared freely, and it can be
+made to have exactly the feature a tool must learn to handle.
 
-Interposer X is a second technology to test this with. It has its own layers, stack, rules, DRC deck
-and cells, in the same open file formats as [OpenIntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2),
-the public design kit of a real interposer. A tool with the layer names, layer numbers or limits of
-one interposer built in fails here or gives a wrong result, and so the assumption can be found.
+The kits here are for:
 
-It is useful for:
+- testing whether a tool reads an interposer technology from its files, or has one built in;
+- developing support for a kind of interposer before a real kit of that kind is at hand;
+- examples and teaching.
 
-- checking that the assembly rules of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) run
-  on another interposer without a change to the ADK;
-- finding places where a design tool depends on one technology;
-- seeing, in a small example, which files describe an interposer technology to a design flow;
-- teaching, where a small kit that can be shared freely is needed.
+A result obtained with one of these kits says something about the tools, and nothing about
+manufacturing. Do not take a value from here as a reference for a real design.
 
-## What it does not show
+## The kits
 
-- It is not a second real process. A check that passes here says something about the tools,
-  and nothing about manufacturing.
-- The package is not made of data only. The DRC decks, the ADK adapters and the cell library are
-  scripts; the layers, limits, stack and routing description are data.
-- Of a chiplet design flow, only the assembly rules were run on it. The tests also run the DRC deck
-  of this repository and a check of the package files. They do not place, route or export a design.
-- Like OpenIntM4TM2 it has four routing metals, so it does not show whether a tool works with another
-  number of layers.
-- Its values are plausible, not optimized or measured. Some are the same as in public design kits,
-  for example the 10 um of metal around a bump opening and the 50 um from a bump to the seal ring. Do
-  not use them as a reference for a real design.
-- It has metals, vias, pads, bump sites and a seal ring: no devices, no through-silicon vias and no
-  backside processing.
+| Kit | What it is | Read |
+| --- | --- | --- |
+| Interposer X | A passive silicon interposer with four metals on one face and no through vias | [INTERPOSER_X.md](INTERPOSER_X.md) |
 
-The whole definition is [docs/technology.md](docs/technology.md). The tests compare its tables of
-rules, vias, current limits, film heights and bump values with the files that use them, and those
-files with each other.
+Interposer X is the first kit of the collection and, today, the only one. Its files are at the top of
+this repository, and [INTERPOSER_X.md](INTERPOSER_X.md) says what each one holds, how to install it
+and how to run its checks.
 
-## Contents
+## Versions
 
-| Path | What it holds |
-| --- | --- |
-| `libs.tech/adk/technology.json` | Technology manifest, the entry point of the package |
-| `libs.tech/adk/routing/` | Routing descriptor: metals, vias, GDS layer map, attachment |
-| `libs.tech/adk/em_limits.json` | Electromigration current limits per metal and via |
-| `libs.tech/interposer_x_stack.json` | Physical stack: substrate, metals, dielectric, passivation |
-| `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the DRC deck with its runner |
-| `libs.tech/klayout/python/interposer_x_pycells/` | `InterposerX` cell library: bondpad, bumppad, sealring |
-| `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
-| `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
-| `interconnect/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
-| `adk/` | Assembly DRC adapters `interposer_x` and `x_sbump`, and their registry |
-| `tests/` | The pytest suite |
+The tags `v0.1.0` and `v0.2.0` are versions of Interposer X. [CHANGELOG.md](CHANGELOG.md) says what
+changed. To use a kit in a test, name a tag or a commit, so that the result can be repeated.
 
-## Installation
-
-You need Python 3.11 or newer and [KLayout](https://www.klayout.de) 0.30 or newer, with its `klayout`
-program on `PATH` (the pip package alone does not bring it). From a clone of this repository:
-
-```
-python3 -m venv .venv
-. .venv/bin/activate
-pip install "klayout>=0.30" pytest jsonschema pyyaml
-pip install "git+https://github.com/IHP-GmbH/chiplet-system-spec@v2026.12.1#subdirectory=reference/python"
-```
-
-The last line installs `chiplet_format_io`, whose technology package validator the tests run.
-Without it that test is skipped.
-
-## Running the DRC
-
-Draw a layout that breaks no rule, and check it:
-
-```
-PYTHONPATH=tests python -c "import layouts; layouts.clean().write('clean.gds')"
-python libs.tech/klayout/tech/drc/run_drc.py --path clean.gds
-```
-
-The runner calls `klayout` in batch mode. It exits 0 on a clean layout, 1 with violations and 2 when
-KLayout cannot run.
-
-## Tests
-
-```
-pytest
-```
-
-The tests isolate KLayout from any user configuration, so the cells and decks under test are always
-the ones in this tree.
-
-The tests marked `adk` run the assembly rules of the ADK on small two-die layouts that the tests
-draw: one good, and one for each of three faults (dies too close, bumps too close, a bump across a
-die edge). They need a copy of the ADK and are skipped without one:
-
-```
-git clone --branch v2026.12.1 https://github.com/IHP-GmbH/IHP-Open-ADK ../IHP-Open-ADK
-ADK_ROOT=../IHP-Open-ADK pytest -m adk
-```
-
-The same layouts also go through the DRC deck of Interposer X. It finds only the bumps that are too
-close: it checks the interposer alone and knows no dies.
-
-The tests name this repository's adapters through `ADK_REGISTRY_DIR`, so the ADK itself stays as it
-is. Its rule for the distance from a die to a wire-bond pad (ASM.g) is not checked here, because the
-adapter of Interposer X does not declare wire-bond pads.
+This repository was called `interposer-x` when those versions were made. The old address leads here.
 
 ## Licence
 
-Copyright 2026 The Interposer X Authors.
-
-Apache-2.0, see [LICENSE](LICENSE). It covers every file, also those that cannot hold a licence line.
-Parts adapted from other projects are listed in [NOTICE](NOTICE).
+Apache-2.0, see [LICENSE](LICENSE). Parts adapted from other projects are listed in
+[NOTICE](NOTICE).

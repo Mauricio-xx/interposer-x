@@ -12,7 +12,7 @@ import pytest
 
 technology_package = pytest.importorskip(
     "chiplet_format_io.technology_package",
-    reason="chiplet_format_io is not installed: see Installation in README.md")
+    reason="chiplet_format_io is not installed: see Installation in INTERPOSER_X.md")
 
 from conftest import ROOT
 
