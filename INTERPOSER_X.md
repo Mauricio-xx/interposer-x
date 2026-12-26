@@ -32,8 +32,9 @@ It is useful for:
   scripts; the layers, limits, stack and routing description are data.
 - Of a chiplet design flow, only the assembly rules were run on it. The tests also run the DRC deck
   of this repository and a check of the package files. They do not place, route or export a design.
-- Like OpenIntM4TM2 it has four routing metals, so it does not show whether a tool works with another
-  number of layers.
+- It is the same kind of interposer as OpenIntM4TM2: silicon, with four aluminium metals on one face
+  and no through vias. It does not show whether a tool works with another number of layers, another
+  substrate, or wiring on both faces.
 - Its values are plausible, not optimized or measured. Some are the same as in public design kits,
   for example the 10 um of metal around a bump opening and the 50 um from a bump to the seal ring. Do
   not use them as a reference for a real design.
