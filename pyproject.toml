@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "interposer-x"
+version = "0.1.0"
+description = "Interposer X, an open PDK for the passive silicon interposer of a fictional process X (illustrative, not fabricable, not an IHP product)"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+test = ["pytest", "klayout>=0.30", "jsonschema", "pyyaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-rs"
+markers = [
+    "adk: needs an ADK checkout, named by ADK_ROOT",
+]

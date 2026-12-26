@@ -1,0 +1,136 @@
+{
+  "schema": "technology-package",
+  "schema_version": "1.0",
+  "id": "interposer_x",
+  "roles": [
+    "carrier"
+  ],
+  "revision": "0.1.0",
+  "description": "Interposer X, the passive silicon interposer of the fictional process X. Illustrative only: it describes no real process and cannot be fabricated.",
+  "dbu_um": 0.001,
+  "manufacturing_grid_um": 0.005,
+  "layer_properties": {
+    "lyp": "libs.tech/klayout/tech/interposer_x.lyp",
+    "lyt": "libs.tech/klayout/tech/interposer_x.lyt"
+  },
+  "routing": {
+    "accepted": {
+      "major": 1,
+      "min_minor": 3
+    },
+    "default_variant": "base",
+    "variants": {
+      "base": {
+        "path": "libs.tech/adk/routing/interposer_x.routing_tech.json",
+        "sha256": "dfd820fce1f6bcd6562d50af65b30f20e0a5467832e607e493dfd1eba4eab51e"
+      }
+    }
+  },
+  "stack": {
+    "path": "libs.tech/interposer_x_stack.json"
+  },
+  "attach": {
+    "side": "top",
+    "methods": [
+      "x_sbump"
+    ]
+  },
+  "external": {
+    "wire_bond": {
+      "pad_layer": "TM",
+      "opening_layer": "PadOpen"
+    }
+  },
+  "occupied_pairs": {
+    "state": "measured",
+    "pairs": [
+      [
+        110,
+        0
+      ],
+      [
+        110,
+        2
+      ],
+      [
+        111,
+        0
+      ],
+      [
+        112,
+        0
+      ],
+      [
+        112,
+        2
+      ],
+      [
+        113,
+        0
+      ],
+      [
+        114,
+        0
+      ],
+      [
+        114,
+        2
+      ],
+      [
+        115,
+        0
+      ],
+      [
+        116,
+        0
+      ],
+      [
+        116,
+        2
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        121,
+        0
+      ],
+      [
+        122,
+        0
+      ],
+      [
+        123,
+        0
+      ],
+      [
+        125,
+        0
+      ]
+    ],
+    "measured_by": "tests/test_manifest.py::test_occupied_pairs_are_the_measured_ones"
+  },
+  "drc": {
+    "main_deck": "libs.tech/klayout/tech/drc/interposer_x.drc",
+    "deck_folder": "libs.tech/klayout/tech/drc/rule_decks",
+    "runner": "libs.tech/klayout/tech/drc/run_drc.py"
+  },
+  "fill": "none",
+  "seal_ring": {
+    "library": "InterposerX",
+    "cell": "sealring"
+  },
+  "pcells": {
+    "library": "InterposerX",
+    "bondpad": "bondpad"
+  },
+  "kicad_template": {
+    "board": "libs.tech/kicad/interposer_x.kicad_pcb",
+    "project": "libs.tech/kicad/interposer_x.kicad_pro",
+    "rules": "libs.tech/kicad/interposer_x.kicad_dru"
+  },
+  "em_limits": {
+    "path": "libs.tech/adk/em_limits.json"
+  }
+}

@@ -1,0 +1,260 @@
+# SPDX-License-Identifier: Apache-2.0
+# Parts adapted from OpenIntM4TM2,
+# libs.tech/klayout/intm4tm2_tests/test_technology_manifest.py,
+# Copyright 2026 IHP PDK Authors, Apache-2.0; modified for Interposer X.
+"""The technology manifest, libs.tech/adk/technology.json, against the tree it
+describes, and the copies of each process fact against their one source.
+
+Every fact the manifest states is proved here from the file that owns it: the
+member paths exist, the routing descriptor is the bytes the manifest binds, the
+occupied pairs are recomputed from the layer sheet, the decks and the
+descriptor, and the numbers the adapters, the interconnect registry, the
+cells and the decks repeat are the same numbers.
+"""
+
+import hashlib
+import json
+import re
+import tomllib
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from conftest import ROOT
+
+ADK = ROOT / "libs.tech/adk"
+TECH = ROOT / "libs.tech/klayout/tech"
+MANIFEST = ADK / "technology.json"
+REGISTRY = ROOT / "interconnect/interconnect_methods.json"
+PYCELLS = ROOT / "libs.tech/klayout/python/interposer_x_pycells/__init__.py"
+RULE_VALUES = ROOT / "libs.tech/klayout/tech/drc/rule_decks/x_sbump_rules.json"
+DECK_READ = re.compile(r"\b(?:input|polygons)\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)")
+
+# Every manifest key holding a path of this tree.
+PATH_KEYS = [
+    ("layer_properties", "lyp"), ("layer_properties", "lyt"), ("stack", "path"),
+    ("drc", "main_deck"), ("drc", "deck_folder"), ("drc", "runner"),
+    ("kicad_template", "board"), ("kicad_template", "project"), ("kicad_template", "rules"),
+    ("em_limits", "path"),
+]
+
+
+def _json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _manifest():
+    return _json(MANIFEST)
+
+
+def _descriptor():
+    return _json(ROOT / _manifest()["routing"]["variants"]["base"]["path"])
+
+
+def _sheet():
+    """(name, purpose, layer, datatype) rows of the layer sheet."""
+    rows = []
+    for line in (TECH / "interposer_x_layers.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            name, purpose, layer, datatype = line.split()
+            rows.append((name, purpose, int(layer), int(datatype)))
+    return rows
+
+
+def _sheet_pairs():
+    return {(layer, datatype) for _, _, layer, datatype in _sheet()}
+
+
+def _lyp():
+    root = ET.parse(TECH / "interposer_x.lyp").getroot()
+    return {(p.findtext("name"), p.findtext("source")) for p in root.iter("properties")}
+
+
+def _deck_pairs():
+    pairs = set()
+    decks = [ROOT / "adk/interposer/interposer_x.drc", *sorted((TECH / "drc").rglob("*.drc"))]
+    for deck in decks:
+        for line in deck.read_text(encoding="utf-8").splitlines():
+            pairs |= {(int(n), int(d)) for n, d in DECK_READ.findall(line.split("#", 1)[0])}
+    return pairs
+
+
+def _pair(text):
+    layer, datatype = text.split("/")
+    return int(layer), int(datatype)
+
+
+def _descriptor_pairs():
+    descriptor = _descriptor()
+    pairs = {_pair(p) for purposes in descriptor["gds_layermap"].values() for p in purposes.values()}
+    pairs |= {(s["gds_layer"], s["gds_datatype"]) for s in descriptor["routing_layers"] + descriptor["vias"]}
+    return pairs | {_pair(p) for p in descriptor["attachment"]["ubm_opening_layers"]}
+
+
+def _version():
+    return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+
+
+def _method():
+    registry = _json(REGISTRY)
+    return registry["methods"]["x_sbump"], registry["fab_anchors"]["x_sbump_anchor"]
+
+
+def _ruby_numbers(path, name):
+    """`<name>['KEY'] = NUMBER` assignments of an adapter."""
+    text = path.read_text(encoding="utf-8")
+    return {key: float(value) for key, value in
+            re.findall(rf"{name}\['(\w+)'\]\s*=\s*([0-9.]+)", text)}
+
+
+def _deck_constant(name):
+    text = (TECH / "drc/rule_decks/pad.drc").read_text(encoding="utf-8")
+    return float(re.search(rf"^{name}\s*=\s*([0-9.]+)", text, re.M).group(1))
+
+
+# The manifest and its tree
+
+def test_every_member_path_names_a_file_of_the_tree():
+    manifest = _manifest()
+    paths = [manifest[a][b] for a, b in PATH_KEYS] + [_descriptor()["fab"]["layer_set"]]
+    paths.append(manifest["occupied_pairs"]["measured_by"].split("::")[0])
+    assert [p for p in paths if not (ROOT / p).exists()] == []
+
+
+def test_the_routing_variant_is_the_bytes_the_manifest_binds():
+    variant = _manifest()["routing"]["variants"]["base"]
+    assert hashlib.sha256((ROOT / variant["path"]).read_bytes()).hexdigest() == variant["sha256"]
+
+
+def test_the_scans_find_the_layers_they_must():
+    # An empty scan would pass the subset checks below.
+    assert {(110, 0), (116, 0), (120, 0), (121, 0), (122, 0)} <= _deck_pairs()
+    assert {(110, 2), (115, 0)} <= _descriptor_pairs()
+
+
+def test_occupied_pairs_are_the_measured_ones():
+    sheet, decks, descriptor = _sheet_pairs(), _deck_pairs(), _descriptor_pairs()
+    assert decks - sheet == set()
+    assert descriptor - sheet == set()
+    pairs = _manifest()["occupied_pairs"]
+    assert pairs["measured_by"] == f"tests/{Path(__file__).name}::test_occupied_pairs_are_the_measured_ones"
+    assert [tuple(p) for p in pairs["pairs"]] == sorted(sheet | decks | descriptor)
+
+
+def test_the_revision_is_the_version_and_the_newest_changelog_row():
+    assert _manifest()["revision"] == _descriptor()["identity"]["version"] == _version()
+    rows = re.findall(r"^## (\d+\.\d+\.\d+)\b", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    assert rows[0] == _version()
+
+
+def test_the_database_unit_and_grid_are_the_technologys():
+    lyt = (TECH / "interposer_x.lyt").read_text(encoding="utf-8")
+    grid = re.search(r"^GRID\s*=\s*([0-9.]+)", (TECH / "drc/rule_decks/layers.drc").read_text(), re.M)
+    for owner in (_manifest(), _descriptor()["identity"]):
+        assert owner["dbu_um"] == float(re.search(r"<dbu>([^<]+)</dbu>", lyt).group(1))
+        assert owner["manufacturing_grid_um"] == float(grid.group(1))
+
+
+def test_the_wire_bond_layers_are_on_the_sheet():
+    wire_bond = _manifest()["external"]["wire_bond"]
+    assert {wire_bond["pad_layer"], wire_bond["opening_layer"]} <= {name for name, *_ in _sheet()}
+
+
+def test_the_seal_ring_and_pad_cells_are_the_librarys():
+    source = PYCELLS.read_text(encoding="utf-8")
+    library = re.search(r'^LIBRARY = "([^"]+)"', source, re.M).group(1)
+    cells = set(re.findall(r'register_pcell\("([^"]+)"', source))
+    manifest = _manifest()
+    assert manifest["seal_ring"]["library"] == manifest["pcells"]["library"] == library
+    assert {manifest["seal_ring"]["cell"], manifest["pcells"]["bondpad"]} <= cells
+
+
+def test_the_attach_methods_are_the_registrys_for_this_carrier():
+    registry = _json(REGISTRY)
+    ours = {name for name, anchor in registry["fab_anchors"].items()
+            if anchor["adk_attachment_adapter"] == _manifest()["id"]}
+    methods = sorted(name for name, method in registry["methods"].items() if method["fab_anchor"] in ours)
+    assert methods and _manifest()["attach"]["methods"] == methods
+
+
+def test_every_attach_method_names_the_dies_it_mounts():
+    # A method that states no die process mounts no die: absence never means any process.
+    for name, method in _json(REGISTRY)["methods"].items():
+        processes = method.get("die_processes")
+        assert processes, f"{name} states no die process"
+        assert len(set(processes)) == len(processes) and all(processes), name
+
+
+# One source per fact
+
+def test_the_lyp_is_the_layer_sheet():
+    assert _lyp() == {(f"{name}.{purpose}", f"{layer}/{datatype}") for name, purpose, layer, datatype in _sheet()}
+
+
+def test_the_descriptor_layers_are_the_sheets():
+    sheet = {(name, purpose): (layer, datatype) for name, purpose, layer, datatype in _sheet()}
+    descriptor = _descriptor()
+    for shape in descriptor["routing_layers"] + descriptor["vias"]:
+        assert sheet[(shape["emitter_name"], "drawing")] == (shape["gds_layer"], shape["gds_datatype"])
+    for name, purposes in descriptor["gds_layermap"].items():
+        for purpose, pair in purposes.items():
+            assert sheet[(name, {"NET": "drawing", "VIA": "drawing", "PIN": "pin"}[purpose])] == _pair(pair)
+
+
+def test_the_stack_metals_are_the_descriptors():
+    stack = _json(ROOT / _manifest()["stack"]["path"])
+    metals = [m["name"] for m in stack["beol"]["metals"]]
+    assert metals == [layer["emitter_name"] for layer in _descriptor()["routing_layers"]]
+    assert stack["beol"]["attachment_surface_z_um"] == stack["beol"]["metals"][-1]["zmax_um"]
+
+
+def test_the_em_limits_name_every_layer_and_via():
+    limits = _json(ROOT / _manifest()["em_limits"]["path"])
+    descriptor = _descriptor()
+    assert set(limits["layers"]) == {layer["emitter_name"] for layer in descriptor["routing_layers"]}
+    assert set(limits["vias"]) == {via["emitter_name"] for via in descriptor["vias"]}
+
+
+def test_the_kicad_template_is_the_one_the_tool_writes():
+    import runpy
+    tool = runpy.run_path(str(ROOT / "tools/kicad_template.py"))
+    assert tool["main"](["--check"]) == 0
+
+
+def test_the_bump_site_layers_agree():
+    _, anchor = _method()
+    site = {_pair(pair) for pair in anchor["layers"].values()}
+    assert site == {_pair(pair) for pair in _descriptor()["attachment"]["ubm_opening_layers"]}
+    adapter = (ROOT / "adk/interposer/interposer_x.drc").read_text(encoding="utf-8")
+    assert {(int(n), int(d)) for n, d in DECK_READ.findall(adapter)} == site
+
+
+def test_the_bump_numbers_agree():
+    method, _ = _method()
+    adapter = _ruby_numbers(ROOT / "adk/interconnect/x_sbump.drc", "interconnect_rules")
+    assert adapter == {**method["pitch_rules"], "IXN_pad_size": method["fab_params"]["passiv_opening_um"]}
+    assert _deck_constant("TM_ENCLOSURE_OF_OPENING") == method["fab_params"]["tm2_enclosure_um"]
+    assert _deck_constant("UBM_ENCLOSURE_OF_OPENING") == method["fab_params"]["ubm_enclosure_um"]
+    assert _deck_constant("BUMP_SITE_SPACE") == method["pitch_rules"]["IXN_spacing"]
+    assert _deck_constant("BUMP_OPENING") == method["fab_params"]["passiv_opening_um"]
+    assert _deck_constant("BUMP_SEAL_SPACE") == _json(RULE_VALUES)["rules"]["Xbump_d"]
+    source = PYCELLS.read_text(encoding="utf-8")
+    for name, value in (("BUMP_OPENING", method["fab_params"]["passiv_opening_um"]),
+                        ("TM_ENCLOSURE_OF_OPENING", method["fab_params"]["tm2_enclosure_um"]),
+                        ("UBM_ENCLOSURE_OF_OPENING", method["fab_params"]["ubm_enclosure_um"])):
+        assert float(re.search(rf"^{name} = ([0-9.]+)", source, re.M).group(1)) == value, name
+
+
+def test_the_bump_stack_is_the_stackup_fragments():
+    method, _ = _method()
+    fragment = (ROOT / method["stackup_fragment"]).read_text(encoding="utf-8")
+    (layer,) = method["connection_stack"]["layers"]
+    assert float(re.search(r"height:\s*([0-9.]+)", fragment).group(1)) == layer["height"]
+    entry = _json(REGISTRY)["layer_registry"][layer["name"]]
+    assert f"index: {entry['gds_layer']}" in fragment and f"type: {entry['gds_datatype']}" in fragment
+
+
+def test_the_adk_registry_names_both_adapters():
+    registry = _json(ROOT / "adk/registry.json")
+    method, anchor = _method()
+    assert set(registry["adapters"]) == {anchor["adk_attachment_adapter"], method["adapter"]}
+    assert all((ROOT / "adk" / path).is_file() for path in registry["adapters"].values())

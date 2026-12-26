@@ -1,0 +1,7 @@
+{
+  "description": "Rule values of the x_sbump bump site of Interposer X (fictional process X) that the interconnect method registry does not carry. Xbump_d is the edge-to-edge space from the opening of a bump site to the seal ring, checked by PAD.g of the DRC deck. The opening, the enclosures, the space and the pitch are the method's fab_params and pitch_rules.",
+  "version": "1.0",
+  "rules": {
+    "Xbump_d": 50.0
+  }
+}

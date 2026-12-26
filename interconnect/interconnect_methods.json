@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "pdk": "interposer_x",
+  "description": "Interconnect method registry of the fictional process X, illustrative only. One method, x_sbump, a solder bump on a UBM pad of Interposer X. Same format as the registry of IHP-Interconnect-IntM4TM2.",
+  "default_method": "x_sbump",
+  "default_connection_library": [
+    "x_sbump"
+  ],
+  "layer_registry": {
+    "XSolderBall": {
+      "gds_layer": 530,
+      "gds_datatype": 36,
+      "material": "XSolder",
+      "purpose": "process X solder ball (3D aux, fictional)"
+    }
+  },
+  "fab_anchors": {
+    "x_sbump_anchor": {
+      "description": "Interposer X bump site: PadOpen and UBM overlap on TM (fabricated by the interposer, fictional)",
+      "interposer_pdk": "interposer-x",
+      "adk_attachment_adapter": "interposer_x",
+      "layers": {
+        "passiv": "120/0",
+        "ubm": "121/0"
+      }
+    }
+  },
+  "methods": {
+    "x_sbump": {
+      "description": "Process X solder bump, 90 um ball on a 75 um opening (fictional)",
+      "vendor": "process X (fictional)",
+      "fab_anchor": "x_sbump_anchor",
+      "die_processes": ["sg13g2"],
+      "body_diameter_um": 90,
+      "layers_3d": [
+        "XSolderBall"
+      ],
+      "connection_stack": {
+        "layers": [
+          {
+            "name": "XSolderBall",
+            "material": "XSolder",
+            "height": 70.0,
+            "diameter": 90.0
+          }
+        ]
+      },
+      "fab_params": {
+        "passiv_opening_um": 75.0,
+        "tm2_enclosure_um": 10.0,
+        "ubm_enclosure_um": 5.0
+      },
+      "pitch_rules": {
+        "IXN_spacing": 75.0,
+        "IXN_pitch": 150.0
+      },
+      "adapter": "x_sbump",
+      "stackup_fragment": "libs.tech/chiplet_studio/stackup_fragments/x_sbump.stackup.yaml"
+    }
+  }
+}

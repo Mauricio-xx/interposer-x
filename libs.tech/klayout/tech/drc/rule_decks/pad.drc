@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Pads. A PadOpen opening sits on TM; with UBM over it, it is a bump site of
+# the process X solder bump, otherwise a wire-bond pad.
+
+TM_ENCLOSURE_OF_OPENING = 10.0
+UBM_ENCLOSURE_OF_OPENING = 5.0
+BUMP_OPENING = 75.0
+# Bump pitch 150 um over a 75 um opening, checked as an edge-to-edge space
+# between bump sites of 150 - 75 um. Overlapping sites merge into one shape
+# that is not a 75 um square, so PAD.e catches them.
+BUMP_SITE_SPACE = 75.0
+# Bump site (the opening) to seal ring, edge to edge. A tool that draws the pads under the bumps reads the same
+# value from x_sbump_rules.json (Xbump_d).
+BUMP_SEAL_SPACE = 50.0
+
+bump_site = pad_open.and(ubm)
+pad_open.sized(TM_ENCLOSURE_OF_OPENING.um).not(tm)
+        .output("PAD.a", "PAD.a : Min. TM enclosure of PadOpen is #{TM_ENCLOSURE_OF_OPENING} um")
+ubm.not_interacting(pad_open)
+   .output("PAD.b", "PAD.b : UBM is drawn only over a PadOpen opening")
+pad_open.interacting(ubm).sized(UBM_ENCLOSURE_OF_OPENING.um).xor(ubm.interacting(pad_open))
+        .output("PAD.c", "PAD.c : UBM is PadOpen grown by #{UBM_ENCLOSURE_OF_OPENING} um")
+bump_site.space(BUMP_SITE_SPACE.um)
+         .output("PAD.d", "PAD.d : Min. bump site space is #{BUMP_SITE_SPACE} um")
+(bump_site.non_squares + bump_site.squares.without_bbox_width(BUMP_OPENING.um))
+         .output("PAD.e", "PAD.e : A bump site is a #{BUMP_OPENING} um square")
+pad_open.non_squares
+        .output("PAD.f", "PAD.f : A PadOpen opening is square")
+# separation sees only edges that face each other, so a site on the ring is
+# caught by the interaction.
+(bump_site.separation(sealring, BUMP_SEAL_SPACE.um, euclidian).polygons + bump_site.interacting(sealring))
+         .output("PAD.g", "PAD.g : Min. bump site space to the seal ring is #{BUMP_SEAL_SPACE} um")

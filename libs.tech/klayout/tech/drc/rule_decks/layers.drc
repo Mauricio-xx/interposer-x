@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Interposer X layers, as in libs.tech/klayout/tech/interposer_x_layers.txt.
+
+m1       = input(110, 0)
+v1       = input(111, 0)
+m2       = input(112, 0)
+v2       = input(113, 0)
+m3       = input(114, 0)
+tv       = input(115, 0)
+tm       = input(116, 0)
+pad_open = input(120, 0)
+ubm      = input(121, 0)
+outline  = input(122, 0)
+sealring = input(123, 0)
+m1_pin   = input(110, 2)
+m2_pin   = input(112, 2)
+m3_pin   = input(114, 2)
+tm_pin   = input(116, 2)
+
+# Every polygon layer, for the outline and grid rules. Text (125/0) carries
+# labels only and is not checked.
+DRAWN = [m1, v1, m2, v2, m3, tv, tm, pad_open, ubm, sealring, m1_pin, m2_pin, m3_pin, tm_pin]
+
+# Manufacturing grid, in um.
+GRID = 0.005

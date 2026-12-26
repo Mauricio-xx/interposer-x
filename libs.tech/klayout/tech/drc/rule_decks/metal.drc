@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Routing metals: minimum width (.a), minimum space (.b) and maximum width (.c).
+# A shape is wider than the maximum where it survives shrinking by half of it.
+
+[
+  [m1, "M1", 1.0, 1.0, 30.0],
+  [m2, "M2", 1.0, 1.0, 30.0],
+  [m3, "M3", 1.5, 1.5, 30.0],
+  [tm, "TM", 4.0, 4.0, 100.0],
+].each do |layer, name, width, space, max_width|
+  layer.width(width.um).output("#{name}.a", "#{name}.a : Min. #{name} width is #{width} um")
+  layer.space(space.um).output("#{name}.b", "#{name}.b : Min. #{name} space is #{space} um")
+  layer.sized(-(max_width / 2).um).sized((max_width / 2).um)
+       .output("#{name}.c", "#{name}.c : Max. #{name} width is #{max_width} um")
+end

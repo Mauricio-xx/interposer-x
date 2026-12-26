@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "note": "Physical stack of Interposer X, in um, z = 0 at the substrate top. Process X is fictional: the dimensions were chosen for this example, the material constants are textbook values. The body thickness is the sum of substrate.thickness_um and beol.attachment_surface_z_um.",
+  "substrate": {
+    "material": "Si",
+    "epsilon_r": 11.9,
+    "loss_tangent": 0.0,
+    "thickness_um": 300.0,
+    "source": "chosen for the fictional process X"
+  },
+  "beol": {
+    "attachment_surface_z_um": 8.6,
+    "attachment_surface_note": "The bumps stand on the top of TM, so this is the zmax_um of TM.",
+    "dielectric": {
+      "material": "SiO2",
+      "epsilon_r": 4.0,
+      "loss_tangent": 0.0
+    },
+    "metals_note": "M1 is the lowest metal, TM the highest. Oxide fills the space below M1 and between the metals.",
+    "metals": [
+      {
+        "name": "M1",
+        "zmin_um": 1.0,
+        "zmax_um": 1.6
+      },
+      {
+        "name": "M2",
+        "zmin_um": 2.4,
+        "zmax_um": 3.0
+      },
+      {
+        "name": "M3",
+        "zmin_um": 3.8,
+        "zmax_um": 4.6
+      },
+      {
+        "name": "TM",
+        "zmin_um": 5.6,
+        "zmax_um": 8.6
+      }
+    ],
+    "passivation_note": "The films that cover TM, lowest first, stacked without gaps. PadOpen marks where they are open over a pad.",
+    "passivation": [
+      {
+        "name": "oxide",
+        "material": "SiO2",
+        "epsilon_r": 4.0,
+        "loss_tangent": 0.0,
+        "thickness_um": 0.5
+      },
+      {
+        "name": "nitride",
+        "material": "SiN",
+        "epsilon_r": 7.0,
+        "loss_tangent": 0.0,
+        "thickness_um": 0.7
+      }
+    ],
+    "passivation_source": "chosen for the fictional process X"
+  }
+}

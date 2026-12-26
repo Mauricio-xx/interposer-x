@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.3.0",
+  "identity": {
+    "name": "interposer_x",
+    "version": "0.1.0",
+    "dbu_um": 0.001,
+    "manufacturing_grid_um": 0.005,
+    "redistributable": true,
+    "manufacturable": false,
+    "provenance": "Chosen for the fictional process X, an illustrative example; describes no real process. Values follow docs/technology.md of this repository.",
+    "description": "Interposer X, four aluminium routing metals (M1, M2, M3 and the thick TM), fictional."
+  },
+  "routing_layers": [
+    {
+      "abstract_name": "met1",
+      "emitter_name": "M1",
+      "gds_layer": 110,
+      "gds_datatype": 0,
+      "preferred_direction": "HORIZONTAL",
+      "min_width_um": 1.0,
+      "min_spacing_um": 1.0,
+      "max_width_um": 30.0,
+      "pitch_um": 2.0,
+      "pitch_provenance": "derived = min_width + min_spacing",
+      "resistance_ohm_per_sq": 0.047,
+      "kicad_copper_layer": "B.Cu"
+    },
+    {
+      "abstract_name": "met2",
+      "emitter_name": "M2",
+      "gds_layer": 112,
+      "gds_datatype": 0,
+      "preferred_direction": "VERTICAL",
+      "min_width_um": 1.0,
+      "min_spacing_um": 1.0,
+      "max_width_um": 30.0,
+      "pitch_um": 2.0,
+      "pitch_provenance": "derived = min_width + min_spacing",
+      "resistance_ohm_per_sq": 0.047,
+      "kicad_copper_layer": "In2.Cu"
+    },
+    {
+      "abstract_name": "met3",
+      "emitter_name": "M3",
+      "gds_layer": 114,
+      "gds_datatype": 0,
+      "preferred_direction": "HORIZONTAL",
+      "min_width_um": 1.5,
+      "min_spacing_um": 1.5,
+      "max_width_um": 30.0,
+      "pitch_um": 3.0,
+      "pitch_provenance": "derived = min_width + min_spacing",
+      "resistance_ohm_per_sq": 0.035,
+      "kicad_copper_layer": "In1.Cu"
+    },
+    {
+      "abstract_name": "met4",
+      "emitter_name": "TM",
+      "gds_layer": 116,
+      "gds_datatype": 0,
+      "preferred_direction": "VERTICAL",
+      "min_width_um": 4.0,
+      "min_spacing_um": 4.0,
+      "max_width_um": 100.0,
+      "pitch_um": 8.0,
+      "pitch_provenance": "derived = min_width + min_spacing",
+      "resistance_ohm_per_sq": 0.0093,
+      "kicad_copper_layer": "F.Cu"
+    }
+  ],
+  "vias": [
+    {
+      "name": "mv1",
+      "emitter_name": "V1",
+      "gds_layer": 111,
+      "gds_datatype": 0,
+      "connects": [
+        "met1",
+        "met2"
+      ],
+      "min_cut_width_um": 1.0,
+      "min_cut_spacing_um": 1.0,
+      "enclosure_bottom_um": 0.3,
+      "enclosure_top_um": 0.3,
+      "resistance_ohm_per_cut": 0.4
+    },
+    {
+      "name": "mv2",
+      "emitter_name": "V2",
+      "gds_layer": 113,
+      "gds_datatype": 0,
+      "connects": [
+        "met2",
+        "met3"
+      ],
+      "min_cut_width_um": 1.0,
+      "min_cut_spacing_um": 1.0,
+      "enclosure_bottom_um": 0.3,
+      "enclosure_top_um": 0.3,
+      "resistance_ohm_per_cut": 0.4
+    },
+    {
+      "name": "mv3",
+      "emitter_name": "TV",
+      "gds_layer": 115,
+      "gds_datatype": 0,
+      "connects": [
+        "met3",
+        "met4"
+      ],
+      "min_cut_width_um": 2.0,
+      "min_cut_spacing_um": 2.0,
+      "enclosure_bottom_um": 0.5,
+      "enclosure_top_um": 1.0,
+      "resistance_ohm_per_cut": 0.1
+    }
+  ],
+  "routability": {
+    "min_routing_layer": "met1",
+    "max_routing_layer": "met4",
+    "pin_layers": [
+      "met4"
+    ],
+    "rc_layer": "met2"
+  },
+  "attachment": {
+    "attachment_surface_layer": "met4",
+    "ubm_opening_layers": [
+      "120/0",
+      "121/0"
+    ],
+    "fab_anchor_id": "x_sbump_anchor"
+  },
+  "gds_layermap": {
+    "M1": {
+      "NET": "110/0",
+      "PIN": "110/2"
+    },
+    "M2": {
+      "NET": "112/0",
+      "PIN": "112/2"
+    },
+    "M3": {
+      "NET": "114/0",
+      "PIN": "114/2"
+    },
+    "TM": {
+      "NET": "116/0",
+      "PIN": "116/2"
+    },
+    "V1": {
+      "VIA": "111/0"
+    },
+    "V2": {
+      "VIA": "113/0"
+    },
+    "TV": {
+      "VIA": "115/0"
+    }
+  },
+  "inloop_drc": {
+    "assembly_rule_keys": [
+      "ASM_b",
+      "ASM_e"
+    ],
+    "parity_scope": "The values of the assembly rules stay in config/rule_params.json of the ADK; this file only names them.",
+    "notes": "A check made from this file while routing is a first filter; the DRC decks decide."
+  },
+  "fab": {
+    "layer_set": "libs.tech/klayout/tech/interposer_x_layers.txt"
+  },
+  "notes": [
+    "Process X is fictional. The values were chosen for this example and match docs/technology.md.",
+    "pitch_um for every layer is derived as min_width + min_spacing.",
+    "preferred_direction alternates bottom to top; it is a routing convention, not a process rule.",
+    "Sheet resistances follow from aluminium resistivity, 2.8e-8 ohm m, over each metal's thickness in the stack."
+  ]
+}

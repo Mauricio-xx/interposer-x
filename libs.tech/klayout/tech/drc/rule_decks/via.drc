@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Vias: exact square cut (.a), minimum cut space (.b), enclosure by the metal
+# below (.c) and by the metal above (.d). An enclosure is checked as the cut
+# grown by the enclosure, minus the metal, so a cut outside the metal fails too.
+
+[
+  [v1, "V1", 1.0, 1.0, m1, "M1", 0.3, m2, "M2", 0.3],
+  [v2, "V2", 1.0, 1.0, m2, "M2", 0.3, m3, "M3", 0.3],
+  [tv, "TV", 2.0, 2.0, m3, "M3", 0.5, tm, "TM", 1.0],
+].each do |cut, name, size, space, below, below_name, enc_below, above, above_name, enc_above|
+  (cut.non_squares + cut.squares.without_bbox_width(size.um))
+    .output("#{name}.a", "#{name}.a : #{name} is a #{size} x #{size} um square")
+  cut.space(space.um).output("#{name}.b", "#{name}.b : Min. #{name} space is #{space} um")
+  cut.sized(enc_below.um).not(below)
+     .output("#{name}.c", "#{name}.c : Min. #{below_name} enclosure of #{name} is #{enc_below} um")
+  cut.sized(enc_above.um).not(above)
+     .output("#{name}.d", "#{name}.d : Min. #{above_name} enclosure of #{name} is #{enc_above} um")
+end

@@ -1,0 +1,120 @@
+# Interposer X
+
+Interposer X is an open design kit for a silicon interposer that does not exist. Its process,
+"process X", is fictional: its layers, dimensions and limits were chosen for this example. It
+describes no real process, and nothing drawn with it can be fabricated. It is a personal
+demonstrator of its author, not a product or an offer of IHP.
+
+## Why it exists
+
+An assembly design kit (ADK) holds the rules for placing several dies on one interposer. Such rules
+should work for more than one interposer. With a single interposer at hand, nobody can tell whether
+they do.
+
+Interposer X is a second technology to test this with. It has its own layers, stack, rules, DRC deck
+and cells, in the same open file formats as [OpenIntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2),
+the public design kit of a real interposer. A tool with the layer names, layer numbers or limits of
+one interposer built in fails here or gives a wrong result, and so the assumption can be found.
+
+It is useful for:
+
+- checking that the assembly rules of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) run
+  on another interposer without a change to the ADK;
+- finding places where a design tool depends on one technology;
+- seeing, in a small example, which files describe an interposer technology to a design flow;
+- teaching, where a small kit that can be shared freely is needed.
+
+## What it does not show
+
+- It is not a second real process. A check that passes here says something about the tools,
+  and nothing about manufacturing.
+- The package is not made of data only. The DRC decks, the ADK adapters and the cell library are
+  scripts; the layers, limits, stack and routing description are data.
+- Of a chiplet design flow, only the assembly rules were run on it. The tests also run the DRC deck
+  of this repository and a check of the package files. They do not place, route or export a design.
+- Like OpenIntM4TM2 it has four routing metals, so it does not show whether a tool works with another
+  number of layers.
+- Its values are plausible, not optimized or measured. Some are the same as in public design kits,
+  for example the 10 um of metal around a bump opening and the 50 um from a bump to the seal ring. Do
+  not use them as a reference for a real design.
+- It has metals, vias, pads, bump sites and a seal ring: no devices, no through-silicon vias and no
+  backside processing.
+
+The whole definition is [docs/technology.md](docs/technology.md). The tests compare its tables of
+rules, vias, current limits, film heights and bump values with the files that use them, and those
+files with each other.
+
+## Contents
+
+| Path | What it holds |
+| --- | --- |
+| `libs.tech/adk/technology.json` | Technology manifest, the entry point of the package |
+| `libs.tech/adk/routing/` | Routing descriptor: metals, vias, GDS layer map, attachment |
+| `libs.tech/adk/em_limits.json` | Electromigration current limits per metal and via |
+| `libs.tech/interposer_x_stack.json` | Physical stack: substrate, metals, dielectric, passivation |
+| `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the DRC deck with its runner |
+| `libs.tech/klayout/python/interposer_x_pycells/` | `InterposerX` cell library: bondpad, bumppad, sealring |
+| `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
+| `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
+| `interconnect/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
+| `adk/` | Assembly DRC adapters `interposer_x` and `x_sbump`, and their registry |
+| `tests/` | The pytest suite |
+
+## Installation
+
+You need Python 3.11 or newer and [KLayout](https://www.klayout.de) 0.30 or newer, with its `klayout`
+program on `PATH` (the pip package alone does not bring it). From a clone of this repository:
+
+```
+python3 -m venv .venv
+. .venv/bin/activate
+pip install "klayout>=0.30" pytest jsonschema pyyaml
+pip install "git+https://github.com/IHP-GmbH/chiplet-system-spec@v2026.12.1#subdirectory=reference/python"
+```
+
+The last line installs `chiplet_format_io`, whose technology package validator the tests run.
+Without it that test is skipped.
+
+## Running the DRC
+
+Draw a layout that breaks no rule, and check it:
+
+```
+PYTHONPATH=tests python -c "import layouts; layouts.clean().write('clean.gds')"
+python libs.tech/klayout/tech/drc/run_drc.py --path clean.gds
+```
+
+The runner calls `klayout` in batch mode. It exits 0 on a clean layout, 1 with violations and 2 when
+KLayout cannot run.
+
+## Tests
+
+```
+pytest
+```
+
+The tests isolate KLayout from any user configuration, so the cells and decks under test are always
+the ones in this tree.
+
+The tests marked `adk` run the assembly rules of the ADK on small two-die layouts that the tests
+draw: one good, and one for each of three faults (dies too close, bumps too close, a bump across a
+die edge). They need a copy of the ADK and are skipped without one:
+
+```
+git clone --branch v2026.12.1 https://github.com/IHP-GmbH/IHP-Open-ADK ../IHP-Open-ADK
+ADK_ROOT=../IHP-Open-ADK pytest -m adk
+```
+
+The same layouts also go through the DRC deck of Interposer X. It finds only the bumps that are too
+close: it checks the interposer alone and knows no dies.
+
+The tests name this repository's adapters through `ADK_REGISTRY_DIR`, so the ADK itself stays as it
+is. Its rule for the distance from a die to a wire-bond pad (ASM.g) is not checked here, because the
+adapter of Interposer X does not declare wire-bond pads.
+
+## Licence
+
+Copyright 2026 The Interposer X Authors.
+
+Apache-2.0, see [LICENSE](LICENSE). It covers every file, also those that cannot hold a licence line.
+Parts adapted from other projects are listed in [NOTICE](NOTICE).

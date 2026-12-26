@@ -1,0 +1,17 @@
+# Interposer X layer set (name purpose layer datatype). Process X is fictional.
+M1 drawing 110 0
+M1 pin 110 2
+V1 drawing 111 0
+M2 drawing 112 0
+M2 pin 112 2
+V2 drawing 113 0
+M3 drawing 114 0
+M3 pin 114 2
+TV drawing 115 0
+TM drawing 116 0
+TM pin 116 2
+PadOpen drawing 120 0
+UBM drawing 121 0
+Outline drawing 122 0
+SealRing drawing 123 0
+Text drawing 125 0

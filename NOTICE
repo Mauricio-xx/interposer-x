@@ -1,0 +1,6 @@
+Interposer X
+Copyright 2026 The Interposer X Authors
+
+Parts of tests/test_manifest.py are adapted from OpenIntM4TM2
+(https://github.com/IHP-GmbH/OpenIntM4TM2), Copyright 2026 IHP PDK Authors,
+Apache License 2.0.

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Interposer X adapter (fictional process X, illustrative only).
+#
+# Declares the ADK abstract inputs in terms of Interposer X layers. Interposer X
+# has one chiplet-attachment mechanism, the process X solder bump, formed where
+# the passivation opening PadOpen (120/0) and the under-bump metal UBM (121/0)
+# overlap. A PadOpen opening without UBM is a wire-bond pad, not a bump site.
+
+pad_open = polygons(120, 0)
+ubm      = polygons(121, 0)
+
+chiplet_attachment_input = pad_open.and(ubm)

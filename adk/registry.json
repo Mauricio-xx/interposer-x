@@ -1,0 +1,8 @@
+{
+  "schema": "adk-registry",
+  "version": "1.0",
+  "adapters": {
+    "interposer_x": "interposer/interposer_x.drc",
+    "x_sbump": "interconnect/x_sbump.drc"
+  }
+}
