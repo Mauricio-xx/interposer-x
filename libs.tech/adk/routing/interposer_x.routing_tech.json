@@ -2,7 +2,7 @@
   "schema_version": "1.3.0",
   "identity": {
     "name": "interposer_x",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "dbu_um": 0.001,
     "manufacturing_grid_um": 0.005,
     "redistributable": true,
@@ -121,7 +121,13 @@
     "pin_layers": [
       "met4"
     ],
-    "rc_layer": "met2"
+    "rc_layer": "met2",
+    "route_layers": [
+      "met1",
+      "met2",
+      "met3",
+      "met4"
+    ]
   },
   "attachment": {
     "attachment_surface_layer": "met4",

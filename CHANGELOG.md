@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+The routing descriptor now names the metals to route on, M1 to TM
+(`routability.route_layers`). Without that list a router may fall back to the
+top metal alone. No layer, rule or value changed.
+
 ## 0.1.0
 
 First public version. Interposer X, the passive silicon interposer of the

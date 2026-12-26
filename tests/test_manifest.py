@@ -125,6 +125,11 @@ def test_the_routing_variant_is_the_bytes_the_manifest_binds():
     assert hashlib.sha256((ROOT / variant["path"]).read_bytes()).hexdigest() == variant["sha256"]
 
 
+def test_the_metals_to_route_on_are_named_bottom_to_top():
+    descriptor = _descriptor()
+    assert descriptor["routability"]["route_layers"] == [m["abstract_name"] for m in descriptor["routing_layers"]]
+
+
 def test_the_scans_find_the_layers_they_must():
     # An empty scan would pass the subset checks below.
     assert {(110, 0), (116, 0), (120, 0), (121, 0), (122, 0)} <= _deck_pairs()
