@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Synthetic glass kit, a passive glass interposer with holes through the glass and two metals on each face. Invented: it describes no real process and cannot be fabricated.
+
+# What the assembly checks take as the place of a bump: the under-bump metal
+# (431/0, the bump's own width) over an opening of the front cover (430/0).
+# The balls sit on the back metal and are not named here.
+pad_open = polygons(430, 0)
+ubm      = polygons(431, 0)
+
+chiplet_attachment_input = ubm.interacting(pad_open)

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1",
+  "note": "Synthetic organic layers kit, in um. This format asks for a substrate; this technology has none, so the polymer under the lowest metal takes its place. z = 0 at the upper face of that polymer, where M1 begins.",
+  "substrate": {
+    "material": "polyimide",
+    "epsilon_r": 2.9,
+    "loss_tangent": 0.004,
+    "thickness_um": 7.0,
+    "source": "provenance.json"
+  },
+  "beol": {
+    "attachment_surface_z_um": 37.0,
+    "dielectric": {
+      "material": "polyimide",
+      "epsilon_r": 2.9,
+      "loss_tangent": 0.004
+    },
+    "metals": [
+      {
+        "name": "M1",
+        "zmin_um": 0.0,
+        "zmax_um": 4.0
+      },
+      {
+        "name": "M2",
+        "zmin_um": 11.0,
+        "zmax_um": 15.0
+      },
+      {
+        "name": "M3",
+        "zmin_um": 22.0,
+        "zmax_um": 26.0
+      },
+      {
+        "name": "M4",
+        "zmin_um": 33.0,
+        "zmax_um": 37.0
+      }
+    ],
+    "passivation": [
+      {
+        "name": "cover",
+        "material": "polyimide",
+        "epsilon_r": 2.9,
+        "loss_tangent": 0.004,
+        "thickness_um": 7.0
+      }
+    ],
+    "passivation_source": "provenance.json"
+  }
+}

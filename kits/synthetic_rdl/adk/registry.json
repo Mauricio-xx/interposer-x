@@ -1,0 +1,8 @@
+{
+  "schema": "adk-registry",
+  "version": "1.0",
+  "adapters": {
+    "synthetic_rdl": "interposer/synthetic_rdl.drc",
+    "r_pillar": "interconnect/r_pillar.drc"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "technology-package",
+  "schema_version": "1.0",
+  "id": "synthetic_si_tsv",
+  "roles": [
+    "carrier"
+  ],
+  "revision": "0.0.1",
+  "description": "Synthetic silicon TSV kit, a passive silicon interposer with through vias and one back metal. Invented: it describes no real process and cannot be fabricated.",
+  "dbu_um": 0.001,
+  "manufacturing_grid_um": 0.005,
+  "routing": {
+    "accepted": {
+      "major": 1,
+      "min_minor": 3
+    },
+    "default_variant": "front",
+    "variants": {
+      "front": {
+        "path": "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json",
+        "sha256": "686a757409fe8acb38bb8cf1691d001faf20f653f732bd928cbf7db6a1f84a7d"
+      },
+      "both_faces": {
+        "path": "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json",
+        "sha256": "6ddd778270590a0725a4d64a8dd7ed2c1ad89b216e53f273e1649eb4bb46f9b3"
+      }
+    }
+  },
+  "stack": {
+    "path": "libs.tech/synthetic_si_tsv_stack.json"
+  },
+  "attach": {
+    "side": "top",
+    "methods": [
+      "v_pillar"
+    ]
+  }
+}

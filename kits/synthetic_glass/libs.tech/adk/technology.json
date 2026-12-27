@@ -1,0 +1,38 @@
+{
+  "schema": "technology-package",
+  "schema_version": "1.0",
+  "id": "synthetic_glass",
+  "roles": [
+    "carrier"
+  ],
+  "revision": "0.0.1",
+  "description": "Synthetic glass kit, a passive glass interposer with holes through the glass and two metals on each face. Invented: it describes no real process and cannot be fabricated.",
+  "dbu_um": 0.001,
+  "manufacturing_grid_um": 0.005,
+  "routing": {
+    "accepted": {
+      "major": 1,
+      "min_minor": 3
+    },
+    "default_variant": "front",
+    "variants": {
+      "front": {
+        "path": "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json",
+        "sha256": "4730d28dc7dadd80bd8ddd286352ee9c3333175b060d06974880609120bd4417"
+      },
+      "both_faces": {
+        "path": "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json",
+        "sha256": "934b873baba211c79ff24f14267597734b85fbcab3a07abc3390d1b39acc6886"
+      }
+    }
+  },
+  "stack": {
+    "path": "libs.tech/synthetic_glass_stack.json"
+  },
+  "attach": {
+    "side": "top",
+    "methods": [
+      "g_bump"
+    ]
+  }
+}

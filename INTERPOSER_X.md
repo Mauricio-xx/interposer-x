@@ -30,8 +30,9 @@ It is useful for:
   and nothing about manufacturing.
 - The package is not made of data only. The DRC decks, the ADK adapters and the cell library are
   scripts; the layers, limits, stack and routing description are data.
-- Of a chiplet design flow, only the assembly rules were run on it. The tests also run the DRC deck
-  of this repository and a check of the package files. They do not place, route or export a design.
+- Of a chiplet design flow, only single steps were run on it: a router and the assembly rules, on
+  [an example of two dies](examples/interposer_x_two_dies/README.md). The layout of that example was
+  drawn with a script of this repository.
 - It is the same kind of interposer as OpenIntM4TM2: silicon, with four aluminium metals on one face
   and no through vias. It does not show whether a tool works with another number of layers, another
   substrate, or wiring on both faces.
@@ -61,6 +62,7 @@ files with each other.
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
 | `manifest/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
 | `adk/` | Assembly DRC adapters `interposer_x` and `x_sbump`, and their registry |
+| `examples/interposer_x_two_dies/` | Two dies, routed and drawn, with their checks |
 | `tests/` | The pytest suite |
 
 ## Installation

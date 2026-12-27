@@ -1,0 +1,599 @@
+{
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason).",
+ "limits": [
+  {
+   "value": "die_on",
+   "at_most": "mold",
+   "says": "a die on its pillars must fit the mold body"
+  }
+ ],
+ "values": {
+  "dbu": {
+   "value": 0.001,
+   "kind": "invented",
+   "says": "convention of the other kits",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/identity/dbu_um",
+    "libs.tech/adk/technology.json#/dbu_um"
+   ]
+  },
+  "grid": {
+   "value": 0.005,
+   "kind": "invented",
+   "says": "convention of the other kits",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/identity/manufacturing_grid_um",
+    "libs.tech/adk/technology.json#/manufacturing_grid_um"
+   ]
+  },
+  "line": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "4 um lines, four layers of wires",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/0/min_width_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/1/min_width_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/2/min_width_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/3/min_width_um"
+   ]
+  },
+  "space": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "4 um spaces",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/0/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/1/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/2/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/3/min_spacing_um"
+   ]
+  },
+  "cu": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "Table 2: second layer of wires 4 um thick",
+   "used_in": []
+  },
+  "gap": {
+   "value": 7.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "Table 2: polymer 7 um",
+   "used_in": []
+  },
+  "via": {
+   "value": 8.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "8 um openings",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/0/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/1/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/2/min_cut_width_um"
+   ]
+  },
+  "via_space": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "opening spacing 4 um",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/0/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/1/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/2/min_cut_spacing_um"
+   ]
+  },
+  "via_enc": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "overlap 4 um on pad and on land",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/0/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/0/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/1/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/1/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/2/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/2/enclosure_top_um"
+   ]
+  },
+  "track": {
+   "value": 8.0,
+   "kind": "calculated",
+   "formula": "line + space",
+   "says": "the least",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/0/pitch_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/1/pitch_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/2/pitch_um",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/3/pitch_um"
+   ]
+  },
+  "cover": {
+   "value": 7.0,
+   "kind": "calculated",
+   "formula": "gap",
+   "says": "polymer over M4, as the ones between",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/passivation/0/thickness_um"
+   ]
+  },
+  "base": {
+   "value": 7.0,
+   "kind": "calculated",
+   "formula": "gap",
+   "says": "polymer under M1, as the ones between; the lowest solid of the carrier",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/substrate/thickness_um"
+   ]
+  },
+  "metal_edge": {
+   "value": 50.0,
+   "kind": "invented",
+   "says": "metal to the package edge, for the saw; no public value was found",
+   "used_in": [
+    "facts.json#/facts/3/value",
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/rules/metal_to_edge"
+   ]
+  },
+  "wire_r": {
+   "value": 4.31,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf",
+   "says": "4.31 Ohm/mm for a copper wire of 2 um by 2 um",
+   "used_in": []
+  },
+  "wire_w": {
+   "value": 2.0,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf",
+   "says": "2 um wide and 2 um thick",
+   "used_in": []
+  },
+  "rho": {
+   "value": 0.01724,
+   "kind": "calculated",
+   "formula": "wire_r*wire_w*wire_w/1000",
+   "says": "copper resistivity that this wire implies, in Ohm um",
+   "used_in": []
+  },
+  "sheet": {
+   "value": 0.00431,
+   "kind": "calculated",
+   "formula": "rho/cu",
+   "says": "resistivity by thickness",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/0/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/1/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/2/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/routing_layers/3/resistance_ohm_per_sq"
+   ]
+  },
+  "via_r": {
+   "value": 0.002401,
+   "kind": "calculated",
+   "formula": "rho*gap/(pi*(via/2)**2)",
+   "says": "a full round post as high as the polymer",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/0/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/1/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/vias/2/resistance_ohm_per_cut"
+   ]
+  },
+  "m1a": {
+   "value": 7.0,
+   "kind": "calculated",
+   "formula": "base",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m1b": {
+   "value": 11.0,
+   "kind": "calculated",
+   "formula": "m1a+cu",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m2a": {
+   "value": 18.0,
+   "kind": "calculated",
+   "formula": "m1b+gap",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m2b": {
+   "value": 22.0,
+   "kind": "calculated",
+   "formula": "m2a+cu",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m3a": {
+   "value": 29.0,
+   "kind": "calculated",
+   "formula": "m2b+gap",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m3b": {
+   "value": 33.0,
+   "kind": "calculated",
+   "formula": "m3a+cu",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m4a": {
+   "value": 40.0,
+   "kind": "calculated",
+   "formula": "m3b+gap",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "m4b": {
+   "value": 44.0,
+   "kind": "calculated",
+   "formula": "m4a+cu",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": []
+  },
+  "top": {
+   "value": 51.0,
+   "kind": "calculated",
+   "formula": "m4b+cover",
+   "says": "stacked from the lowest face of the polymer",
+   "used_in": [
+    "facts.json#/facts/2/value"
+   ]
+  },
+  "z_m1a": {
+   "value": 0.0,
+   "kind": "calculated",
+   "formula": "m1a - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/0/zmin_um"
+   ]
+  },
+  "z_m1b": {
+   "value": 4.0,
+   "kind": "calculated",
+   "formula": "m1b - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/0/zmax_um"
+   ]
+  },
+  "z_m2a": {
+   "value": 11.0,
+   "kind": "calculated",
+   "formula": "m2a - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/1/zmin_um"
+   ]
+  },
+  "z_m2b": {
+   "value": 15.0,
+   "kind": "calculated",
+   "formula": "m2b - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/1/zmax_um"
+   ]
+  },
+  "z_m3a": {
+   "value": 22.0,
+   "kind": "calculated",
+   "formula": "m3a - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/2/zmin_um"
+   ]
+  },
+  "z_m3b": {
+   "value": 26.0,
+   "kind": "calculated",
+   "formula": "m3b - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/2/zmax_um"
+   ]
+  },
+  "z_m4a": {
+   "value": 33.0,
+   "kind": "calculated",
+   "formula": "m4a - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/3/zmin_um"
+   ]
+  },
+  "z_m4b": {
+   "value": 37.0,
+   "kind": "calculated",
+   "formula": "m4b - base",
+   "says": "the same, from the upper face of the polymer under M1, where the stack file has z = 0",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/attachment/attachment_surface_z_um",
+    "libs.tech/synthetic_rdl_stack.json#/beol/attachment_surface_z_um",
+    "libs.tech/synthetic_rdl_stack.json#/beol/metals/3/zmax_um"
+   ]
+  },
+  "eps": {
+   "value": 2.9,
+   "kind": "read",
+   "source": "https://imapsource.org/article/147290.pdf",
+   "says": "dielectric constant 2.9",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/substrate/epsilon_r",
+    "libs.tech/synthetic_rdl_stack.json#/beol/dielectric/epsilon_r",
+    "libs.tech/synthetic_rdl_stack.json#/beol/passivation/0/epsilon_r"
+   ]
+  },
+  "tan_d": {
+   "value": 0.004,
+   "kind": "read",
+   "source": "https://imapsource.org/article/147290.pdf",
+   "says": "0.004 at 10 GHz in the text, about 0.005 in the abstract",
+   "used_in": [
+    "libs.tech/synthetic_rdl_stack.json#/substrate/loss_tangent",
+    "libs.tech/synthetic_rdl_stack.json#/beol/dielectric/loss_tangent",
+    "libs.tech/synthetic_rdl_stack.json#/beol/passivation/0/loss_tangent"
+   ]
+  },
+  "bump": {
+   "value": 20.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "Table 1: 20 um bump",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/body_diameter_um",
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/connection_stack/layers/0/diameter",
+    "adk/interconnect/r_pillar.drc#bump"
+   ]
+  },
+  "bump_h": {
+   "value": 25.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "Table 1: 25 um high",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/connection_stack/layers/0/height"
+   ]
+  },
+  "bump_pitch": {
+   "value": 55.0,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf",
+   "says": "55 um pitch in x",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/pitch_rules/IXN_pitch",
+    "adk/interconnect/r_pillar.drc#bump_pitch"
+   ]
+  },
+  "bump_space": {
+   "value": 35.0,
+   "kind": "calculated",
+   "formula": "bump_pitch - bump",
+   "says": "edge to edge",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/pitch_rules/IXN_spacing",
+    "adk/interconnect/r_pillar.drc#bump_space"
+   ]
+  },
+  "open": {
+   "value": 12.0,
+   "kind": "invented",
+   "says": "opening under the pillar, no value in the source",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/fab_params/passiv_opening_um"
+   ]
+  },
+  "ubm_enc": {
+   "value": 4.0,
+   "kind": "calculated",
+   "formula": "(bump - open)/2",
+   "says": "the under-bump metal is the pillar's own width",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/fab_params/ubm_enclosure_um"
+   ]
+  },
+  "open_enc": {
+   "value": 8.0,
+   "kind": "invented",
+   "says": "a 28 um pad on M4, no value in the source",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/fab_params/tm2_enclosure_um"
+   ]
+  },
+  "ball": {
+   "value": 255.0,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf",
+   "says": "255 um ball",
+   "used_in": [
+    "facts.json#/facts/6/value"
+   ]
+  },
+  "ball_pitch": {
+   "value": 500.0,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf",
+   "says": "500 um pitch",
+   "used_in": [
+    "facts.json#/facts/5/value",
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/cells/ball_pitch"
+   ]
+  },
+  "ball_pad": {
+   "value": 240.0,
+   "kind": "invented",
+   "says": "a little less than the ball; no pad size in the source",
+   "used_in": [
+    "facts.json#/facts/4/value",
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/cells/back_pad"
+   ]
+  },
+  "back_open_enc": {
+   "value": 20.0,
+   "kind": "invented",
+   "says": "metal around the opening; no value in the source",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/rules/back_opening_enclosure"
+   ]
+  },
+  "back_open": {
+   "value": 200.0,
+   "kind": "calculated",
+   "formula": "ball_pad - 2*back_open_enc",
+   "says": "opening for the ball",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/rules/back_opening"
+   ]
+  },
+  "back_open_space": {
+   "value": 300.0,
+   "kind": "calculated",
+   "formula": "ball_pitch - back_open",
+   "says": "edge to edge at the ball pitch",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/rules/back_opening_space"
+   ]
+  },
+  "mold": {
+   "value": 250.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "mold ground to 250 um",
+   "used_in": [
+    "facts.json#/facts/0/value"
+   ]
+  },
+  "die": {
+   "value": 200.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "Table 1: a die 200 um thick; another of 350 um in the same table would not fit",
+   "used_in": [
+    "facts.json#/facts/1/value"
+   ]
+  },
+  "die_on": {
+   "value": 225.0,
+   "kind": "calculated",
+   "formula": "die + bump_h",
+   "says": "die on its pillars",
+   "used_in": []
+  },
+  "round_tol": {
+   "value": 0.034096,
+   "kind": "calculated",
+   "formula": "back_open_enc*(pi/64)**2/2 + 2*grid",
+   "says": "allowance for round shapes drawn with 64 points: what the widest enclosure loses across the flats, and one grid step for each circle",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_rdl_rules.json#/rules/round_allowance"
+   ]
+  },
+  "k_cu": {
+   "value": 380.0,
+   "kind": "invented",
+   "says": "the value of the silicon kit with through vias",
+   "used_in": [
+    "facts.json#/facts/7/value"
+   ]
+  },
+  "cte_cu": {
+   "value": 17.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "copper 17 ppm/K",
+   "used_in": [
+    "facts.json#/facts/8/value"
+   ]
+  },
+  "e_cu": {
+   "value": 125.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "125 GPa",
+   "used_in": [
+    "facts.json#/facts/9/value"
+   ]
+  },
+  "nu_cu": {
+   "value": 0.34,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "0.34",
+   "used_in": [
+    "facts.json#/facts/10/value"
+   ]
+  },
+  "k_pi": {
+   "value": 0.105,
+   "kind": "read",
+   "source": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2026/06/tds_PI2600_series.pdf",
+   "says": "25e-5 cal/(cm s C), converted, of another polyimide",
+   "used_in": [
+    "facts.json#/facts/11/value"
+   ]
+  },
+  "cte_pi": {
+   "value": 54.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "polyimide 54 ppm/K",
+   "used_in": [
+    "facts.json#/facts/12/value"
+   ]
+  },
+  "e_pi": {
+   "value": 2.5,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "2.5 GPa",
+   "used_in": [
+    "facts.json#/facts/13/value"
+   ]
+  },
+  "nu_pi": {
+   "value": 0.3,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "0.3",
+   "used_in": [
+    "facts.json#/facts/14/value"
+   ]
+  },
+  "cte_mold": {
+   "value": 7.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "7 ppm/K below its glass transition, 22 above",
+   "used_in": [
+    "facts.json#/facts/15/value"
+   ]
+  },
+  "e_mold": {
+   "value": 19.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "19 GPa",
+   "used_in": [
+    "facts.json#/facts/16/value"
+   ]
+  },
+  "nu_mold": {
+   "value": 0.26,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
+   "says": "0.26",
+   "used_in": [
+    "facts.json#/facts/17/value"
+   ]
+  }
+ }
+}

@@ -1,0 +1,686 @@
+{
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason).",
+ "limits": [
+  {
+   "value": "buildup",
+   "at_most": "buildup_limit",
+   "says": "layers on both faces together, against cracking of the glass"
+  },
+  {
+   "value": "aspect",
+   "at_most": "aspect_limit",
+   "says": "depth over width of the hole"
+  }
+ ],
+ "values": {
+  "dbu": {
+   "value": 0.001,
+   "kind": "invented",
+   "says": "convention of the other kits",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/identity/dbu_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/identity/dbu_um",
+    "libs.tech/adk/technology.json#/dbu_um"
+   ]
+  },
+  "grid": {
+   "value": 0.005,
+   "kind": "invented",
+   "says": "convention of the other kits",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/identity/manufacturing_grid_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/identity/manufacturing_grid_um",
+    "libs.tech/adk/technology.json#/manufacturing_grid_um"
+   ]
+  },
+  "glass": {
+   "value": 300.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/fc13c217-16bb-47e6-8d75-78926f2b0985/content (PDF pages 63 and 141)",
+   "says": "300 um glass, with holes made in it",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/substrate/thickness_um"
+   ]
+  },
+  "hole_pitch": {
+   "value": 150.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/fc13c217-16bb-47e6-8d75-78926f2b0985/content (PDF pages 63 and 141)",
+   "says": "holes at 150 um pitch in that glass",
+   "used_in": []
+  },
+  "hole": {
+   "value": 50.0,
+   "kind": "invented",
+   "says": "across at the front; inside the 25 to 100 um that public sources give for holes in glass",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/1/min_cut_width_um"
+   ]
+  },
+  "taper": {
+   "value": 88.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/fc13c217-16bb-47e6-8d75-78926f2b0985/content (PDF pages 63 and 141)",
+   "says": "wall at 88 degrees, for a 55 um hole in 300 um glass",
+   "used_in": [
+    "facts.json#/facts/1/value"
+   ]
+  },
+  "hole_b": {
+   "value": 29,
+   "kind": "calculated",
+   "formula": "round(hole - 2*glass*tan((90 - taper)*pi/180))",
+   "says": "across at the back, from the taper, to the nearest um",
+   "used_in": [
+    "facts.json#/facts/0/value",
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/hole_back"
+   ]
+  },
+  "hole_step": {
+   "value": 10.5,
+   "kind": "calculated",
+   "formula": "(hole - hole_b)/2",
+   "says": "from the edge of the front opening to that of the back opening, seen from above",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/hole_step"
+   ]
+  },
+  "hole_space": {
+   "value": 100.0,
+   "kind": "calculated",
+   "formula": "hole_pitch - hole",
+   "says": "edge to edge at that pitch",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/1/min_cut_spacing_um"
+   ]
+  },
+  "hole_enc": {
+   "value": 10.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/2072-666X/14/10/1880 (text beside Table 1)",
+   "says": "a 120 um pad on a 100 um hole, 10 um on each side",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/1/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/1/enclosure_top_um"
+   ]
+  },
+  "landing": {
+   "value": 70.0,
+   "kind": "calculated",
+   "formula": "hole + 2*hole_enc",
+   "says": "landing of a hole, both faces",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/cells/landing"
+   ]
+  },
+  "hole_edge": {
+   "value": 300.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/2072-666X/16/11/1256 (section 3.4, conclusions, Tables 1 and 4)",
+   "says": "300 um from the last copper via to the glass edge; a simulation of another stack, 500 um glass, so a starting value",
+   "used_in": [
+    "facts.json#/facts/3/value",
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/hole_to_edge"
+   ]
+  },
+  "metal_edge": {
+   "value": 160.0,
+   "kind": "invented",
+   "says": "a public thesis pulls the cover back 150 um from the glass edge; metal stays one space inside the cover",
+   "used_in": [
+    "facts.json#/facts/4/value",
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/metal_to_edge"
+   ]
+  },
+  "aspect_limit": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "depth over width that suppliers offer without special claims, from a public review",
+   "used_in": []
+  },
+  "aspect": {
+   "value": 6.0,
+   "kind": "calculated",
+   "formula": "glass/hole",
+   "says": "depth over front width",
+   "used_in": []
+  },
+  "line": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "inside the 2 to 15 um that public sources give for wires on glass; coarse on purpose",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/0/min_width_um",
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/1/min_width_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/0/min_width_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/1/min_width_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/2/min_width_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/3/min_width_um"
+   ]
+  },
+  "space": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "as the line",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/0/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/1/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/0/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/1/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/2/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/3/min_spacing_um"
+   ]
+  },
+  "cu": {
+   "value": 5.0,
+   "kind": "invented",
+   "says": "inside the 3 to 10 um of copper that public sources give on glass",
+   "used_in": []
+  },
+  "gap": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "inside the 5 to 35 um of polymer on glass; also under the first metal",
+   "used_in": []
+  },
+  "cover": {
+   "value": 6.0,
+   "kind": "invented",
+   "says": "chosen so that both faces together stay under the limit",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/beol/passivation/0/thickness_um"
+   ]
+  },
+  "via": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "as wide as the polymer is thick, the 1:1 that a public source gives for drilled small vias",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/0/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/2/min_cut_width_um"
+   ]
+  },
+  "via_space": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "as the line space",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/0/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/2/min_cut_spacing_um"
+   ]
+  },
+  "via_enc": {
+   "value": 5.0,
+   "kind": "invented",
+   "says": "the ring that a public pair of 12 um via and 22 um pad has",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/0/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/0/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/2/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/2/enclosure_top_um"
+   ]
+  },
+  "track": {
+   "value": 25.0,
+   "kind": "calculated",
+   "formula": "via/2 + via_enc + space + line/2",
+   "says": "a wire beside a small via's pad",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/0/pitch_um",
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/1/pitch_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/0/pitch_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/1/pitch_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/2/pitch_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/3/pitch_um"
+   ]
+  },
+  "buildup": {
+   "value": 72.0,
+   "kind": "calculated",
+   "formula": "2*(2*gap + 2*cu + cover)",
+   "says": "polymer, copper and cover, both faces together",
+   "used_in": [
+    "facts.json#/facts/5/value"
+   ]
+  },
+  "buildup_limit": {
+   "value": 75.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/ff59ef60-6a5b-4e53-9fc0-817cab4ecd6a/content (PDF pages 117 and 177)",
+   "says": "75 to 80 um for both faces together is the critical level, for 100 um glass; not shown for 300 um",
+   "used_in": [
+    "facts.json#/facts/6/value"
+   ]
+  },
+  "wire_r": {
+   "value": 4.31,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf (Table I)",
+   "says": "4.31 Ohm/mm for a copper wire of 2 um by 2 um",
+   "used_in": []
+  },
+  "wire_w": {
+   "value": 2.0,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf (Table I)",
+   "says": "2 um wide and 2 um thick",
+   "used_in": []
+  },
+  "rho": {
+   "value": 0.01724,
+   "kind": "calculated",
+   "formula": "wire_r*wire_w*wire_w/1000",
+   "says": "copper resistivity that this wire implies, in Ohm um",
+   "used_in": []
+  },
+  "sheet": {
+   "value": 0.003448,
+   "kind": "calculated",
+   "formula": "rho/cu",
+   "says": "resistivity by thickness",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/0/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/1/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/0/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/1/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/2/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/routing_layers/3/resistance_ohm_per_sq"
+   ]
+  },
+  "via_r": {
+   "value": 0.002195,
+   "kind": "calculated",
+   "formula": "rho*gap/(pi*(via/2)**2)",
+   "says": "a full round post as high as the polymer",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/0/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/2/resistance_ohm_per_cut"
+   ]
+  },
+  "m1a": {
+   "value": 10.0,
+   "kind": "calculated",
+   "formula": "gap",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/beol/metals/0/zmin_um"
+   ]
+  },
+  "m1b": {
+   "value": 15.0,
+   "kind": "calculated",
+   "formula": "m1a+cu",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/beol/metals/0/zmax_um"
+   ]
+  },
+  "m2a": {
+   "value": 25.0,
+   "kind": "calculated",
+   "formula": "m1b+gap",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/beol/metals/1/zmin_um"
+   ]
+  },
+  "m2b": {
+   "value": 30.0,
+   "kind": "calculated",
+   "formula": "m2a+cu",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/attachment/attachment_surface_z_um",
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/attachment/attachment_surface_z_um",
+    "libs.tech/synthetic_glass_stack.json#/beol/attachment_surface_z_um",
+    "libs.tech/synthetic_glass_stack.json#/beol/metals/1/zmax_um"
+   ]
+  },
+  "bm1b": {
+   "value": -310.0,
+   "kind": "calculated",
+   "formula": "-glass-gap",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "facts.json#/facts/7/value"
+   ]
+  },
+  "bm1a": {
+   "value": -315.0,
+   "kind": "calculated",
+   "formula": "bm1b-cu",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "facts.json#/facts/8/value"
+   ]
+  },
+  "bm2b": {
+   "value": -325.0,
+   "kind": "calculated",
+   "formula": "bm1a-gap",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "facts.json#/facts/9/value"
+   ]
+  },
+  "bm2a": {
+   "value": -330.0,
+   "kind": "calculated",
+   "formula": "bm2b-cu",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "facts.json#/facts/10/value"
+   ]
+  },
+  "bottom": {
+   "value": -336.0,
+   "kind": "calculated",
+   "formula": "bm2a-cover",
+   "says": "stacked from the front face of the glass, z = 0",
+   "used_in": [
+    "facts.json#/facts/11/value"
+   ]
+  },
+  "hole_len": {
+   "value": 320.0,
+   "kind": "calculated",
+   "formula": "m1a - bm1b",
+   "says": "copper from BM1 to M1: the glass and the first polymer on both faces",
+   "used_in": [
+    "facts.json#/facts/2/value"
+   ]
+  },
+  "hole_r": {
+   "value": 0.004844,
+   "kind": "calculated",
+   "formula": "rho*hole_len/(pi*hole/2*hole_b/2)",
+   "says": "full of copper, a cone from the front width to the back width; at DC",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/1/resistance_ohm_per_cut"
+   ]
+  },
+  "glass_eps": {
+   "value": 5.5,
+   "kind": "invented",
+   "says": "between two real glasses, 4.05 and 6.3 at 5 to 10 GHz",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/substrate/epsilon_r"
+   ]
+  },
+  "glass_tan": {
+   "value": 0.006,
+   "kind": "invented",
+   "says": "between the same two, 0.002 and 0.010, at 5 GHz",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/substrate/loss_tangent"
+   ]
+  },
+  "eps": {
+   "value": 3.3,
+   "kind": "read",
+   "source": "https://tentzeris.ece.gatech.edu/ectc19_ali.pdf",
+   "says": "build-up film 3.3 at 5.8 GHz",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/beol/dielectric/epsilon_r",
+    "libs.tech/synthetic_glass_stack.json#/beol/passivation/0/epsilon_r"
+   ]
+  },
+  "tan_d": {
+   "value": 0.0044,
+   "kind": "read",
+   "source": "https://tentzeris.ece.gatech.edu/ectc19_ali.pdf",
+   "says": "0.0044 at 5.8 GHz",
+   "used_in": [
+    "libs.tech/synthetic_glass_stack.json#/beol/dielectric/loss_tangent",
+    "libs.tech/synthetic_glass_stack.json#/beol/passivation/0/loss_tangent"
+   ]
+  },
+  "k_glass": {
+   "value": 1.058,
+   "kind": "read",
+   "source": "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf",
+   "says": "1.058 W/(m K) at 25 C",
+   "used_in": [
+    "facts.json#/facts/15/value"
+   ]
+  },
+  "cte_glass": {
+   "value": 5.5,
+   "kind": "invented",
+   "says": "between the glasses read, 3.2 and 9.8 ppm/K",
+   "used_in": [
+    "facts.json#/facts/16/value"
+   ]
+  },
+  "e_glass": {
+   "value": 74.0,
+   "kind": "read",
+   "source": "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf",
+   "says": "74 GPa",
+   "used_in": [
+    "facts.json#/facts/17/value"
+   ]
+  },
+  "nu_glass": {
+   "value": 0.22,
+   "kind": "invented",
+   "says": "between 0.21 and 0.23 of two real glasses",
+   "used_in": [
+    "facts.json#/facts/18/value"
+   ]
+  },
+  "k_cu": {
+   "value": 380.0,
+   "kind": "invented",
+   "says": "the value of the silicon kit with through vias",
+   "used_in": [
+    "facts.json#/facts/19/value"
+   ]
+  },
+  "cte_cu": {
+   "value": 17.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1 and 7)",
+   "says": "copper 17 ppm/K",
+   "used_in": [
+    "facts.json#/facts/20/value"
+   ]
+  },
+  "e_cu": {
+   "value": 125.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1 and 7)",
+   "says": "125 GPa",
+   "used_in": [
+    "facts.json#/facts/21/value"
+   ]
+  },
+  "nu_cu": {
+   "value": 0.34,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1 and 7)",
+   "says": "0.34",
+   "used_in": [
+    "facts.json#/facts/22/value"
+   ]
+  },
+  "k_film": {
+   "value": 0.29,
+   "kind": "read",
+   "source": "https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf",
+   "says": "0.29 W/(m K) at 24 C, of another polymer: none was found for a build-up film",
+   "used_in": [
+    "facts.json#/facts/23/value"
+   ]
+  },
+  "cte_film": {
+   "value": 20.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/2072-666X/16/11/1256 (section 3.4, conclusions, Tables 1 and 4)",
+   "says": "20 ppm/K",
+   "used_in": [
+    "facts.json#/facts/24/value"
+   ]
+  },
+  "e_film": {
+   "value": 13.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/2072-666X/16/11/1256 (section 3.4, conclusions, Tables 1 and 4)",
+   "says": "13 GPa",
+   "used_in": [
+    "facts.json#/facts/25/value"
+   ]
+  },
+  "nu_film": {
+   "value": 0.3,
+   "kind": "invented",
+   "says": "no value in the sources read",
+   "used_in": [
+    "facts.json#/facts/26/value"
+   ]
+  },
+  "bump": {
+   "value": 60.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1 and 7)",
+   "says": "60 um bump under a die",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/body_diameter_um",
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/connection_stack/layers/0/diameter",
+    "adk/interconnect/g_bump.drc#bump"
+   ]
+  },
+  "bump_h": {
+   "value": 47.0,
+   "kind": "read",
+   "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1 and 7)",
+   "says": "47 um high",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/connection_stack/layers/0/height"
+   ]
+  },
+  "bump_pitch": {
+   "value": 150.0,
+   "kind": "read",
+   "source": "https://gtcad.gatech.edu/www/papers/09283591.pdf (Table I)",
+   "says": "bump pitch 150 um, on an organic interposer",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/pitch_rules/IXN_pitch",
+    "adk/interconnect/g_bump.drc#bump_pitch"
+   ]
+  },
+  "bump_space": {
+   "value": 90.0,
+   "kind": "calculated",
+   "formula": "bump_pitch - bump",
+   "says": "edge to edge",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/pitch_rules/IXN_spacing",
+    "adk/interconnect/g_bump.drc#bump_space"
+   ]
+  },
+  "open": {
+   "value": 50.0,
+   "kind": "invented",
+   "says": "opening under the bump, no value in the source",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/fab_params/passiv_opening_um"
+   ]
+  },
+  "ubm_enc": {
+   "value": 5.0,
+   "kind": "calculated",
+   "formula": "(bump - open)/2",
+   "says": "the under-bump metal is the bump's own width",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/fab_params/ubm_enclosure_um"
+   ]
+  },
+  "open_enc": {
+   "value": 20.0,
+   "kind": "invented",
+   "says": "a 90 um pad on M2, no value in the source",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/fab_params/tm2_enclosure_um"
+   ]
+  },
+  "ball": {
+   "value": 250.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/e5704bcc-562c-4270-aaae-1a5f2a7aee31/content (PDF page 40 and the ball table)",
+   "says": "250 um ball",
+   "used_in": [
+    "facts.json#/facts/14/value"
+   ]
+  },
+  "ball_pitch": {
+   "value": 400.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/e5704bcc-562c-4270-aaae-1a5f2a7aee31/content (PDF page 40 and the ball table)",
+   "says": "400 um pitch for that ball",
+   "used_in": [
+    "facts.json#/facts/13/value",
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/cells/ball_pitch"
+   ]
+  },
+  "ball_pad": {
+   "value": 225.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/e5704bcc-562c-4270-aaae-1a5f2a7aee31/content (PDF page 40 and the ball table)",
+   "says": "225 um copper pad",
+   "used_in": [
+    "facts.json#/facts/12/value",
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/cells/back_pad"
+   ]
+  },
+  "back_open": {
+   "value": 180.0,
+   "kind": "read",
+   "source": "https://repository.gatech.edu/server/api/core/bitstreams/e5704bcc-562c-4270-aaae-1a5f2a7aee31/content (PDF page 40 and the ball table)",
+   "says": "180 um opening, defined by the mask",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/back_opening"
+   ]
+  },
+  "back_open_enc": {
+   "value": 22.5,
+   "kind": "calculated",
+   "formula": "(ball_pad - back_open)/2",
+   "says": "metal around the opening",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/back_opening_enclosure"
+   ]
+  },
+  "back_open_space": {
+   "value": 220.0,
+   "kind": "calculated",
+   "formula": "ball_pitch - back_open",
+   "says": "edge to edge at the ball pitch",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/back_opening_space"
+   ]
+  },
+  "via_step": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "four small vias in a square on the axis of the hole, this far from it",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/cells/small_via_step"
+   ]
+  },
+  "round_tol": {
+   "value": 0.037108,
+   "kind": "calculated",
+   "formula": "back_open_enc*(pi/64)**2/2 + 2*grid",
+   "says": "allowance for round shapes drawn with 64 points: what the widest enclosure loses across the flats, and one grid step for each circle",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/round_allowance"
+   ]
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1",
+  "pdk": "synthetic_glass",
+  "description": "Attachment of Synthetic glass kit, invented. One method on the front face.",
+  "default_method": "g_bump",
+  "default_connection_library": [
+    "g_bump"
+  ],
+  "layer_registry": {
+    "GBump": {
+      "gds_layer": 541,
+      "gds_datatype": 36,
+      "material": "GBumpSolder",
+      "purpose": "bump body (3D, invented)"
+    }
+  },
+  "fab_anchors": {
+    "g_bump_anchor": {
+      "description": "Opening and pad metal on M2, invented",
+      "interposer_pdk": "synthetic-glass",
+      "adk_attachment_adapter": "synthetic_glass",
+      "layers": {
+        "passiv": "430/0",
+        "ubm": "431/0"
+      }
+    }
+  },
+  "methods": {
+    "g_bump": {
+      "description": "Solder bump on the front face (invented kit)",
+      "vendor": "none, invented",
+      "fab_anchor": "g_bump_anchor",
+      "body_diameter_um": 60.0,
+      "layers_3d": [
+        "GBump"
+      ],
+      "connection_stack": {
+        "layers": [
+          {
+            "name": "GBump",
+            "material": "GBumpSolder",
+            "height": 47.0,
+            "diameter": 60.0
+          }
+        ]
+      },
+      "fab_params": {
+        "passiv_opening_um": 50.0,
+        "tm2_enclosure_um": 20.0,
+        "ubm_enclosure_um": 5.0
+      },
+      "pitch_rules": {
+        "IXN_spacing": 90.0,
+        "IXN_pitch": 150.0
+      },
+      "adapter": "g_bump",
+      "stackup_fragment": "libs.tech/chiplet_studio/stackup_fragments/g_bump.stackup.yaml"
+    }
+  }
+}

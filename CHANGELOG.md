@@ -17,7 +17,12 @@ Files a design flow needs to start on Interposer X. No layer, rule or value chan
   must now have its cell in the layout; the ADK stops when one is missing.
 
 The repository became a collection, `synthetic-interposer-pdks`. Interposer X is its first kit and
-keeps its files where they were; its description moved from `README.md` to `INTERPOSER_X.md`.
+keeps its files where they were; its description moved from `README.md` to `INTERPOSER_X.md`. New beside it:
+
+- `examples/interposer_x_two_dies`, a routed layout of two dies on Interposer X, with its checks;
+- `kits/`, three more invented kits, each with a routed example: `synthetic_si_tsv`, `synthetic_glass` and
+  `synthetic_rdl`;
+- `AUTHORS` and `CITATION.cff`.
 
 ## 0.2.0
 

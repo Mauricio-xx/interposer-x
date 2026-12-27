@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+# Rule deck of the synthetic glass kit, an invented process. No rule value
+# stands here: all come from the kit's JSON files.
+#   klayout -b -r synthetic_glass.drc -rd input=<layout> [-rd report=<file.lyrdb>] [-rd package=<folder>]
+# The thickness of the layers on the glass is no matter of a layout and is not checked here.
+
+require 'json'
+raise "pass the layout with -rd input=<file>" unless $input
+PKG   = $package || File.expand_path("../../../..", File.dirname(__FILE__))
+tech  = JSON.parse(File.read(File.join(PKG, "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json")))
+extra = JSON.parse(File.read(File.join(PKG, "libs.tech/klayout/tech/drc/synthetic_glass_rules.json")))
+bump  = JSON.parse(File.read(File.join(PKG, "interconnect/manifest/interconnect_methods.json")))["methods"]["g_bump"]
+rule  = extra["rules"]
+tol   = rule["round_allowance"]
+
+source($input)
+report("Synthetic glass kit", $report || "#{File.basename($input, ".*")}_drc.lyrdb")
+
+name = {}
+layer = {}
+(tech["routing_layers"] + tech["vias"]).each do |l|
+  name[l["abstract_name"] || l["name"]] = l["emitter_name"]
+  layer[l["emitter_name"]] = input(l["gds_layer"], l["gds_datatype"])
+end
+extra["layers"].each { |n, gds| layer[n] = input(*gds.split("/").map(&:to_i)) }
+
+# The shapes that are not round and "size" across.
+def not_round(shapes, size, tol)
+  low, high = size - tol, size + tol
+  disc = Math::PI / 4
+  shapes - shapes.with_bbox_width(low.um, high.um).with_bbox_height(low.um, high.um)
+                 .with_area(0.995 * disc * low * low, disc * high * high)
+end
+
+# Metals: least width (.a) and space (.b).
+tech["routing_layers"].each do |l|
+  n, w, s = l.values_at("emitter_name", "min_width_um", "min_spacing_um")
+  layer[n].width(w.um, euclidian).output("#{n}.a", "#{n}.a : Min. #{n} width is #{w} um")
+  layer[n].space(s.um, euclidian).output("#{n}.b", "#{n}.b : Min. #{n} space is #{s} um")
+end
+
+# Cuts: size (.a), space (.b), enclosure by the metal below (.c) and above (.d).
+# The small vias are exact squares; the hole through the glass is round. The cut
+# grown by the enclosure must lie in the metal, so a cut without metal is found too.
+tech["vias"].each do |v|
+  n, size, space = v.values_at("emitter_name", "min_cut_width_um", "min_cut_spacing_um")
+  cut, round = layer[n], n == "TGV"
+  less = round ? tol : 0
+  wrong = round ? not_round(cut, size, tol) : cut.non_squares + cut.squares.without_bbox_width(size.um)
+  wrong.output("#{n}.a", "#{n}.a : #{n} is #{round ? "round and" : "a square,"} #{size} um across")
+  cut.space((space - less).um, euclidian).output("#{n}.b", "#{n}.b : Min. #{n} space is #{space} um")
+  [["c", 0, "enclosure_bottom_um"], ["d", 1, "enclosure_top_um"]].each do |id, side, key|
+    metal = name[v["connects"][side]]
+    cut.sized((v[key] - less).um).not(layer[metal]).output("#{n}.#{id}", "#{n}.#{id} : Min. #{metal} enclosure of #{n} is #{v[key]} um")
+  end
+end
+
+# The hole is tapered: its opening at the back is smaller and on the same axis.
+hole, small, step = layer["TGV"], layer["TGVBack"], rule["hole_step"]
+not_round(small, rule["hole_back"], tol).output("TGV.e", "TGV.e : The back opening of a hole is round and #{rule["hole_back"]} um across")
+(small.sized((step - tol).um).not(hole) + hole.not(small.sized((step + tol).um)))
+  .output("TGV.f", "TGV.f : Each hole has its back opening on the same axis, #{step} um inside the front opening")
+
+# Distances to the edge of the glass, against cracks from the cut edge.
+outline = layer["Outline"]
+hole.not(outline.sized(-rule["hole_to_edge"].um)).output("TGV.g", "TGV.g : Min. distance of a hole to the glass edge is #{rule["hole_to_edge"]} um")
+metals = tech["routing_layers"].map { |l| layer[l["emitter_name"]] }.inject(:+)
+metals.not(outline.sized(-rule["metal_to_edge"].um)).output("EDGE.a", "EDGE.a : Min. distance of metal to the glass edge is #{rule["metal_to_edge"]} um")
+
+# Bump sites: an opening of the front cover on M2 with the under-bump metal over it.
+fab = bump["fab_params"]
+opening, m2_enc, ubm_enc = fab.values_at("passiv_opening_um", "tm2_enclosure_um", "ubm_enclosure_um")
+space, width = bump["pitch_rules"]["IXN_spacing"], bump["body_diameter_um"]
+open, ubm = layer["FrontOpen"], layer["UBM"]
+open.sized((m2_enc - tol).um).not(layer["M2"]).output("PAD.a", "PAD.a : Min. M2 enclosure of the opening is #{m2_enc} um")
+(open.sized((ubm_enc - tol).um).not(ubm) + ubm.not(open.sized((ubm_enc + tol).um)))
+  .output("PAD.b", "PAD.b : The under-bump metal is the opening grown by #{ubm_enc} um")
+ubm.space((space - tol).um, euclidian).output("PAD.c", "PAD.c : Min. space of two bumps is #{space} um")
+not_round(ubm, width, tol).output("PAD.d", "PAD.d : A bump site is round and #{width} um across")
+
+# Ball pads: an opening of the back cover on BM2.
+back, size, enc, bspace = layer["BackOpen"], rule["back_opening"], rule["back_opening_enclosure"], rule["back_opening_space"]
+back.sized((enc - tol).um).not(layer["BM2"]).output("BP.a", "BP.a : Min. BM2 enclosure of the back opening is #{enc} um")
+not_round(back, size, tol).output("BP.b", "BP.b : A back opening is round and #{size} um across")
+back.space((bspace - tol).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
+pads = layer["BM2"].interacting(back)
+pads.not_interacting(hole).output("BP.d", "BP.d : A ball pad has a hole through the glass")
+pads.not_interacting(layer["BV1"]).output("BP.e", "BP.e : A ball pad has a small via to BM1")
+
+# Outline, grid and layers, over everything drawn.
+drawn = layer.reject { |n, _| n == "Outline" || n == "Text" }.values
+grid = tech["identity"]["manufacturing_grid_um"]
+drawn.inject(:+).not(outline).output("OUT.a", "OUT.a : Every shape lies inside the outline")
+(outline.count == 1 ? polygon_layer : extent).output("OUT.b", "OUT.b : The layout has exactly one outline")
+(drawn + [outline]).map { |l| l.ongrid(grid.um) }.inject(:+).output("GRID.a", "GRID.a : Every corner is on the #{grid} um grid")
+known = (tech["routing_layers"] + tech["vias"]).map { |l| "#{l["gds_layer"]}/#{l["gds_datatype"]}" } + extra["layers"].values
+strange = polygon_layer
+source.layout.layer_infos.each do |i|
+  gds = "#{i.layer}/#{i.datatype}"
+  strange += input(i.layer, i.datatype) unless known.include?(gds)
+end
+strange.output("LAY.a", "LAY.a : Every shape is on a layer of the kit")

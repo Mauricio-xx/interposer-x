@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Synthetic organic layers kit, four copper metals in polymer under moulded dies, without a substrate. Invented: it describes no real process and cannot be fabricated.
+
+# The r_pillar method of interconnect/manifest/interconnect_methods.json, in um.
+interconnect_rules['IXN_spacing']  = 35.0  # edge to edge between two pillars
+interconnect_rules['IXN_pitch']    = 55.0  # centre to centre
+interconnect_rules['IXN_pad_size'] = 20.0  # width of the pillar, the region the interposer adapter gives

@@ -1,0 +1,167 @@
+{
+  "note": "Facts of the synthetic glass kit that the file formats used here have no place for. Not a format of its own: a list, for people and for the next version of those formats.",
+  "facts": [
+    {
+      "name": "hole, across at the back",
+      "value": 29,
+      "unit": "um",
+      "no_field": "routing tech: a via has one width"
+    },
+    {
+      "name": "hole, wall angle",
+      "value": 88.0,
+      "unit": "degree",
+      "no_field": "the same"
+    },
+    {
+      "name": "hole, copper length",
+      "value": 320.0,
+      "unit": "um",
+      "no_field": "routing tech: a via has no length and does not say that it crosses the body"
+    },
+    {
+      "name": "hole, front edge to glass edge",
+      "value": 300.0,
+      "unit": "um",
+      "no_field": "routing tech: no distance to the outline"
+    },
+    {
+      "name": "metal to glass edge",
+      "value": 160.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "layers on both faces together",
+      "value": 72.0,
+      "unit": "um",
+      "no_field": "stack: front face only, no limit"
+    },
+    {
+      "name": "their limit",
+      "value": 75.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "BM1 top",
+      "value": -310.0,
+      "unit": "um",
+      "no_field": "stack: metals under z = 0"
+    },
+    {
+      "name": "BM1 bottom",
+      "value": -315.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "BM2 top",
+      "value": -325.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "BM2 bottom",
+      "value": -330.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "lowest face of the body",
+      "value": -336.0,
+      "unit": "um",
+      "no_field": "stack: body thickness is substrate plus attach plane"
+    },
+    {
+      "name": "back pad, across",
+      "value": 225.0,
+      "unit": "um",
+      "no_field": "manifest: attach.side is top alone"
+    },
+    {
+      "name": "back pad pitch",
+      "value": 400.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "ball, across",
+      "value": 250.0,
+      "unit": "um",
+      "no_field": "manifest: external knows wire bond alone"
+    },
+    {
+      "name": "glass, heat conductivity",
+      "value": 1.058,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "glass, expansion",
+      "value": 5.5,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "glass, stiffness",
+      "value": 74.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "glass, Poisson ratio",
+      "value": 0.22,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, heat conductivity",
+      "value": 380.0,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, expansion",
+      "value": 17.0,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, stiffness",
+      "value": 125.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, Poisson ratio",
+      "value": 0.34,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, heat conductivity",
+      "value": 0.29,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, expansion",
+      "value": 20.0,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, stiffness",
+      "value": 13.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, Poisson ratio",
+      "value": 0.3,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    }
+  ]
+}

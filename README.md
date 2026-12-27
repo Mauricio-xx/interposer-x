@@ -25,14 +25,23 @@ manufacturing. Do not take a value from here as a reference for a real design.
 | Kit | What it is | Read |
 | --- | --- | --- |
 | Interposer X | A passive silicon interposer with four metals on one face and no through vias | [INTERPOSER_X.md](INTERPOSER_X.md) |
+| synthetic_si_tsv | Silicon with vias through it, metals on both faces | [README](kits/synthetic_si_tsv/README.md) |
+| synthetic_glass | Glass with holes through it, metals on both faces | [README](kits/synthetic_glass/README.md) |
+| synthetic_rdl | Four metals in polymer, without a substrate | [README](kits/synthetic_rdl/README.md) |
 
-Interposer X is the first kit of the collection and, today, the only one. Its files are at the top of
+Interposer X is the first kit of the collection and the most complete one. Its files are at the top of
 this repository, and [INTERPOSER_X.md](INTERPOSER_X.md) says what each one holds, how to install it
-and how to run its checks.
+and how to run its checks. [Two dies on it](examples/interposer_x_two_dies/README.md) are routed and
+drawn as an example.
+
+The other three are in `kits/`. Each asks something of a tool that Interposer X does not, and each has
+one routed example with its own rule deck. None of the four was taken through a whole chiplet design
+flow; [kits/README.md](kits/README.md) says what was run and what was not.
 
 ## Versions
 
-The tags `v0.1.0` and `v0.2.0` are versions of Interposer X. [CHANGELOG.md](CHANGELOG.md) says what
+The tags `v0.1.0` and `v0.2.0`, and version 0.3.0, are versions of Interposer X. The kits in `kits/` have
+their own revision, in their `technology.json`; it is 0.0.1 for each. [CHANGELOG.md](CHANGELOG.md) says what
 changed. To use a kit in a test, name a tag or a commit, so that the result can be repeated.
 
 This repository was called `interposer-x` when those versions were made. The old address leads here.
@@ -40,4 +49,5 @@ This repository was called `interposer-x` when those versions were made. The old
 ## Licence
 
 Apache-2.0, see [LICENSE](LICENSE). Parts adapted from other projects are listed in
-[NOTICE](NOTICE).
+[NOTICE](NOTICE). The authors are in [AUTHORS](AUTHORS), and [CITATION.cff](CITATION.cff) says how to
+cite this repository.

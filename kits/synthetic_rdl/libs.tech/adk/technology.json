@@ -1,0 +1,34 @@
+{
+  "schema": "technology-package",
+  "schema_version": "1.0",
+  "id": "synthetic_rdl",
+  "roles": [
+    "carrier"
+  ],
+  "revision": "0.0.1",
+  "description": "Synthetic organic layers kit, four copper metals in polymer under moulded dies, without a substrate. Invented: it describes no real process and cannot be fabricated.",
+  "dbu_um": 0.001,
+  "manufacturing_grid_um": 0.005,
+  "routing": {
+    "accepted": {
+      "major": 1,
+      "min_minor": 3
+    },
+    "default_variant": "wires",
+    "variants": {
+      "wires": {
+        "path": "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json",
+        "sha256": "c016094a59ae34a177d33bfdfce7dfaca2dae27deb53fcf24a501c75e635b333"
+      }
+    }
+  },
+  "stack": {
+    "path": "libs.tech/synthetic_rdl_stack.json"
+  },
+  "attach": {
+    "side": "top",
+    "methods": [
+      "r_pillar"
+    ]
+  }
+}

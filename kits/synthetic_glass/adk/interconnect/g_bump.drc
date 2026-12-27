@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Synthetic glass kit, a passive glass interposer with holes through the glass and two metals on each face. Invented: it describes no real process and cannot be fabricated.
+
+# The g_bump method of interconnect/manifest/interconnect_methods.json, in um.
+interconnect_rules['IXN_spacing']  = 90.0  # edge to edge between two bumps
+interconnect_rules['IXN_pitch']    = 150.0  # centre to centre
+interconnect_rules['IXN_pad_size'] = 60.0  # width of the bump, the region the interposer adapter gives

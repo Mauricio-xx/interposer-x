@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "note": "Synthetic silicon TSV kit, in um, z = 0 at the front face of the silicon. The front face only: this format has no place for a back metal; see facts.json.",
+  "substrate": {
+    "material": "Si",
+    "epsilon_r": 11.9,
+    "loss_tangent": 0.0,
+    "thickness_um": 100.0,
+    "source": "provenance.json"
+  },
+  "beol": {
+    "attachment_surface_z_um": 20.0,
+    "dielectric": {
+      "material": "polyimide",
+      "epsilon_r": 3.2,
+      "loss_tangent": 0.008
+    },
+    "metals": [
+      {
+        "name": "M1",
+        "zmin_um": 2.0,
+        "zmax_um": 4.0
+      },
+      {
+        "name": "M2",
+        "zmin_um": 10.0,
+        "zmax_um": 12.0
+      },
+      {
+        "name": "M3",
+        "zmin_um": 18.0,
+        "zmax_um": 20.0
+      }
+    ],
+    "passivation": [
+      {
+        "name": "cover",
+        "material": "polyimide",
+        "epsilon_r": 3.2,
+        "loss_tangent": 0.008,
+        "thickness_um": 6.0
+      }
+    ],
+    "passivation_source": "provenance.json"
+  }
+}

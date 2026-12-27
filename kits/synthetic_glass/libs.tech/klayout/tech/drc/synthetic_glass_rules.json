@@ -1,0 +1,28 @@
+{
+  "note": "Rule values of the kit that the routing file and the attachment file have no place for, in um, and the layers beside the metals and cuts.",
+  "layers": {
+    "TGVBack": "414/0",
+    "FrontOpen": "430/0",
+    "UBM": "431/0",
+    "BackOpen": "432/0",
+    "Outline": "433/0",
+    "Text": "434/0",
+    "BumpBody": "541/36"
+  },
+  "rules": {
+    "hole_back": 29,
+    "hole_step": 10.5,
+    "hole_to_edge": 300.0,
+    "metal_to_edge": 160.0,
+    "back_opening": 180.0,
+    "back_opening_enclosure": 22.5,
+    "back_opening_space": 220.0,
+    "round_allowance": 0.037108
+  },
+  "cells": {
+    "landing": 70.0,
+    "back_pad": 225.0,
+    "ball_pitch": 400.0,
+    "small_via_step": 10.0
+  }
+}

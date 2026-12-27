@@ -1,0 +1,197 @@
+{
+  "note": "Facts of the synthetic silicon TSV kit that the file formats used here have no place for. Not a format of its own: a list, for people and for the next version of those formats.",
+  "facts": [
+    {
+      "name": "silicon, back oxide",
+      "value": 0.5,
+      "unit": "um",
+      "no_field": "stack: one dielectric, front face only"
+    },
+    {
+      "name": "polymer under BM1",
+      "value": 3.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "polymer over BM1",
+      "value": 7.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "BM1 bottom",
+      "value": -108.5,
+      "unit": "um",
+      "no_field": "stack: metals under z = 0"
+    },
+    {
+      "name": "BM1 top",
+      "value": -103.5,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "lowest face of the body",
+      "value": -115.5,
+      "unit": "um",
+      "no_field": "stack: body thickness is substrate plus attach plane"
+    },
+    {
+      "name": "through via, length as drawn",
+      "value": 105.5,
+      "unit": "um",
+      "no_field": "routing tech: a via has no length and does not say that it crosses the silicon"
+    },
+    {
+      "name": "through via, liner oxide",
+      "value": 0.5,
+      "unit": "um",
+      "no_field": "routing tech: via"
+    },
+    {
+      "name": "through via, keep-out from its edge",
+      "value": 10.0,
+      "unit": "um",
+      "no_field": "routing tech: via"
+    },
+    {
+      "name": "through via resistance at 1 GHz",
+      "value": 0.045,
+      "unit": "Ohm",
+      "no_field": "routing tech: DC only"
+    },
+    {
+      "name": "through via inductance at 1 GHz",
+      "value": 68.0,
+      "unit": "pH",
+      "no_field": "routing tech: via"
+    },
+    {
+      "name": "through via capacitance at 1 GHz",
+      "value": 22.0,
+      "unit": "fF",
+      "no_field": "routing tech: via"
+    },
+    {
+      "name": "silicon resistivity",
+      "value": 100.0,
+      "unit": "Ohm cm",
+      "no_field": "stack: substrate"
+    },
+    {
+      "name": "back pad, across",
+      "value": 240.0,
+      "unit": "um",
+      "no_field": "manifest: attach.side is top alone"
+    },
+    {
+      "name": "back pad pitch",
+      "value": 500.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "ball, across",
+      "value": 255.0,
+      "unit": "um",
+      "no_field": "manifest: external knows wire bond alone"
+    },
+    {
+      "name": "copper, heat conductivity",
+      "value": 380.0,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, expansion",
+      "value": 16.5,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, stiffness",
+      "value": 110.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, Poisson ratio",
+      "value": 0.35,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "silicon, heat conductivity",
+      "value": 156.0,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "silicon, expansion",
+      "value": 2.49,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "silicon, stiffness",
+      "value": 130.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "silicon, Poisson ratio",
+      "value": 0.3,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "oxide, heat conductivity",
+      "value": 1.3,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "oxide, expansion",
+      "value": 0.5,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "oxide, stiffness",
+      "value": 70.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "oxide, Poisson ratio",
+      "value": 0.16,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, heat conductivity",
+      "value": 0.19,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, expansion",
+      "value": 20.0,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, stiffness",
+      "value": 3.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, Poisson ratio",
+      "value": 0.35,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    }
+  ]
+}

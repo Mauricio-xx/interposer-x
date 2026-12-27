@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Follow the nets in the drawn layout with KLayout and compare them with pads.json.
+
+    python read_nets.py <layout.gds>
+
+Each pad must stand on metal, the pads of a net on one piece, and no piece may
+hold pads of two nets. Exits 0 when so, 1 when not.
+"""
+import json
+import sys
+from pathlib import Path
+
+import klayout.db as db
+
+from draw import HERE, Kit
+
+
+def read_nets(gds, kit=None):
+    kit = kit or Kit()
+    layout = db.Layout()
+    layout.read(str(gds))
+    extractor = db.LayoutToNetlist(db.RecursiveShapeIterator(layout, layout.top_cell(), []))
+    names = [*kit.metals, *(via["emitter_name"] for via in kit.vias.values())]
+    region = {name: extractor.make_layer(layout.layer(*kit.layers[name]), name) for name in names}
+    for shapes in region.values():
+        extractor.connect(shapes)
+    for (below, above), via in kit.vias.items():
+        cut = region[via["emitter_name"]]
+        extractor.connect(region[below], cut)
+        extractor.connect(cut, region[above])
+    extractor.extract_netlist()
+
+    pieces, no_metal = {}, []
+    for pad in json.loads((HERE / "pads.json").read_text())["pads"]:
+        piece = extractor.probe_net(region["TM"], db.DPoint(pad["x"], pad["y"]))
+        if piece is None:
+            no_metal.append(f"{pad['component']} {pad['pad']}")
+        else:
+            pieces.setdefault(pad["net"], set()).add(piece.cluster_id)
+    names = sorted(pieces)
+    return {"nets": len(names), "no_metal": no_metal, "open": [n for n in names if len(pieces[n]) > 1],
+            "shorted": [[a, b] for i, a in enumerate(names) for b in names[i + 1:] if pieces[a] & pieces[b]]}
+
+
+if __name__ == "__main__":
+    found = read_nets(Path(sys.argv[1]))
+    print(json.dumps(found))
+    sys.exit(bool(found["no_metal"] or found["open"] or found["shorted"]))

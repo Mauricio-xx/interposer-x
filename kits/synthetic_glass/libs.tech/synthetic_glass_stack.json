@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "note": "Synthetic glass kit, in um, z = 0 at the front face of the glass. The front face only: this format has no place for back metals; see facts.json.",
+  "substrate": {
+    "material": "glass",
+    "epsilon_r": 5.5,
+    "loss_tangent": 0.006,
+    "thickness_um": 300.0,
+    "source": "provenance.json"
+  },
+  "beol": {
+    "attachment_surface_z_um": 30.0,
+    "dielectric": {
+      "material": "build-up polymer",
+      "epsilon_r": 3.3,
+      "loss_tangent": 0.0044
+    },
+    "metals": [
+      {
+        "name": "M1",
+        "zmin_um": 10.0,
+        "zmax_um": 15.0
+      },
+      {
+        "name": "M2",
+        "zmin_um": 25.0,
+        "zmax_um": 30.0
+      }
+    ],
+    "passivation": [
+      {
+        "name": "cover",
+        "material": "build-up polymer",
+        "epsilon_r": 3.3,
+        "loss_tangent": 0.0044,
+        "thickness_um": 6.0
+      }
+    ],
+    "passivation_source": "provenance.json"
+  }
+}

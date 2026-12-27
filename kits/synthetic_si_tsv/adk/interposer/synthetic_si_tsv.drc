@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Synthetic silicon TSV kit, a passive silicon interposer with through vias and one back metal. Invented: it describes no real process and cannot be fabricated.
+
+# What the assembly checks take as the place of a pillar: the under-bump metal
+# (331/0, the pillar's own width) over an opening of the front cover (330/0).
+# The balls sit on the back metal and are not named here.
+pad_open = polygons(330, 0)
+ubm      = polygons(331, 0)
+
+chiplet_attachment_input = ubm.interacting(pad_open)

@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: Apache-2.0
+# Rule deck of the synthetic silicon TSV kit, an invented process. No rule value
+# stands here: all come from the kit's JSON files.
+#   klayout -b -r synthetic_si_tsv.drc -rd input=<layout> [-rd report=<file.lyrdb>] [-rd package=<folder>]
+
+require 'json'
+raise "pass the layout with -rd input=<file>" unless $input
+PKG    = $package || File.expand_path("../../../..", File.dirname(__FILE__))
+tech   = JSON.parse(File.read(File.join(PKG, "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json")))
+extra  = JSON.parse(File.read(File.join(PKG, "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json")))
+pillar = JSON.parse(File.read(File.join(PKG, "interconnect/manifest/interconnect_methods.json")))["methods"]["v_pillar"]
+rule   = extra["rules"]
+tol    = rule["round_allowance"]
+
+source($input)
+report("Synthetic silicon TSV kit", $report || "#{File.basename($input, ".*")}_drc.lyrdb")
+
+name = {}
+layer = {}
+(tech["routing_layers"] + tech["vias"]).each do |l|
+  name[l["abstract_name"] || l["name"]] = l["emitter_name"]
+  layer[l["emitter_name"]] = input(l["gds_layer"], l["gds_datatype"])
+end
+extra["layers"].each { |n, gds| layer[n] = input(*gds.split("/").map(&:to_i)) }
+
+# Metals: least width (.a) and space (.b).
+tech["routing_layers"].each do |l|
+  n, w, s = l.values_at("emitter_name", "min_width_um", "min_spacing_um")
+  layer[n].width(w.um, euclidian).output("#{n}.a", "#{n}.a : Min. #{n} width is #{w} um")
+  layer[n].space(s.um, euclidian).output("#{n}.b", "#{n}.b : Min. #{n} space is #{s} um")
+end
+
+# Cuts: exact square (.a), space (.b), enclosure by the metal below (.c) and above (.d).
+# The cut grown by the enclosure must lie in the metal, so a cut without metal is found too.
+tech["vias"].each do |v|
+  n, size, space = v.values_at("emitter_name", "min_cut_width_um", "min_cut_spacing_um")
+  cut = layer[n]
+  (cut.non_squares + cut.squares.without_bbox_width(size.um)).output("#{n}.a", "#{n}.a : #{n} is a #{size} um square")
+  cut.space(space.um, euclidian).output("#{n}.b", "#{n}.b : Min. #{n} space is #{space} um")
+  [["c", 0, "enclosure_bottom_um"], ["d", 1, "enclosure_top_um"]].each do |id, side, key|
+    metal = name[v["connects"][side]]
+    cut.sized(v[key].um).not(layer[metal]).output("#{n}.#{id}", "#{n}.#{id} : Min. #{metal} enclosure of #{n} is #{v[key]} um")
+  end
+end
+keepout = rule["tsv_keepout"]
+# The keep-out is a distance from the via's edge, so it is round at the corners.
+# M1 inside the keep-out of a via must be a piece that reaches that via.
+(layer["M1"] & layer["TSV"].sized(keepout.um).rounded_corners(0, keepout.um, 256)).not_interacting(layer["TSV"])
+  .output("TSV.e", "TSV.e : M1 of another net stays #{keepout} um away from a through via")
+
+# Pillar sites: an opening of the front cover on M3 with the under-bump metal over it.
+fab = pillar["fab_params"]
+opening, m3_enc, ubm_enc = fab.values_at("passiv_opening_um", "tm2_enclosure_um", "ubm_enclosure_um")
+space, width = pillar["pitch_rules"]["IXN_spacing"], pillar["body_diameter_um"]
+open, ubm = layer["FrontOpen"], layer["UBM"]
+open.sized((m3_enc - tol).um).not(layer["M3"]).output("PAD.a", "PAD.a : Min. M3 enclosure of the opening is #{m3_enc} um")
+(open.sized((ubm_enc - tol).um).not(ubm) + ubm.not(open.sized((ubm_enc + tol).um)))
+  .output("PAD.b", "PAD.b : The under-bump metal is the opening grown by #{ubm_enc} um")
+ubm.space((space - tol).um, euclidian).output("PAD.c", "PAD.c : Min. space of two pillars is #{space} um")
+(ubm - ubm.with_bbox_width((width - tol).um, (width + tol).um).with_bbox_height((width - tol).um, (width + tol).um))
+  .output("PAD.d", "PAD.d : A pillar site is #{width} um across")
+
+# Back pads: an opening of the back cover on BM1.
+back, size, enc, bspace = layer["BackOpen"], rule["back_opening"], rule["back_opening_enclosure"], rule["back_opening_space"]
+back.sized((enc - tol).um).not(layer["BM1"]).output("BP.a", "BP.a : Min. BM1 enclosure of the back opening is #{enc} um")
+(back - back.with_bbox_width((size - tol).um, (size + tol).um).with_bbox_height((size - tol).um, (size + tol).um))
+  .output("BP.b", "BP.b : A back opening is #{size} um across")
+back.space((bspace - tol).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
+
+layer["BM1"].interacting(back).not_interacting(layer["TSV"]).output("BP.d", "BP.d : A back pad has a through via")
+
+# Outline, grid and layers, over everything drawn.
+drawn = layer.reject { |n, _| n == "Outline" || n == "Text" }.values
+grid = tech["identity"]["manufacturing_grid_um"]
+drawn.inject(:+).not(layer["Outline"]).output("OUT.a", "OUT.a : Every shape lies inside the outline")
+one = layer["Outline"].count == 1
+(one ? polygon_layer : extent).output("OUT.b", "OUT.b : The layout has exactly one outline")
+(drawn + [layer["Outline"]]).map { |l| l.ongrid(grid.um) }.inject(:+).output("GRID.a", "GRID.a : Every corner is on the #{grid} um grid")
+known = (tech["routing_layers"] + tech["vias"]).map { |l| "#{l["gds_layer"]}/#{l["gds_datatype"]}" } + extra["layers"].values
+strange = polygon_layer
+source.layout.layer_infos.each do |i|
+  gds = "#{i.layer}/#{i.datatype}"
+  strange += input(i.layer, i.datatype) unless known.include?(gds)
+end
+strange.output("LAY.a", "LAY.a : Every shape is on a layer of the kit")

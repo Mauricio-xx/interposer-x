@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 The Interposer X Authors
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: synthetic-interposer-pdks
+abstract: "Synthetic interposer PDKs: invented, open design kits for testing chiplet design tools. Not fabricable."
+authors:
+  - family-names: Montanares
+    given-names: Mauricio
+repository-code: "https://github.com/Mauricio-xx/synthetic-interposer-pdks"
+license: Apache-2.0
+version: "0.3.0"
+date-released: "2026-12-27"

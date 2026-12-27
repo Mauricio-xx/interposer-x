@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Synthetic organic layers kit, four copper metals in polymer under moulded dies, without a substrate. Invented: it describes no real process and cannot be fabricated.
+
+# What the assembly checks take as the place of a pillar: the under-bump metal
+# (631/0, the pillar's own width) over an opening of the top cover (630/0).
+# The balls sit on the lowest metal and are not named here.
+pad_open = polygons(630, 0)
+ubm      = polygons(631, 0)
+
+chiplet_attachment_input = ubm.interacting(pad_open)

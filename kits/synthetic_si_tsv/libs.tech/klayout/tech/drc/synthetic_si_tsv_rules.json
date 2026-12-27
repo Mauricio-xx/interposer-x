@@ -1,0 +1,23 @@
+{
+  "note": "Rule values of the kit that the routing file and the attachment file have no place for, in um, and the layers beside the metals and cuts.",
+  "layers": {
+    "FrontOpen": "330/0",
+    "UBM": "331/0",
+    "BackOpen": "332/0",
+    "Outline": "333/0",
+    "Text": "334/0",
+    "PillarBody": "531/36"
+  },
+  "rules": {
+    "tsv_keepout": 10.0,
+    "back_opening": 200.0,
+    "back_opening_enclosure": 20.0,
+    "back_opening_space": 300.0,
+    "round_allowance": 0.034096
+  },
+  "cells": {
+    "tsv_landing_half": 11.0,
+    "back_pad": 240.0,
+    "ball_pitch": 500.0
+  }
+}

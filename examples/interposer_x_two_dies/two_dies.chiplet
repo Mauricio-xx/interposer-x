@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: Apache-2.0
+# Two dies of 5 x 5 pads on Interposer X, 25 nets. A system file as described in
+# https://github.com/IHP-GmbH/chiplet-system-spec
+format_version: "1.0"
+assembly:
+  name: "two_dies"
+  description: "Two 5 x 5 pad dies on Interposer X, 25 nets, rows reversed so that the nets cross"
+  units: um
+technologies:
+  interposer_x: {description: "Interposer X, fictional", dbu: 0.001}
+  sg13g2: {description: "die technology named by the bump method", dbu: 0.001}
+components:
+  - id: interposer
+    type: interposer
+    technology: interposer_x
+    anchor: bbox_center
+    top_cell: INTERPOSER
+    position: {x: 1400.0, y: 800.0, z: 0.0}
+    dimensions: {width: 2800.0, height: 1600.0, thickness: 8.6}
+    attachment_surface_z: 8.6
+  - id: U1
+    type: die
+    technology: sg13g2
+    anchor: bbox_center
+    orientation: flip_chip
+    connection: x_sbump
+    top_cell: TRIAL_U1
+    position: {x: 700.0, y: 800.0, z: 78.6}
+    dimensions: {width: 1000.0, height: 1000.0, thickness: 750.0}
+    rotation: {z: 0.0}
+  - id: U2
+    type: die
+    technology: sg13g2
+    anchor: bbox_center
+    orientation: flip_chip
+    connection: x_sbump
+    top_cell: TRIAL_U2
+    position: {x: 2100.0, y: 800.0, z: 78.6}
+    dimensions: {width: 1000.0, height: 1000.0, thickness: 750.0}
+    rotation: {z: 0.0}
+netlist:
+  nets:
+    - name: n00
+      connections:
+        - {component: U1, pin: P00, layer: TM}
+        - {component: U2, pin: P40, layer: TM}
+    - name: n01
+      connections:
+        - {component: U1, pin: P01, layer: TM}
+        - {component: U2, pin: P41, layer: TM}
+    - name: n02
+      connections:
+        - {component: U1, pin: P02, layer: TM}
+        - {component: U2, pin: P42, layer: TM}
+    - name: n03
+      connections:
+        - {component: U1, pin: P03, layer: TM}
+        - {component: U2, pin: P43, layer: TM}
+    - name: n04
+      connections:
+        - {component: U1, pin: P04, layer: TM}
+        - {component: U2, pin: P44, layer: TM}
+    - name: n10
+      connections:
+        - {component: U1, pin: P10, layer: TM}
+        - {component: U2, pin: P30, layer: TM}
+    - name: n11
+      connections:
+        - {component: U1, pin: P11, layer: TM}
+        - {component: U2, pin: P31, layer: TM}
+    - name: n12
+      connections:
+        - {component: U1, pin: P12, layer: TM}
+        - {component: U2, pin: P32, layer: TM}
+    - name: n13
+      connections:
+        - {component: U1, pin: P13, layer: TM}
+        - {component: U2, pin: P33, layer: TM}
+    - name: n14
+      connections:
+        - {component: U1, pin: P14, layer: TM}
+        - {component: U2, pin: P34, layer: TM}
+    - name: n20
+      connections:
+        - {component: U1, pin: P20, layer: TM}
+        - {component: U2, pin: P20, layer: TM}
+    - name: n21
+      connections:
+        - {component: U1, pin: P21, layer: TM}
+        - {component: U2, pin: P21, layer: TM}
+    - name: n22
+      connections:
+        - {component: U1, pin: P22, layer: TM}
+        - {component: U2, pin: P22, layer: TM}
+    - name: n23
+      connections:
+        - {component: U1, pin: P23, layer: TM}
+        - {component: U2, pin: P23, layer: TM}
+    - name: n24
+      connections:
+        - {component: U1, pin: P24, layer: TM}
+        - {component: U2, pin: P24, layer: TM}
+    - name: n30
+      connections:
+        - {component: U1, pin: P30, layer: TM}
+        - {component: U2, pin: P10, layer: TM}
+    - name: n31
+      connections:
+        - {component: U1, pin: P31, layer: TM}
+        - {component: U2, pin: P11, layer: TM}
+    - name: n32
+      connections:
+        - {component: U1, pin: P32, layer: TM}
+        - {component: U2, pin: P12, layer: TM}
+    - name: n33
+      connections:
+        - {component: U1, pin: P33, layer: TM}
+        - {component: U2, pin: P13, layer: TM}
+    - name: n34
+      connections:
+        - {component: U1, pin: P34, layer: TM}
+        - {component: U2, pin: P14, layer: TM}
+    - name: n40
+      connections:
+        - {component: U1, pin: P40, layer: TM}
+        - {component: U2, pin: P00, layer: TM}
+    - name: n41
+      connections:
+        - {component: U1, pin: P41, layer: TM}
+        - {component: U2, pin: P01, layer: TM}
+    - name: n42
+      connections:
+        - {component: U1, pin: P42, layer: TM}
+        - {component: U2, pin: P02, layer: TM}
+    - name: n43
+      connections:
+        - {component: U1, pin: P43, layer: TM}
+        - {component: U2, pin: P03, layer: TM}
+    - name: n44
+      connections:
+        - {component: U1, pin: P44, layer: TM}
+        - {component: U2, pin: P04, layer: TM}

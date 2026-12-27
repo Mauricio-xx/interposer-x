@@ -1,0 +1,532 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN example ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 4800000 4800000 ) ;
+TRACKS X 25000 DO 191 STEP 25000 LAYER M1 ;
+TRACKS Y 25000 DO 191 STEP 25000 LAYER M1 ;
+TRACKS X 25000 DO 191 STEP 25000 LAYER M2 ;
+TRACKS Y 25000 DO 191 STEP 25000 LAYER M2 ;
+GCELLGRID X 0 DO 12 STEP 375000 ;
+GCELLGRID Y 0 DO 12 STEP 375000 ;
+COMPONENTS 128 ;
+    - ball_n00 back_pad + FIXED ( 965000 965000 ) N ;
+    - ball_n01 back_pad + FIXED ( 965000 1365000 ) N ;
+    - ball_n02 back_pad + FIXED ( 965000 1765000 ) N ;
+    - ball_n03 back_pad + FIXED ( 965000 2165000 ) N ;
+    - ball_n04 back_pad + FIXED ( 965000 2565000 ) N ;
+    - ball_n05 back_pad + FIXED ( 965000 2965000 ) N ;
+    - ball_n06 back_pad + FIXED ( 965000 3365000 ) N ;
+    - ball_n07 back_pad + FIXED ( 965000 3765000 ) N ;
+    - ball_n10 back_pad + FIXED ( 1365000 965000 ) N ;
+    - ball_n11 back_pad + FIXED ( 1365000 1365000 ) N ;
+    - ball_n12 back_pad + FIXED ( 1365000 1765000 ) N ;
+    - ball_n13 back_pad + FIXED ( 1365000 2165000 ) N ;
+    - ball_n14 back_pad + FIXED ( 1365000 2565000 ) N ;
+    - ball_n15 back_pad + FIXED ( 1365000 2965000 ) N ;
+    - ball_n16 back_pad + FIXED ( 1365000 3365000 ) N ;
+    - ball_n17 back_pad + FIXED ( 1365000 3765000 ) N ;
+    - ball_n20 back_pad + FIXED ( 1765000 965000 ) N ;
+    - ball_n21 back_pad + FIXED ( 1765000 1365000 ) N ;
+    - ball_n22 back_pad + FIXED ( 1765000 1765000 ) N ;
+    - ball_n23 back_pad + FIXED ( 1765000 2165000 ) N ;
+    - ball_n24 back_pad + FIXED ( 1765000 2565000 ) N ;
+    - ball_n25 back_pad + FIXED ( 1765000 2965000 ) N ;
+    - ball_n26 back_pad + FIXED ( 1765000 3365000 ) N ;
+    - ball_n27 back_pad + FIXED ( 1765000 3765000 ) N ;
+    - ball_n30 back_pad + FIXED ( 2165000 965000 ) N ;
+    - ball_n31 back_pad + FIXED ( 2165000 1365000 ) N ;
+    - ball_n32 back_pad + FIXED ( 2165000 1765000 ) N ;
+    - ball_n33 back_pad + FIXED ( 2165000 2165000 ) N ;
+    - ball_n34 back_pad + FIXED ( 2165000 2565000 ) N ;
+    - ball_n35 back_pad + FIXED ( 2165000 2965000 ) N ;
+    - ball_n36 back_pad + FIXED ( 2165000 3365000 ) N ;
+    - ball_n37 back_pad + FIXED ( 2165000 3765000 ) N ;
+    - ball_n40 back_pad + FIXED ( 2565000 965000 ) N ;
+    - ball_n41 back_pad + FIXED ( 2565000 1365000 ) N ;
+    - ball_n42 back_pad + FIXED ( 2565000 1765000 ) N ;
+    - ball_n43 back_pad + FIXED ( 2565000 2165000 ) N ;
+    - ball_n44 back_pad + FIXED ( 3765000 3765000 ) N ;
+    - ball_n45 back_pad + FIXED ( 2565000 2965000 ) N ;
+    - ball_n46 back_pad + FIXED ( 2565000 3365000 ) N ;
+    - ball_n47 back_pad + FIXED ( 2565000 3765000 ) N ;
+    - ball_n50 back_pad + FIXED ( 2965000 965000 ) N ;
+    - ball_n51 back_pad + FIXED ( 2965000 1365000 ) N ;
+    - ball_n52 back_pad + FIXED ( 2965000 1765000 ) N ;
+    - ball_n53 back_pad + FIXED ( 2965000 2165000 ) N ;
+    - ball_n54 back_pad + FIXED ( 2965000 2565000 ) N ;
+    - ball_n55 back_pad + FIXED ( 2965000 2965000 ) N ;
+    - ball_n56 back_pad + FIXED ( 2965000 3365000 ) N ;
+    - ball_n57 back_pad + FIXED ( 2965000 3765000 ) N ;
+    - ball_n60 back_pad + FIXED ( 3365000 965000 ) N ;
+    - ball_n61 back_pad + FIXED ( 3365000 1365000 ) N ;
+    - ball_n62 back_pad + FIXED ( 3365000 1765000 ) N ;
+    - ball_n63 back_pad + FIXED ( 3365000 2165000 ) N ;
+    - ball_n64 back_pad + FIXED ( 3365000 2565000 ) N ;
+    - ball_n65 back_pad + FIXED ( 3365000 2965000 ) N ;
+    - ball_n66 back_pad + FIXED ( 3365000 3365000 ) N ;
+    - ball_n67 back_pad + FIXED ( 3365000 3765000 ) N ;
+    - ball_n70 back_pad + FIXED ( 3765000 965000 ) N ;
+    - ball_n71 back_pad + FIXED ( 3765000 1365000 ) N ;
+    - ball_n72 back_pad + FIXED ( 3765000 1765000 ) N ;
+    - ball_n73 back_pad + FIXED ( 3765000 2165000 ) N ;
+    - ball_n74 back_pad + FIXED ( 3765000 2565000 ) N ;
+    - ball_n75 back_pad + FIXED ( 3765000 2965000 ) N ;
+    - ball_n76 back_pad + FIXED ( 3765000 3365000 ) N ;
+    - ball_n77 back_pad + FIXED ( 2565000 2565000 ) N ;
+    - die_n00 front_pad + FIXED ( 1505000 1505000 ) N ;
+    - die_n01 front_pad + FIXED ( 1505000 1655000 ) N ;
+    - die_n02 front_pad + FIXED ( 1505000 1805000 ) N ;
+    - die_n03 front_pad + FIXED ( 1505000 1955000 ) N ;
+    - die_n04 front_pad + FIXED ( 1505000 2105000 ) N ;
+    - die_n05 front_pad + FIXED ( 1505000 2255000 ) N ;
+    - die_n06 front_pad + FIXED ( 1505000 2405000 ) N ;
+    - die_n07 front_pad + FIXED ( 1505000 2555000 ) N ;
+    - die_n10 front_pad + FIXED ( 1655000 1505000 ) N ;
+    - die_n11 front_pad + FIXED ( 1655000 1655000 ) N ;
+    - die_n12 front_pad + FIXED ( 1655000 1805000 ) N ;
+    - die_n13 front_pad + FIXED ( 1655000 1955000 ) N ;
+    - die_n14 front_pad + FIXED ( 1655000 2105000 ) N ;
+    - die_n15 front_pad + FIXED ( 1655000 2255000 ) N ;
+    - die_n16 front_pad + FIXED ( 1655000 2405000 ) N ;
+    - die_n17 front_pad + FIXED ( 1655000 2555000 ) N ;
+    - die_n20 front_pad + FIXED ( 1805000 1505000 ) N ;
+    - die_n21 front_pad + FIXED ( 1805000 1655000 ) N ;
+    - die_n22 front_pad + FIXED ( 1805000 1805000 ) N ;
+    - die_n23 front_pad + FIXED ( 1805000 1955000 ) N ;
+    - die_n24 front_pad + FIXED ( 1805000 2105000 ) N ;
+    - die_n25 front_pad + FIXED ( 1805000 2255000 ) N ;
+    - die_n26 front_pad + FIXED ( 1805000 2405000 ) N ;
+    - die_n27 front_pad + FIXED ( 1805000 2555000 ) N ;
+    - die_n30 front_pad + FIXED ( 1955000 1505000 ) N ;
+    - die_n31 front_pad + FIXED ( 1955000 1655000 ) N ;
+    - die_n32 front_pad + FIXED ( 1955000 1805000 ) N ;
+    - die_n33 front_pad + FIXED ( 1955000 1955000 ) N ;
+    - die_n34 front_pad + FIXED ( 1955000 2105000 ) N ;
+    - die_n35 front_pad + FIXED ( 1955000 2255000 ) N ;
+    - die_n36 front_pad + FIXED ( 1955000 2405000 ) N ;
+    - die_n37 front_pad + FIXED ( 1955000 2555000 ) N ;
+    - die_n40 front_pad + FIXED ( 2105000 1505000 ) N ;
+    - die_n41 front_pad + FIXED ( 2105000 1655000 ) N ;
+    - die_n42 front_pad + FIXED ( 2105000 1805000 ) N ;
+    - die_n43 front_pad + FIXED ( 2105000 1955000 ) N ;
+    - die_n44 front_pad + FIXED ( 2105000 2105000 ) N ;
+    - die_n45 front_pad + FIXED ( 2105000 2255000 ) N ;
+    - die_n46 front_pad + FIXED ( 2105000 2405000 ) N ;
+    - die_n47 front_pad + FIXED ( 2105000 2555000 ) N ;
+    - die_n50 front_pad + FIXED ( 2255000 1505000 ) N ;
+    - die_n51 front_pad + FIXED ( 2255000 1655000 ) N ;
+    - die_n52 front_pad + FIXED ( 2255000 1805000 ) N ;
+    - die_n53 front_pad + FIXED ( 2255000 1955000 ) N ;
+    - die_n54 front_pad + FIXED ( 2255000 2105000 ) N ;
+    - die_n55 front_pad + FIXED ( 2255000 2255000 ) N ;
+    - die_n56 front_pad + FIXED ( 2255000 2405000 ) N ;
+    - die_n57 front_pad + FIXED ( 2255000 2555000 ) N ;
+    - die_n60 front_pad + FIXED ( 2405000 1505000 ) N ;
+    - die_n61 front_pad + FIXED ( 2405000 1655000 ) N ;
+    - die_n62 front_pad + FIXED ( 2405000 1805000 ) N ;
+    - die_n63 front_pad + FIXED ( 2405000 1955000 ) N ;
+    - die_n64 front_pad + FIXED ( 2405000 2105000 ) N ;
+    - die_n65 front_pad + FIXED ( 2405000 2255000 ) N ;
+    - die_n66 front_pad + FIXED ( 2405000 2405000 ) N ;
+    - die_n67 front_pad + FIXED ( 2405000 2555000 ) N ;
+    - die_n70 front_pad + FIXED ( 2555000 1505000 ) N ;
+    - die_n71 front_pad + FIXED ( 2555000 1655000 ) N ;
+    - die_n72 front_pad + FIXED ( 2555000 1805000 ) N ;
+    - die_n73 front_pad + FIXED ( 2555000 1955000 ) N ;
+    - die_n74 front_pad + FIXED ( 2555000 2105000 ) N ;
+    - die_n75 front_pad + FIXED ( 2555000 2255000 ) N ;
+    - die_n76 front_pad + FIXED ( 2555000 2405000 ) N ;
+    - die_n77 front_pad + FIXED ( 2555000 2555000 ) N ;
+END COMPONENTS
+NETS 64 ;
+    - n00 ( die_n00 PAD ) ( ball_n00 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1025000 950000 ) ( * 975000 0 )
+      NEW M1 ( 1025000 950000 ) ( 1525000 * )
+      NEW M2 ( 1525000 950000 ) ( * 1525000 0 )
+      NEW M1 ( 1525000 950000 ) V1_C ;
+    - n01 ( die_n01 PAD ) ( ball_n01 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1025000 1425000 0 ) ( * 1450000 )
+      NEW M1 ( 1025000 1450000 ) ( 1625000 * )
+      NEW M2 ( 1625000 1450000 ) ( * 1675000 )
+      NEW M2 ( 1575000 1675000 0 ) ( 1625000 * )
+      NEW M1 ( 1625000 1450000 ) V1_C ;
+    - n02 ( die_n02 PAD ) ( ball_n02 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1025000 1825000 0 ) ( * 1850000 )
+      NEW M1 ( 1025000 1850000 ) ( 1475000 * )
+      NEW M2 ( 1475000 1850000 ) ( 1525000 * 0 )
+      NEW M1 ( 1475000 1850000 ) V1_C ;
+    - n03 ( die_n03 PAD ) ( ball_n03 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1525000 2025000 0 ) ( * 2075000 )
+      NEW M1 ( 1025000 2075000 ) ( 1525000 * )
+      NEW M1 ( 1025000 2075000 ) ( * 2175000 0 )
+      NEW M1 ( 1525000 2075000 ) V1_C ;
+    - n04 ( die_n04 PAD ) ( ball_n04 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1400000 2175000 ) ( 1525000 * 0 )
+      NEW M2 ( 1400000 2175000 ) ( * 2450000 )
+      NEW M1 ( 1025000 2450000 ) ( 1400000 * )
+      NEW M1 ( 1025000 2450000 ) ( * 2575000 0 )
+      NEW M1 ( 1400000 2450000 ) V1_C ;
+    - n05 ( die_n05 PAD ) ( ball_n05 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1450000 2325000 ) ( 1525000 * 0 )
+      NEW M2 ( 1450000 2325000 ) ( * 3075000 )
+      NEW M1 ( 1025000 3075000 ) ( 1450000 * )
+      NEW M1 ( 1025000 3025000 0 ) ( * 3075000 )
+      NEW M1 ( 1450000 3075000 ) V1_C ;
+    - n06 ( die_n06 PAD ) ( ball_n06 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1475000 2475000 ) ( 1525000 * 0 )
+      NEW M2 ( 1475000 2475000 ) ( * 2500000 )
+      NEW M1 ( 1475000 2500000 ) ( 1525000 * )
+      NEW M1 ( 1525000 2500000 ) ( * 2675000 )
+      NEW M2 ( 1525000 2675000 ) ( * 3450000 )
+      NEW M1 ( 1025000 3450000 ) ( 1525000 * )
+      NEW M1 ( 1025000 3425000 0 ) ( * 3450000 )
+      NEW M1 ( 1475000 2500000 ) V1_C
+      NEW M1 ( 1525000 2675000 ) V1_C
+      NEW M1 ( 1525000 3450000 ) V1_C ;
+    - n07 ( die_n07 PAD ) ( ball_n07 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1550000 2625000 0 ) ( * 3750000 )
+      NEW M1 ( 1025000 3750000 ) ( 1550000 * )
+      NEW M1 ( 1025000 3750000 ) ( * 3775000 0 )
+      NEW M1 ( 1550000 3750000 ) V1_C ;
+    - n10 ( die_n10 PAD ) ( ball_n10 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1425000 1025000 0 ) ( * 1125000 )
+      NEW M1 ( 1425000 1125000 ) ( 1675000 * )
+      NEW M2 ( 1675000 1125000 ) ( * 1525000 0 )
+      NEW M1 ( 1675000 1125000 ) V1_C ;
+    - n11 ( die_n11 PAD ) ( ball_n11 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1425000 1425000 0 ) ( 1650000 * )
+      NEW M1 ( 1650000 1425000 ) ( * 1475000 )
+      NEW M1 ( 1650000 1475000 ) ( 1675000 * )
+      NEW M1 ( 1675000 1475000 ) ( * 1625000 )
+      NEW M2 ( 1675000 1625000 ) ( * 1675000 0 )
+      NEW M1 ( 1675000 1625000 ) V1_C ;
+    - n12 ( die_n12 PAD ) ( ball_n12 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1425000 1825000 0 ) ( 1625000 * )
+      NEW M2 ( 1625000 1825000 ) ( 1675000 * 0 )
+      NEW M1 ( 1625000 1825000 ) V1_C ;
+    - n13 ( die_n13 PAD ) ( ball_n13 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1625000 2025000 ) ( 1675000 * 0 )
+      NEW M2 ( 1625000 2025000 ) ( * 2175000 )
+      NEW M1 ( 1425000 2175000 0 ) ( 1625000 * )
+      NEW M1 ( 1625000 2175000 ) V1_C ;
+    - n14 ( die_n14 PAD ) ( ball_n14 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1650000 2175000 ) ( 1675000 * 0 )
+      NEW M2 ( 1650000 2175000 ) ( * 2225000 )
+      NEW M1 ( 1650000 2225000 ) ( * 2425000 )
+      NEW M1 ( 1425000 2425000 ) ( 1650000 * )
+      NEW M1 ( 1425000 2425000 ) ( * 2575000 0 )
+      NEW M1 ( 1650000 2225000 ) V1_C ;
+    - n15 ( die_n15 PAD ) ( ball_n15 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1625000 2325000 ) ( 1675000 * 0 )
+      NEW M2 ( 1625000 2325000 ) ( * 2400000 )
+      NEW M1 ( 1425000 2400000 ) ( 1625000 * )
+      NEW M2 ( 1425000 2400000 ) ( * 2975000 )
+      NEW M1 ( 1625000 2400000 ) V1_C
+      NEW M1 ( 1425000 2400000 ) V1_C
+      NEW M1 ( 1425000 2975000 ) V1_C ;
+    - n16 ( die_n16 PAD ) ( ball_n16 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1625000 2475000 ) ( 1675000 * 0 )
+      NEW M2 ( 1625000 2475000 ) ( * 2525000 )
+      NEW M2 ( 1475000 2525000 ) ( 1625000 * )
+      NEW M2 ( 1475000 2525000 ) ( * 2675000 )
+      NEW M2 ( 1475000 2675000 ) ( 1500000 * )
+      NEW M2 ( 1500000 2675000 ) ( * 3375000 )
+      NEW M1 ( 1425000 3375000 0 ) ( 1500000 * )
+      NEW M1 ( 1500000 3375000 ) V1_C ;
+    - n17 ( die_n17 PAD ) ( ball_n17 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1625000 2625000 ) ( 1675000 * 0 )
+      NEW M2 ( 1625000 2625000 ) ( * 3775000 )
+      NEW M1 ( 1425000 3775000 0 ) ( 1625000 * )
+      NEW M1 ( 1625000 3775000 ) V1_C ;
+    - n20 ( die_n20 PAD ) ( ball_n20 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1825000 1025000 ) ( * 1525000 0 )
+      NEW M1 ( 1825000 1025000 ) V1_C ;
+    - n21 ( die_n21 PAD ) ( ball_n21 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1775000 1425000 ) ( * 1675000 )
+      NEW M2 ( 1775000 1675000 ) ( 1825000 * 0 )
+      NEW M1 ( 1775000 1425000 ) V1_C ;
+    - n22 ( die_n22 PAD ) ( ball_n22 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1825000 1825000 ) V1_C ;
+    - n23 ( die_n23 PAD ) ( ball_n23 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1825000 2025000 0 ) ( * 2075000 )
+      NEW M1 ( 1825000 2075000 ) ( * 2175000 0 )
+      NEW M1 ( 1825000 2075000 ) V1_C ;
+    - n24 ( die_n24 PAD ) ( ball_n24 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 1825000 2250000 ) ( * 2575000 0 )
+      NEW M1 ( 1825000 2250000 ) ( 1875000 * )
+      NEW M2 ( 1875000 2175000 0 ) ( * 2225000 )
+      NEW M1 ( 1875000 2225000 ) ( * 2250000 )
+      NEW M1 ( 1875000 2225000 ) V1_C ;
+    - n25 ( die_n25 PAD ) ( ball_n25 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1775000 2325000 ) ( 1825000 * 0 )
+      NEW M2 ( 1775000 2325000 ) ( * 2975000 )
+      NEW M1 ( 1775000 2975000 ) V1_C ;
+    - n26 ( die_n26 PAD ) ( ball_n26 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1850000 2475000 0 ) ( * 2525000 )
+      NEW M1 ( 1850000 2525000 ) ( * 2650000 )
+      NEW M1 ( 1825000 2650000 ) ( 1850000 * )
+      NEW M1 ( 1825000 2650000 ) ( * 2675000 )
+      NEW M2 ( 1825000 2675000 ) ( * 3375000 )
+      NEW M1 ( 1850000 2525000 ) V1_C
+      NEW M1 ( 1825000 2675000 ) V1_C
+      NEW M1 ( 1825000 3375000 ) V1_C ;
+    - n27 ( die_n27 PAD ) ( ball_n27 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1800000 2625000 ) ( 1825000 * 0 )
+      NEW M2 ( 1800000 2625000 ) ( * 3775000 )
+      NEW M1 ( 1800000 3775000 ) V1_C ;
+    - n30 ( die_n30 PAD ) ( ball_n30 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 1025000 ) ( * 1525000 0 )
+      NEW M1 ( 2025000 1025000 ) ( 2175000 * 0 )
+      NEW M1 ( 2025000 1025000 ) V1_C ;
+    - n31 ( die_n31 PAD ) ( ball_n31 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 1675000 0 ) ( 2075000 * )
+      NEW M2 ( 2075000 1425000 ) ( * 1675000 )
+      NEW M1 ( 2075000 1425000 ) ( 2175000 * 0 )
+      NEW M1 ( 2075000 1425000 ) V1_C ;
+    - n32 ( die_n32 PAD ) ( ball_n32 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 1825000 0 ) ( 2075000 * )
+      NEW M1 ( 2075000 1825000 ) ( 2175000 * 0 )
+      NEW M1 ( 2075000 1825000 ) V1_C ;
+    - n33 ( die_n33 PAD ) ( ball_n33 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 2025000 0 ) ( * 2075000 )
+      NEW M1 ( 2025000 2075000 ) ( 2175000 * )
+      NEW M1 ( 2175000 2075000 ) ( * 2175000 0 )
+      NEW M1 ( 2025000 2075000 ) V1_C ;
+    - n34 ( die_n34 PAD ) ( ball_n34 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 2175000 0 ) ( 2075000 * )
+      NEW M2 ( 2075000 2175000 ) ( * 2400000 )
+      NEW M1 ( 2075000 2400000 ) ( 2175000 * )
+      NEW M1 ( 2175000 2400000 ) ( * 2575000 0 )
+      NEW M1 ( 2075000 2400000 ) V1_C ;
+    - n35 ( die_n35 PAD ) ( ball_n35 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 1925000 2325000 ) ( 1975000 * 0 )
+      NEW M2 ( 1925000 2325000 ) ( * 3000000 )
+      NEW M1 ( 1925000 3000000 ) ( 2175000 * 0 )
+      NEW M1 ( 1925000 3000000 ) V1_C ;
+    - n36 ( die_n36 PAD ) ( ball_n36 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 2475000 0 ) ( 2075000 * )
+      NEW M2 ( 2075000 2475000 ) ( * 3375000 )
+      NEW M1 ( 2075000 3375000 ) ( 2175000 * 0 )
+      NEW M1 ( 2075000 3375000 ) V1_C ;
+    - n37 ( die_n37 PAD ) ( ball_n37 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2025000 2625000 0 ) ( * 3775000 )
+      NEW M1 ( 2025000 3775000 ) ( 2175000 * 0 )
+      NEW M1 ( 2025000 3775000 ) V1_C ;
+    - n40 ( die_n40 PAD ) ( ball_n40 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2150000 1100000 ) ( * 1525000 0 )
+      NEW M1 ( 2150000 1100000 ) ( 2575000 * )
+      NEW M1 ( 2575000 1025000 0 ) ( * 1100000 )
+      NEW M1 ( 2150000 1100000 ) V1_C ;
+    - n41 ( die_n41 PAD ) ( ball_n41 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2175000 1675000 0 ) ( 2225000 * )
+      NEW M2 ( 2225000 1325000 ) ( * 1675000 )
+      NEW M2 ( 2225000 1325000 ) ( 2250000 * )
+      NEW M1 ( 2250000 1325000 ) ( 2575000 * )
+      NEW M1 ( 2575000 1325000 ) ( * 1375000 0 )
+      NEW M1 ( 2250000 1325000 ) V1_C ;
+    - n42 ( die_n42 PAD ) ( ball_n42 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 2225000 1850000 ) ( 2350000 * )
+      NEW M1 ( 2350000 1825000 ) ( * 1850000 )
+      NEW M1 ( 2350000 1825000 ) ( 2575000 * 0 )
+      NEW M1 ( 2225000 1850000 ) ( * 1875000 )
+      NEW M2 ( 2175000 1875000 0 ) ( 2225000 * )
+      NEW M1 ( 2225000 1875000 ) V1_C ;
+    - n43 ( die_n43 PAD ) ( ball_n43 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2175000 2025000 0 ) ( 2225000 * )
+      NEW M2 ( 2225000 2025000 ) ( * 2050000 )
+      NEW M1 ( 2225000 2050000 ) ( * 2150000 )
+      NEW M1 ( 2225000 2150000 ) ( 2575000 * )
+      NEW M1 ( 2575000 2150000 ) ( * 2175000 0 )
+      NEW M1 ( 2225000 2050000 ) V1_C ;
+    - n44 ( die_n44 PAD ) ( ball_n44 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2075000 2125000 ) ( 2125000 * 0 )
+      NEW M2 ( 2075000 2050000 ) ( * 2125000 )
+      NEW M1 ( 2075000 2025000 ) ( * 2050000 )
+      NEW M1 ( 2075000 2025000 ) ( 3800000 * )
+      NEW M2 ( 3800000 2025000 ) ( * 3775000 )
+      NEW M1 ( 2075000 2050000 ) V1_C
+      NEW M1 ( 3800000 2025000 ) V1_C
+      NEW M1 ( 3800000 3775000 ) V1_C ;
+    - n45 ( die_n45 PAD ) ( ball_n45 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2125000 2325000 0 ) ( * 2375000 )
+      NEW M1 ( 2050000 2375000 ) ( 2125000 * )
+      NEW M1 ( 2050000 2375000 ) ( * 2675000 )
+      NEW M2 ( 2050000 2675000 ) ( * 3050000 )
+      NEW M1 ( 2050000 3050000 ) ( 2350000 * )
+      NEW M1 ( 2350000 3025000 ) ( * 3050000 )
+      NEW M1 ( 2350000 3025000 ) ( 2575000 * 0 )
+      NEW M1 ( 2125000 2375000 ) V1_C
+      NEW M1 ( 2050000 2675000 ) V1_C
+      NEW M1 ( 2050000 3050000 ) V1_C ;
+    - n46 ( die_n46 PAD ) ( ball_n46 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2100000 2475000 ) ( 2125000 * 0 )
+      NEW M2 ( 2100000 2475000 ) ( * 2525000 )
+      NEW M1 ( 2100000 2525000 ) ( * 2675000 )
+      NEW M2 ( 2100000 2675000 ) ( * 3450000 )
+      NEW M1 ( 2100000 3450000 ) ( 2350000 * )
+      NEW M1 ( 2350000 3425000 ) ( * 3450000 )
+      NEW M1 ( 2350000 3425000 ) ( 2575000 * 0 )
+      NEW M1 ( 2100000 2525000 ) V1_C
+      NEW M1 ( 2100000 2675000 ) V1_C
+      NEW M1 ( 2100000 3450000 ) V1_C ;
+    - n47 ( die_n47 PAD ) ( ball_n47 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2125000 2625000 0 ) ( * 3850000 )
+      NEW M1 ( 2125000 3850000 ) ( 2575000 * )
+      NEW M1 ( 2575000 3825000 0 ) ( * 3850000 )
+      NEW M1 ( 2125000 3850000 ) V1_C ;
+    - n50 ( die_n50 PAD ) ( ball_n50 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 1125000 ) ( * 1525000 0 )
+      NEW M1 ( 2325000 1125000 ) ( 2975000 * )
+      NEW M1 ( 2975000 1025000 0 ) ( * 1125000 )
+      NEW M1 ( 2325000 1125000 ) V1_C ;
+    - n51 ( die_n51 PAD ) ( ball_n51 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 1675000 0 ) ( 2350000 * )
+      NEW M2 ( 2350000 1625000 ) ( * 1675000 )
+      NEW M1 ( 2350000 1450000 ) ( * 1625000 )
+      NEW M1 ( 2350000 1450000 ) ( 2975000 * )
+      NEW M1 ( 2975000 1425000 0 ) ( * 1450000 )
+      NEW M1 ( 2350000 1625000 ) V1_C ;
+    - n52 ( die_n52 PAD ) ( ball_n52 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 1850000 0 ) ( 2375000 * )
+      NEW M1 ( 2375000 1850000 ) ( 2975000 * )
+      NEW M1 ( 2975000 1825000 0 ) ( * 1850000 )
+      NEW M1 ( 2375000 1850000 ) V1_C ;
+    - n53 ( die_n53 PAD ) ( ball_n53 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 2025000 0 ) ( 2375000 * )
+      NEW M2 ( 2375000 2025000 ) ( * 2125000 )
+      NEW M1 ( 2375000 2125000 ) ( 2975000 * )
+      NEW M1 ( 2975000 2125000 ) ( * 2175000 0 )
+      NEW M1 ( 2375000 2125000 ) V1_C ;
+    - n54 ( die_n54 PAD ) ( ball_n54 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 2175000 0 ) ( * 2225000 )
+      NEW M1 ( 2325000 2225000 ) ( * 2250000 )
+      NEW M1 ( 2325000 2250000 ) ( 2750000 * )
+      NEW M2 ( 2750000 2250000 ) ( * 2575000 )
+      NEW M1 ( 2750000 2575000 ) ( 2975000 * 0 )
+      NEW M1 ( 2325000 2225000 ) V1_C
+      NEW M1 ( 2750000 2250000 ) V1_C
+      NEW M1 ( 2750000 2575000 ) V1_C ;
+    - n55 ( die_n55 PAD ) ( ball_n55 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2225000 2325000 ) ( 2275000 * 0 )
+      NEW M2 ( 2225000 2325000 ) ( * 2675000 )
+      NEW M2 ( 2225000 2675000 ) ( 2250000 * )
+      NEW M2 ( 2250000 2675000 ) ( * 3075000 )
+      NEW M1 ( 2250000 3075000 ) ( 2975000 * )
+      NEW M1 ( 2975000 3025000 0 ) ( * 3075000 )
+      NEW M1 ( 2250000 3075000 ) V1_C ;
+    - n56 ( die_n56 PAD ) ( ball_n56 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 2475000 0 ) ( 2375000 * )
+      NEW M2 ( 2375000 2475000 ) ( * 3450000 )
+      NEW M1 ( 2375000 3450000 ) ( 2975000 * )
+      NEW M1 ( 2975000 3425000 0 ) ( * 3450000 )
+      NEW M1 ( 2375000 3450000 ) V1_C ;
+    - n57 ( die_n57 PAD ) ( ball_n57 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2325000 2625000 0 ) ( * 3750000 )
+      NEW M1 ( 2325000 3750000 ) ( 2975000 * )
+      NEW M1 ( 2975000 3750000 ) ( * 3775000 0 )
+      NEW M1 ( 2325000 3750000 ) V1_C ;
+    - n60 ( die_n60 PAD ) ( ball_n60 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2475000 950000 ) ( * 1525000 0 )
+      NEW M1 ( 2475000 950000 ) ( 3375000 * )
+      NEW M1 ( 3375000 950000 ) ( * 975000 0 )
+      NEW M1 ( 2475000 950000 ) V1_C ;
+    - n61 ( die_n61 PAD ) ( ball_n61 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2375000 1675000 ) ( 2425000 * 0 )
+      NEW M2 ( 2375000 1475000 ) ( * 1675000 )
+      NEW M1 ( 2375000 1475000 ) ( 3375000 * )
+      NEW M1 ( 3375000 1425000 0 ) ( * 1475000 )
+      NEW M1 ( 2375000 1475000 ) V1_C ;
+    - n62 ( die_n62 PAD ) ( ball_n62 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2475000 1825000 0 ) ( 2525000 * )
+      NEW M2 ( 2525000 1750000 ) ( * 1825000 )
+      NEW M1 ( 2525000 1750000 ) ( 3375000 * )
+      NEW M1 ( 3375000 1750000 ) ( * 1775000 0 )
+      NEW M1 ( 2525000 1750000 ) V1_C ;
+    - n63 ( die_n63 PAD ) ( ball_n63 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2475000 2025000 0 ) ( 2525000 * )
+      NEW M2 ( 2525000 2025000 ) ( * 2100000 )
+      NEW M1 ( 2525000 2100000 ) ( 3375000 * )
+      NEW M1 ( 3375000 2100000 ) ( * 2175000 0 )
+      NEW M1 ( 2525000 2100000 ) V1_C ;
+    - n64 ( die_n64 PAD ) ( ball_n64 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2375000 2175000 ) ( 2425000 * 0 )
+      NEW M2 ( 2375000 2175000 ) ( * 2400000 )
+      NEW M1 ( 2375000 2400000 ) ( * 2550000 )
+      NEW M1 ( 2375000 2550000 ) ( 3375000 * )
+      NEW M1 ( 3375000 2550000 ) ( * 2575000 0 )
+      NEW M1 ( 2375000 2400000 ) V1_C ;
+    - n65 ( die_n65 PAD ) ( ball_n65 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2475000 2325000 0 ) ( 2500000 * )
+      NEW M2 ( 2500000 2325000 ) ( * 2375000 )
+      NEW M2 ( 2500000 2375000 ) ( 2525000 * )
+      NEW M2 ( 2525000 2375000 ) ( * 3100000 )
+      NEW M1 ( 2525000 3100000 ) ( 3375000 * )
+      NEW M1 ( 3375000 3025000 0 ) ( * 3100000 )
+      NEW M1 ( 2525000 3100000 ) V1_C ;
+    - n66 ( die_n66 PAD ) ( ball_n66 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2475000 2475000 0 ) ( * 2525000 )
+      NEW M1 ( 2475000 2525000 ) ( 3375000 * )
+      NEW M2 ( 3375000 2525000 ) ( * 3375000 )
+      NEW M1 ( 2475000 2525000 ) V1_C
+      NEW M1 ( 3375000 2525000 ) V1_C
+      NEW M1 ( 3375000 3375000 ) V1_C ;
+    - n67 ( die_n67 PAD ) ( ball_n67 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2425000 2525000 ) ( * 2575000 0 )
+      NEW M1 ( 2425000 2500000 ) ( * 2525000 )
+      NEW M1 ( 2425000 2500000 ) ( 3450000 * )
+      NEW M2 ( 3450000 2500000 ) ( * 3775000 )
+      NEW M2 ( 3425000 3775000 ) ( 3450000 * )
+      NEW M1 ( 2425000 2525000 ) V1_C
+      NEW M1 ( 3450000 2500000 ) V1_C
+      NEW M1 ( 3425000 3775000 ) V1_C ;
+    - n70 ( die_n70 PAD ) ( ball_n70 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2550000 1525000 ) ( 2575000 * 0 )
+      NEW M2 ( 2550000 925000 ) ( * 1525000 )
+      NEW M1 ( 2550000 925000 ) ( 3775000 * )
+      NEW M1 ( 3775000 925000 ) ( * 975000 0 )
+      NEW M1 ( 2550000 925000 ) V1_C ;
+    - n71 ( die_n71 PAD ) ( ball_n71 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2525000 1675000 ) ( 2575000 * 0 )
+      NEW M2 ( 2525000 1500000 ) ( * 1675000 )
+      NEW M1 ( 2525000 1500000 ) ( 3775000 * )
+      NEW M1 ( 3775000 1425000 0 ) ( * 1500000 )
+      NEW M1 ( 2525000 1500000 ) V1_C ;
+    - n72 ( die_n72 PAD ) ( ball_n72 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2625000 1825000 0 ) ( 2675000 * )
+      NEW M2 ( 2675000 1725000 ) ( * 1825000 )
+      NEW M1 ( 2675000 1725000 ) ( 3775000 * )
+      NEW M1 ( 3775000 1725000 ) ( * 1775000 0 )
+      NEW M1 ( 2675000 1725000 ) V1_C ;
+    - n73 ( die_n73 PAD ) ( ball_n73 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2625000 2025000 0 ) ( * 2075000 )
+      NEW M1 ( 2625000 2075000 ) ( 3775000 * )
+      NEW M1 ( 3775000 2075000 ) ( * 2175000 0 )
+      NEW M1 ( 2625000 2075000 ) V1_C ;
+    - n74 ( die_n74 PAD ) ( ball_n74 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2525000 2175000 ) ( 2575000 * 0 )
+      NEW M2 ( 2525000 2175000 ) ( * 2350000 )
+      NEW M1 ( 2525000 2350000 ) ( * 2400000 )
+      NEW M1 ( 2525000 2400000 ) ( 3775000 * )
+      NEW M1 ( 3775000 2400000 ) ( * 2575000 0 )
+      NEW M1 ( 2525000 2350000 ) V1_C ;
+    - n75 ( die_n75 PAD ) ( ball_n75 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2625000 2325000 0 ) ( * 2375000 )
+      NEW M1 ( 2625000 2375000 ) ( 3775000 * )
+      NEW M2 ( 3775000 2375000 ) ( * 2975000 )
+      NEW M1 ( 2625000 2375000 ) V1_C
+      NEW M1 ( 3775000 2375000 ) V1_C
+      NEW M1 ( 3775000 2975000 ) V1_C ;
+    - n76 ( die_n76 PAD ) ( ball_n76 PAD ) + USE SIGNAL
+      + ROUTED M2 ( 2625000 2475000 0 ) ( 2675000 * )
+      NEW M1 ( 2675000 2475000 ) ( 3750000 * )
+      NEW M2 ( 3750000 2475000 ) ( * 3375000 )
+      NEW M2 ( 3750000 3375000 ) ( 3775000 * )
+      NEW M1 ( 2675000 2475000 ) V1_C
+      NEW M1 ( 3750000 2475000 ) V1_C
+      NEW M1 ( 3775000 3375000 ) V1_C ;
+    - n77 ( die_n77 PAD ) ( ball_n77 PAD ) + USE SIGNAL
+      + ROUTED M1 ( 2575000 2575000 ) V1_C ;
+END NETS
+END DESIGN

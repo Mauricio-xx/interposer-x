@@ -1,0 +1,114 @@
+{
+  "note": "Facts of the synthetic organic layers kit that the file formats used here have no place for. Not a format of its own: a list, for people and for the next version of those formats.",
+  "no_substrate": "The format of the stack file asks for a substrate; this technology has none, so the polymer under the lowest metal takes its place.",
+  "facts": [
+    {
+      "name": "mold body over the carrier",
+      "value": 250.0,
+      "unit": "um",
+      "no_field": "no format has a mold body"
+    },
+    {
+      "name": "die thickness that fits",
+      "value": 200.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "carrier, all layers together",
+      "value": 51.0,
+      "unit": "um",
+      "no_field": "stack: body thickness is substrate plus attach plane"
+    },
+    {
+      "name": "metal to package edge",
+      "value": 50.0,
+      "unit": "um",
+      "no_field": "routing tech: no distance to the outline"
+    },
+    {
+      "name": "ball pad on M1, across",
+      "value": 240.0,
+      "unit": "um",
+      "no_field": "manifest: attach.side is top alone"
+    },
+    {
+      "name": "ball pitch",
+      "value": 500.0,
+      "unit": "um",
+      "no_field": "the same"
+    },
+    {
+      "name": "ball, across",
+      "value": 255.0,
+      "unit": "um",
+      "no_field": "manifest: external knows wire bond alone"
+    },
+    {
+      "name": "copper, heat conductivity",
+      "value": 380.0,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, expansion",
+      "value": 17.0,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, stiffness",
+      "value": 125.0,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "copper, Poisson ratio",
+      "value": 0.34,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, heat conductivity",
+      "value": 0.105,
+      "unit": "W/(m K)",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, expansion",
+      "value": 54.0,
+      "unit": "ppm/K",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, stiffness",
+      "value": 2.5,
+      "unit": "GPa",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "polymer, Poisson ratio",
+      "value": 0.3,
+      "unit": "1",
+      "no_field": "stack: material without this property"
+    },
+    {
+      "name": "mold, expansion",
+      "value": 7.0,
+      "unit": "ppm/K",
+      "no_field": "no format has a mold body; its heat conductivity was not found in an open source"
+    },
+    {
+      "name": "mold, stiffness",
+      "value": 19.0,
+      "unit": "GPa",
+      "no_field": "no format has a mold body; its heat conductivity was not found in an open source"
+    },
+    {
+      "name": "mold, Poisson ratio",
+      "value": 0.26,
+      "unit": "1",
+      "no_field": "no format has a mold body; its heat conductivity was not found in an open source"
+    }
+  ]
+}

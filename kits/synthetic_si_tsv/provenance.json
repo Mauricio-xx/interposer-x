@@ -1,0 +1,759 @@
+{
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source; the reason).",
+ "values": {
+  "line": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "front metal width 4 um",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/0/min_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/1/min_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/2/min_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/1/min_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/2/min_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/3/min_width_um"
+   ]
+  },
+  "space": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "front metal space 4 um",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/0/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/1/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/2/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/1/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/2/min_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/3/min_spacing_um"
+   ]
+  },
+  "cu": {
+   "value": 2.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "front metal at most 2 um thick; the kit takes the limit",
+   "used_in": []
+  },
+  "gap": {
+   "value": 6.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "polymer at most 6 um per layer; the kit takes the limit",
+   "used_in": []
+  },
+  "via": {
+   "value": 8.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "opening 8 um",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/0/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/1/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/1/min_cut_width_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/2/min_cut_width_um"
+   ]
+  },
+  "via_space": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "opening spacing 4 um",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/0/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/1/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/1/min_cut_spacing_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/2/min_cut_spacing_um"
+   ]
+  },
+  "via_enc": {
+   "value": 4.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content (Figure 9 and text)",
+   "says": "overlap 4 um on pad and on land",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/0/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/0/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/1/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/1/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/1/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/1/enclosure_top_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/2/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/2/enclosure_top_um"
+   ]
+  },
+  "track": {
+   "value": 8.0,
+   "kind": "calculated",
+   "formula": "line + space",
+   "says": "the least; pads of 24 um need it: the router tool refuses a coarser one, since a wire could then miss the round pad",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/0/pitch_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/1/pitch_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/2/pitch_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/1/pitch_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/2/pitch_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/3/pitch_um"
+   ]
+  },
+  "si": {
+   "value": 100.0,
+   "kind": "read",
+   "source": "https://imapsource.org/api/v1/articles/57280-full-integration-and-electrical-characterization-of-3d-silicon-interposer-demonstrator-incorporating-high-density-tsvs-and-interconnects.pdf (Table 1 and text)",
+   "says": "interposer 100 um thick",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/substrate/thickness_um"
+   ]
+  },
+  "tsv": {
+   "value": 10.0,
+   "kind": "read",
+   "source": "https://imapsource.org/api/v1/articles/57280-full-integration-and-electrical-characterization-of-3d-silicon-interposer-demonstrator-incorporating-high-density-tsvs-and-interconnects.pdf (Table 1 and text)",
+   "says": "Table 1: TSV Diameter/Pitch 10 um / 50 um",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/0/min_cut_width_um"
+   ]
+  },
+  "tsv_pitch": {
+   "value": 50.0,
+   "kind": "read",
+   "source": "https://imapsource.org/api/v1/articles/57280-full-integration-and-electrical-characterization-of-3d-silicon-interposer-demonstrator-incorporating-high-density-tsvs-and-interconnects.pdf (Table 1 and text)",
+   "says": "Table 1: TSV Diameter/Pitch 10 um / 50 um",
+   "used_in": []
+  },
+  "tsv_space": {
+   "value": 40.0,
+   "kind": "calculated",
+   "formula": "tsv_pitch - tsv",
+   "says": "edge to edge at that pitch",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/0/min_cut_spacing_um"
+   ]
+  },
+  "tsv_r": {
+   "value": 0.022,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
+   "says": "22 mOhm at DC, calculated for a solid 10 um via; 19 to 22 measured in the paper of the value tsv",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/0/resistance_ohm_per_cut"
+   ]
+  },
+  "rho": {
+   "value": 0.017279,
+   "kind": "calculated",
+   "formula": "tsv_r*pi*(tsv/2)**2/si",
+   "says": "copper resistivity that this resistance implies, in Ohm um",
+   "used_in": []
+  },
+  "front_sheet": {
+   "value": 0.008639,
+   "kind": "calculated",
+   "formula": "rho/cu",
+   "says": "resistivity by thickness",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/0/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/1/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/2/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/1/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/2/resistance_ohm_per_sq",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/3/resistance_ohm_per_sq"
+   ]
+  },
+  "via_r": {
+   "value": 0.002063,
+   "kind": "calculated",
+   "formula": "rho*gap/(pi*(via/2)**2)",
+   "says": "a full copper post as high as the polymer; a real opening is only lined",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/0/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/vias/1/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/1/resistance_ohm_per_cut",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/2/resistance_ohm_per_cut"
+   ]
+  },
+  "tsv_enc": {
+   "value": 5.0,
+   "kind": "invented",
+   "says": "no public value for the landing of a 10 um through via; half its width taken on both faces",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/0/enclosure_bottom_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/0/enclosure_top_um"
+   ]
+  },
+  "ox": {
+   "value": 2.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "front oxide 2 um",
+   "used_in": []
+  },
+  "back_ox": {
+   "value": 0.5,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "back oxide 0.5 um",
+   "used_in": [
+    "facts.json#/facts/0/value"
+   ]
+  },
+  "back_pi": {
+   "value": 3.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "polymer 3 um under the back metal",
+   "used_in": [
+    "facts.json#/facts/1/value"
+   ]
+  },
+  "back_cu": {
+   "value": 5.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "back metal 5 um",
+   "used_in": []
+  },
+  "back_cover": {
+   "value": 7.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "polymer 7 um over the back metal",
+   "used_in": [
+    "facts.json#/facts/2/value"
+   ]
+  },
+  "liner": {
+   "value": 0.5,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "liner 0.5 um",
+   "used_in": [
+    "facts.json#/facts/7/value"
+   ]
+  },
+  "back_sheet": {
+   "value": 0.003456,
+   "kind": "calculated",
+   "formula": "rho/back_cu",
+   "says": "resistivity by thickness",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/0/resistance_ohm_per_sq"
+   ]
+  },
+  "back_line": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "no public value for the back metal of a fine interposer; taken as twice its thickness",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/0/min_width_um"
+   ]
+  },
+  "back_space": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "as its width",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/0/min_spacing_um"
+   ]
+  },
+  "back_track": {
+   "value": 25.0,
+   "kind": "calculated",
+   "formula": "back_line/2 + tsv/2 + tsv_enc + back_space",
+   "says": "a wire beside a through via landing",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/routing_layers/0/pitch_um"
+   ]
+  },
+  "back_enc_ball": {
+   "value": 0.0,
+   "kind": "invented",
+   "says": "the back pad is the ball's pad, no second metal",
+   "used_in": []
+  },
+  "m1a": {
+   "value": 2.0,
+   "kind": "calculated",
+   "formula": "ox",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/metals/0/zmin_um"
+   ]
+  },
+  "m1b": {
+   "value": 4.0,
+   "kind": "calculated",
+   "formula": "m1a+cu",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/metals/0/zmax_um"
+   ]
+  },
+  "m2a": {
+   "value": 10.0,
+   "kind": "calculated",
+   "formula": "m1b+gap",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/metals/1/zmin_um"
+   ]
+  },
+  "m2b": {
+   "value": 12.0,
+   "kind": "calculated",
+   "formula": "m2a+cu",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/metals/1/zmax_um"
+   ]
+  },
+  "m3a": {
+   "value": 18.0,
+   "kind": "calculated",
+   "formula": "m2b+gap",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/metals/2/zmin_um"
+   ]
+  },
+  "m3b": {
+   "value": 20.0,
+   "kind": "calculated",
+   "formula": "m3a+cu",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/attachment/attachment_surface_z_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/attachment/attachment_surface_z_um",
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/attachment_surface_z_um",
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/metals/2/zmax_um"
+   ]
+  },
+  "bm1b": {
+   "value": -103.5,
+   "kind": "calculated",
+   "formula": "-si-back_ox-back_pi",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "facts.json#/facts/4/value"
+   ]
+  },
+  "bm1a": {
+   "value": -108.5,
+   "kind": "calculated",
+   "formula": "bm1b-back_cu",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "facts.json#/facts/3/value"
+   ]
+  },
+  "bottom": {
+   "value": -115.5,
+   "kind": "calculated",
+   "formula": "bm1a-back_cover",
+   "says": "stacked from the silicon's front face, z = 0",
+   "used_in": [
+    "facts.json#/facts/5/value"
+   ]
+  },
+  "tsv_len": {
+   "value": 105.5,
+   "kind": "calculated",
+   "formula": "m1a - bm1b",
+   "says": "as drawn, from the back metal to M1; the source's via is 100 um, the silicon alone",
+   "used_in": [
+    "facts.json#/facts/6/value"
+   ]
+  },
+  "eps": {
+   "value": 3.2,
+   "kind": "read",
+   "source": "https://imapsource.org/article/56837-photosensitive-polyimide-having-low-loss-tangent-for-rf-application.pdf",
+   "says": "standard polyimide 3.2 at 1 GHz",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/dielectric/epsilon_r",
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/passivation/0/epsilon_r"
+   ]
+  },
+  "tan": {
+   "value": 0.008,
+   "kind": "read",
+   "source": "https://imapsource.org/article/56837-photosensitive-polyimide-having-low-loss-tangent-for-rf-application.pdf",
+   "says": "0.008 at 1 GHz",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/dielectric/loss_tangent",
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/passivation/0/loss_tangent"
+   ]
+  },
+  "si_eps": {
+   "value": 11.9,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
+   "says": "silicon 11.9",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/substrate/epsilon_r"
+   ]
+  },
+  "si_tan": {
+   "value": 0.0,
+   "kind": "invented",
+   "says": "the loss of silicon follows from its resistivity, given in facts.json",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/substrate/loss_tangent"
+   ]
+  },
+  "cover": {
+   "value": 6.0,
+   "kind": "calculated",
+   "formula": "gap",
+   "says": "the top polymer, as the ones below",
+   "used_in": [
+    "libs.tech/synthetic_si_tsv_stack.json#/beol/passivation/0/thickness_um"
+   ]
+  },
+  "pillar": {
+   "value": 24.0,
+   "kind": "read",
+   "source": "https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2024.1470365/full",
+   "says": "pillar 24 um wide",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/body_diameter_um",
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/connection_stack/layers/0/diameter",
+    "adk/interconnect/v_pillar.drc#pillar"
+   ]
+  },
+  "pillar_h": {
+   "value": 40.0,
+   "kind": "read",
+   "source": "https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2024.1470365/full",
+   "says": "40 um high",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/connection_stack/layers/0/height"
+   ]
+  },
+  "pillar_pitch": {
+   "value": 54.0,
+   "kind": "read",
+   "source": "https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2024.1470365/full",
+   "says": "54 um pitch",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/pitch_rules/IXN_pitch",
+    "adk/interconnect/v_pillar.drc#pillar_pitch"
+   ]
+  },
+  "pillar_space": {
+   "value": 30.0,
+   "kind": "calculated",
+   "formula": "pillar_pitch - pillar",
+   "says": "edge to edge",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/pitch_rules/IXN_spacing",
+    "adk/interconnect/v_pillar.drc#pillar_space"
+   ]
+  },
+  "open": {
+   "value": 16.0,
+   "kind": "invented",
+   "says": "opening under the pillar; no value in the source",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/fab_params/passiv_opening_um"
+   ]
+  },
+  "open_enc": {
+   "value": 7.0,
+   "kind": "invented",
+   "says": "a 30 um pad on M3, no value in the source",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/fab_params/tm2_enclosure_um"
+   ]
+  },
+  "ubm_enc": {
+   "value": 4.0,
+   "kind": "invented",
+   "says": "the pillar's own 24 um width",
+   "used_in": [
+    "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/fab_params/ubm_enclosure_um"
+   ]
+  },
+  "dbu": {
+   "value": 0.001,
+   "kind": "invented",
+   "says": "convention of the other kit",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/identity/dbu_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/identity/dbu_um",
+    "libs.tech/adk/technology.json#/dbu_um"
+   ]
+  },
+  "grid": {
+   "value": 0.005,
+   "kind": "invented",
+   "says": "convention of the other kit",
+   "used_in": [
+    "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/identity/manufacturing_grid_um",
+    "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/identity/manufacturing_grid_um",
+    "libs.tech/adk/technology.json#/manufacturing_grid_um"
+   ]
+  },
+  "ball_pad": {
+   "value": 240.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "bottom pad 240 um across",
+   "used_in": [
+    "facts.json#/facts/13/value",
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/cells/back_pad"
+   ]
+  },
+  "ball_pitch": {
+   "value": 500.0,
+   "kind": "read",
+   "source": "https://imapsource.org/api/v1/articles/57280-full-integration-and-electrical-characterization-of-3d-silicon-interposer-demonstrator-incorporating-high-density-tsvs-and-interconnects.pdf (Table 1 and text)",
+   "says": "back pad pitch 500 um",
+   "used_in": [
+    "facts.json#/facts/14/value",
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/cells/ball_pitch"
+   ]
+  },
+  "ball": {
+   "value": 255.0,
+   "kind": "read",
+   "source": "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf",
+   "says": "255 um ball at 500 um pitch, on an organic package",
+   "used_in": [
+    "facts.json#/facts/15/value"
+   ]
+  },
+  "keepout": {
+   "value": 10.0,
+   "kind": "invented",
+   "says": "one via across, from the via's edge; at the 50 um pitch it leaves 20 um free between two vias. No public value was found for a 10 um via in a passive part",
+   "used_in": [
+    "facts.json#/facts/8/value",
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/rules/tsv_keepout"
+   ]
+  },
+  "land": {
+   "value": 11.0,
+   "kind": "calculated",
+   "formula": "keepout + tsv/2 - space",
+   "says": "half the landing of the kit's own via cell on M1: a wire at the least space from it is outside the keep-out",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/cells/tsv_landing_half"
+   ]
+  },
+  "back_open_enc": {
+   "value": 20.0,
+   "kind": "invented",
+   "says": "the back cover's opening inside the back pad; no public value",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/rules/back_opening_enclosure"
+   ]
+  },
+  "back_open": {
+   "value": 200.0,
+   "kind": "calculated",
+   "formula": "ball_pad - 2*back_open_enc",
+   "says": "opening for the ball",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/rules/back_opening"
+   ]
+  },
+  "back_open_space": {
+   "value": 300.0,
+   "kind": "calculated",
+   "formula": "ball_pitch - back_open",
+   "says": "edge to edge at the ball pitch",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/rules/back_opening_space"
+   ]
+  },
+  "round_tol": {
+   "value": 0.034096,
+   "kind": "calculated",
+   "formula": "back_open_enc*(pi/64)**2/2 + 2*grid",
+   "says": "allowance for round shapes drawn with 64 points: what the widest enclosure loses across the flats, and one grid step for each circle",
+   "used_in": [
+    "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/rules/round_allowance"
+   ]
+  },
+  "tsv_r1g": {
+   "value": 0.045,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
+   "says": "45 mOhm at 1 GHz, measured",
+   "used_in": [
+    "facts.json#/facts/9/value"
+   ]
+  },
+  "tsv_l": {
+   "value": 68.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
+   "says": "68 pH at 1 GHz",
+   "used_in": [
+    "facts.json#/facts/10/value"
+   ]
+  },
+  "tsv_c": {
+   "value": 22.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
+   "says": "22 fF at 1 GHz",
+   "used_in": [
+    "facts.json#/facts/11/value"
+   ]
+  },
+  "si_rho": {
+   "value": 100.0,
+   "kind": "read",
+   "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
+   "says": "about 100 Ohm cm",
+   "used_in": [
+    "facts.json#/facts/12/value"
+   ]
+  },
+  "k_cu": {
+   "value": 380.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "380.0 W/(m K)",
+   "used_in": [
+    "facts.json#/facts/16/value"
+   ]
+  },
+  "cte_cu": {
+   "value": 16.5,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "16.5 ppm/K",
+   "used_in": [
+    "facts.json#/facts/17/value"
+   ]
+  },
+  "k_si": {
+   "value": 156.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "156.0 W/(m K)",
+   "used_in": [
+    "facts.json#/facts/20/value"
+   ]
+  },
+  "cte_si": {
+   "value": 2.49,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "2.49 ppm/K",
+   "used_in": [
+    "facts.json#/facts/21/value"
+   ]
+  },
+  "k_sio2": {
+   "value": 1.3,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "1.3 W/(m K)",
+   "used_in": [
+    "facts.json#/facts/24/value"
+   ]
+  },
+  "cte_sio2": {
+   "value": 0.5,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "0.5 ppm/K",
+   "used_in": [
+    "facts.json#/facts/25/value"
+   ]
+  },
+  "k_pi": {
+   "value": 0.19,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "0.19 W/(m K)",
+   "used_in": [
+    "facts.json#/facts/28/value"
+   ]
+  },
+  "cte_pi": {
+   "value": 20.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "says": "20.0 ppm/K",
+   "used_in": [
+    "facts.json#/facts/29/value"
+   ]
+  },
+  "e_si": {
+   "value": 130.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode",
+   "says": "130.0 GPa",
+   "used_in": [
+    "facts.json#/facts/22/value"
+   ]
+  },
+  "nu_si": {
+   "value": 0.3,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode",
+   "says": "Poisson 0.3",
+   "used_in": [
+    "facts.json#/facts/23/value"
+   ]
+  },
+  "e_cu": {
+   "value": 110.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode",
+   "says": "110.0 GPa",
+   "used_in": [
+    "facts.json#/facts/18/value"
+   ]
+  },
+  "nu_cu": {
+   "value": 0.35,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode",
+   "says": "Poisson 0.35",
+   "used_in": [
+    "facts.json#/facts/19/value"
+   ]
+  },
+  "e_sio2": {
+   "value": 70.0,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode",
+   "says": "70.0 GPa",
+   "used_in": [
+    "facts.json#/facts/26/value"
+   ]
+  },
+  "nu_sio2": {
+   "value": 0.16,
+   "kind": "read",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode",
+   "says": "Poisson 0.16",
+   "used_in": [
+    "facts.json#/facts/27/value"
+   ]
+  },
+  "e_pi": {
+   "value": 3.0,
+   "kind": "invented",
+   "says": "no stiffness of the polymer in the sources read",
+   "used_in": [
+    "facts.json#/facts/30/value"
+   ]
+  },
+  "nu_pi": {
+   "value": 0.35,
+   "kind": "invented",
+   "says": "as e_pi",
+   "used_in": [
+    "facts.json#/facts/31/value"
+   ]
+  }
+ }
+}
