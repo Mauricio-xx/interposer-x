@@ -4,6 +4,7 @@
 The good layout passes all of them, and each planted fault is named by its own
 rule. The assembly checks need a checkout of the ADK, named by ADK_ROOT.
 """
+import json
 import os
 import subprocess
 import sys
@@ -20,7 +21,9 @@ from draw import HERE, INTERPOSER_X, Drawing, Kit  # noqa: E402  (found through 
 from faults import FAULTS  # noqa: E402
 from read_nets import read_nets  # noqa: E402
 
-NET_FAULTS = {"open": {"open": 1, "shorted": 0}, "short": {"open": 0, "shorted": 1}}
+# What is found for a fault in a net: how many pads without metal, nets not joined and pairs of shorted nets.
+NET_FAULTS = {"open": {"no_metal": 0, "open": 1, "shorted": 0}, "short": {"no_metal": 0, "open": 0, "shorted": 1},
+              "no_metal": {"no_metal": 1, "open": 1, "shorted": 0}}
 # What the assembly checks count. A bump too near its neighbour also breaks PAD.d of the interposer's own deck.
 ASSEMBLY = {None: {}, "ASM.a": {"ASM.a": 1}, "ASM.b": {"ASM.b": 1}, "ASM.e": {"ASM.e": 1}, "ASM.f": {"ASM.f": 5}, "ASM.g": {"ASM.g": 1},
             "PAD.d": {"IXN.b": 1, "IXN.e": 1}}
@@ -65,7 +68,8 @@ def test_the_layout_kept_here_is_what_draw_writes(tmp_path):
     for layer in layers:
         areas = [db.Region(layout.top_cell().begin_shapes_rec(layout.layer(*layer))) for layout in (drawn, kept)]
         assert (areas[0] ^ areas[1]).is_empty(), layer
-    assert (tmp_path / "layout.boundaries.json").read_bytes() == (HERE / "layout.boundaries.json").read_bytes()
+    for name in ("layout.gds", "layout.boundaries.json"):
+        assert (tmp_path / name).read_bytes() == (HERE / name).read_bytes(), name
 
 
 def test_all_nets_are_joined():
@@ -75,7 +79,13 @@ def test_all_nets_are_joined():
 @pytest.mark.parametrize("fault", NET_FAULTS)
 def test_a_fault_in_a_net(fault, tmp_path):
     found = read_nets(_draw(tmp_path, fault))
-    assert {name: len(found[name]) for name in ("open", "shorted")} == NET_FAULTS[fault]
+    assert found.pop("nets") == 25
+    assert {name: len(entries) for name, entries in found.items()} == NET_FAULTS[fault]
+
+
+def test_a_net_with_one_pad_is_not_joined():
+    pads = json.loads((HERE / "pads.json").read_text())["pads"]
+    assert read_nets(HERE / "layout.gds", pads[1:]) == {"nets": 25, "no_metal": [], "open": [pads[0]["net"]], "shorted": []}
 
 
 def test_the_rule_deck_finds_nothing(tmp_path):

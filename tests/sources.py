@@ -4,7 +4,7 @@ of the DRC deck and the tables of docs/technology.md."""
 
 import re
 
-from layouts import ROOT
+from repository import ROOT
 
 RULE_DECKS = ROOT / "libs.tech/klayout/tech/drc/rule_decks"
 DOC = ROOT / "docs/technology.md"

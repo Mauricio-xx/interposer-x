@@ -3,8 +3,8 @@
 
     python read_nets.py <layout.gds>
 
-Each pad must stand on metal, the pads of a net on one piece, and no piece may
-hold pads of two nets. Exits 0 when so, 1 when not.
+Each pad must stand on metal, the pads of a net, two or more, on one piece, and
+no piece may hold pads of two nets. Exits 0 when so, 1 when not.
 """
 import json
 import sys
@@ -15,8 +15,9 @@ import klayout.db as db
 from draw import HERE, Kit
 
 
-def read_nets(gds, kit=None):
-    kit = kit or Kit()
+def read_nets(gds, pads=None):
+    kit = Kit()
+    pads = pads or json.loads((HERE / "pads.json").read_text())["pads"]
     layout = db.Layout()
     layout.read(str(gds))
     extractor = db.LayoutToNetlist(db.RecursiveShapeIterator(layout, layout.top_cell(), []))
@@ -30,16 +31,16 @@ def read_nets(gds, kit=None):
         extractor.connect(cut, region[above])
     extractor.extract_netlist()
 
-    pieces, no_metal = {}, []
-    for pad in json.loads((HERE / "pads.json").read_text())["pads"]:
+    pieces, no_metal = {}, []  # pieces: net -> the piece of metal under each of its pads, or None
+    for pad in pads:
         piece = extractor.probe_net(region["TM"], db.DPoint(pad["x"], pad["y"]))
         if piece is None:
             no_metal.append(f"{pad['component']} {pad['pad']}")
-        else:
-            pieces.setdefault(pad["net"], set()).add(piece.cluster_id)
+        pieces.setdefault(pad["net"], []).append(piece and piece.cluster_id)
     names = sorted(pieces)
-    return {"nets": len(names), "no_metal": no_metal, "open": [n for n in names if len(pieces[n]) > 1],
-            "shorted": [[a, b] for i, a in enumerate(names) for b in names[i + 1:] if pieces[a] & pieces[b]]}
+    return {"nets": len(names), "no_metal": no_metal,
+            "open": [n for n in names if len(pieces[n]) < 2 or None in pieces[n] or len(set(pieces[n])) > 1],
+            "shorted": [[a, b] for i, a in enumerate(names) for b in names[i + 1:] if set(pieces[a]) & set(pieces[b]) - {None}]}
 
 
 if __name__ == "__main__":

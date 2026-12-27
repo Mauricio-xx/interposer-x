@@ -22,7 +22,7 @@ import pytest
 
 import layouts
 import run_drc
-from conftest import ROOT
+from repository import ROOT
 
 ADK_ROOT = Path(os.environ["ADK_ROOT"]) if os.environ.get("ADK_ROOT") else None
 pytestmark = [pytest.mark.adk,
@@ -135,6 +135,13 @@ def test_a_wire_bond_pad_too_close_to_a_die(clean_klayout, tmp_path):
 
 def test_a_wire_bond_pad_at_the_least_distance(clean_klayout, tmp_path):
     assert _run(tmp_path, *_assembly(gap=2 * _asm_b(), bond_pad_space=_asm_g())) == {}
+
+
+def test_wire_bond_pads_are_not_held_to_the_bump_pitch(clean_klayout, tmp_path):
+    drawing, dies = _assembly(gap=2 * _asm_b())
+    for y in (800, 800 + 0.7 * layouts.BUMP_PITCH):
+        _bond_pad(drawing, dies[1][2] + 1.5 * _asm_g(), y)
+    assert _run(tmp_path, drawing, dies) == {}
 
 
 def test_a_pad_of_a_die_is_not_a_pad_of_the_interposer(clean_klayout, tmp_path):

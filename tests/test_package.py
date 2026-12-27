@@ -14,7 +14,7 @@ technology_package = pytest.importorskip(
     "chiplet_format_io.technology_package",
     reason="chiplet_format_io is not installed: see Installation in INTERPOSER_X.md")
 
-from conftest import ROOT
+from repository import ROOT
 
 
 def test_the_package_passes_every_set_with_nothing_left_unchecked():

@@ -12,7 +12,7 @@ import json
 
 import layouts
 import sources
-from conftest import ROOT
+from repository import ROOT
 
 
 def _json(relative):
