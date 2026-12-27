@@ -11,3 +11,10 @@ pad_open = polygons(120, 0)
 ubm      = polygons(121, 0)
 
 chiplet_attachment_input = pad_open.and(ubm)
+
+# Wire-bond pads: an opening on the metal TM (116/0) that no UBM touches. A
+# lambda over a layout source, so that the ADK reads them from the interposer
+# only and never from a die that draws its own pads on the same layers.
+wire_bond_pad_input = lambda do |src|
+  src.polygons(120, 0).and(src.polygons(116, 0)).not_interacting(src.polygons(121, 0))
+end

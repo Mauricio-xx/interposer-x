@@ -15,6 +15,10 @@ Files a design flow needs to start on Interposer X. No layer, rule or value chan
 - The method registry moved to `manifest/`, with the two modules that read it for an export beside the
   cells, so one folder serves as the interposer and as the interconnect kit. The ADK registry names it.
 
+- The ADK adapter declares the wire-bond pads, so the assembly rule ASM.g, from a die edge to such a pad,
+  is now checked. Before, the ADK reported it as not applicable. Every die that the boundary file names
+  must now have its cell in the layout; the ADK stops when one is missing.
+
 The versions below are versions of Interposer X.
 
 ## 0.2.0

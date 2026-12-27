@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
+import klayout.db as db
 import pytest
 
 import layouts
@@ -35,9 +36,21 @@ def _asm_b():
     return json.loads((ADK_ROOT / "config/rule_params.json").read_text())["rules"]["ASM_b"]
 
 
-def _assembly(gap, close_bump=False, straddling_bump=False):
+def _asm_g():
+    return json.loads((ADK_ROOT / "config/rule_params.json").read_text())["rules"]["ASM_g"]
+
+
+def _bond_pad(d, cx, cy):
+    size = layouts.BOND_OPENING
+    d.square("PadOpen", cx, cy, size)
+    d.square("TM", cx, cy, size + 2 * layouts.TM_ENCLOSURE)
+
+
+def _assembly(gap, close_bump=False, straddling_bump=False, bond_pad_space=None):
     """Two dies side by side, `gap` apart, each over a 2 x 2 array of bump
-    sites at the method pitch; returns the drawing and the die boundaries."""
+    sites at the method pitch; returns the drawing and the die boundaries.
+    With `bond_pad_space`, the opening of a wire-bond pad that far to the right
+    of the second die, edge to edge."""
     d = layouts.Drawing()
     d.box("Outline", *INTERPOSER)
     left = (200.0, 300.0, 200.0 + DIE, 300.0 + DIE)
@@ -52,14 +65,32 @@ def _assembly(gap, close_bump=False, straddling_bump=False):
         layouts.bump_site(d, cx - 0.5 * layouts.BUMP_PITCH, cy - 1.3 * layouts.BUMP_PITCH)
     if straddling_bump:
         layouts.bump_site(d, right[2], (right[1] + right[3]) / 2)
+    if bond_pad_space is not None:
+        _bond_pad(d, right[2] + bond_pad_space + layouts.BOND_OPENING / 2, (right[1] + right[3]) / 2)
     return d, [left, right]
 
 
-def _run(tmp_path, drawing, boundaries, interconnect=True):
+def _place_die(drawing, name, box, pad_openings=()):
+    """A cell for one die, as an assembly layout has it: the ADK takes these
+    cells out before it reads the interposer's wire-bond pads. The dies are not
+    drawn; `pad_openings` gives one pads on the interposer's own layers."""
+    layout = drawing.layout
+    die = layout.create_cell(name)
+    for cx, cy in pad_openings:
+        for layer, size in (("PadOpen", layouts.BOND_OPENING), ("TM", layouts.BOND_OPENING + 2 * layouts.TM_ENCLOSURE)):
+            die.shapes(layout.layer(*layouts.LAYERS[layer])).insert(
+                db.DBox(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2))
+    drawing.top.insert(db.DCellInstArray(die, db.DTrans(box[0], box[1])))
+
+
+def _run(tmp_path, drawing, boundaries, interconnect=True, die_pads=()):
+    """Marker count per rule. Fails when ASM.g was reported as not applicable."""
+    for i, box in enumerate(boundaries):
+        _place_die(drawing, f"die{i}_plain", box, die_pads)
     gds = drawing.write(tmp_path / "assembly.gds")
     dbu = drawing.layout.dbu
     manifest = {"schema": "adk-boundary-manifest", "version": "1.0.0", "dbu_um": dbu, "top_cell": "TOP",
-                "boundaries": [{"instance": f"die{i}", "polygon_dbu": [
+                "boundaries": [{"instance": f"die{i}", "source_die": "plain", "polygon_dbu": [
                     [round(x / dbu), round(y / dbu)] for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]}
                     for i, (x0, y0, x1, y1) in enumerate(boundaries)]}
     (tmp_path / "assembly.boundaries.json").write_text(json.dumps(manifest))
@@ -74,7 +105,10 @@ def _run(tmp_path, drawing, boundaries, interconnect=True):
     # refuses its inputs, so a report must exist and agree with the status.
     run = subprocess.run(cmd, env=env, timeout=600, capture_output=True, text=True)
     assert report.exists(), run.stderr
-    counts = Counter(item.findtext("category").strip("'") for item in ET.parse(report).getroot().iter("item"))
+    root = ET.parse(report).getroot()
+    rules = {c.findtext("name").strip("'"): c.findtext("description") for c in root.findall("categories/category")}
+    assert "not applicable" not in rules["ASM.g"]
+    counts = Counter(item.findtext("category").strip("'") for item in root.iter("item"))
     assert run.returncode == (1 if counts else 0), run.stderr
     return counts
 
@@ -93,6 +127,18 @@ def test_a_good_assembly_is_clean(clean_klayout, tmp_path):
 
 def test_dies_too_close(clean_klayout, tmp_path):
     assert set(_run(tmp_path, *_assembly(gap=_asm_b() / 2))) == {"ASM.b"}
+
+
+def test_a_wire_bond_pad_too_close_to_a_die(clean_klayout, tmp_path):
+    assert set(_run(tmp_path, *_assembly(gap=2 * _asm_b(), bond_pad_space=_asm_g() - 1))) == {"ASM.g"}
+
+
+def test_a_wire_bond_pad_at_the_least_distance(clean_klayout, tmp_path):
+    assert _run(tmp_path, *_assembly(gap=2 * _asm_b(), bond_pad_space=_asm_g())) == {}
+
+
+def test_a_pad_of_a_die_is_not_a_pad_of_the_interposer(clean_klayout, tmp_path):
+    assert _run(tmp_path, *_assembly(gap=2 * _asm_b()), die_pads=[(100.0, 100.0)]) == {}
 
 
 def test_bumps_closer_than_the_method_pitch(clean_klayout, tmp_path):

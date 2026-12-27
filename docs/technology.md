@@ -130,6 +130,7 @@ The material is called "XSolder" so that nothing reads as a real alloy datasheet
 Wire bond: a TM pad with a PadOpen opening and no UBM, a 70 um opening in a 90 um square TM pad
 (PAD.a holds every opening to 10 um of TM, bump or wire bond).
 The manifest declares `external.wire_bond` with pad layer TM and opening layer PadOpen.
+The ADK adapter declares the same pads for the rule on their distance from a die, ASM.g.
 
 ## DRC deck
 

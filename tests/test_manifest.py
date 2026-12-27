@@ -240,12 +240,28 @@ def test_the_kicad_template_is_the_one_the_tool_writes():
     assert tool["main"](["--check"]) == 0
 
 
+def _adapter_reads():
+    """The layers the ADK adapter reads for the bump sites, and those it reads
+    for the wire-bond pads, which it takes from the source it is given."""
+    adapter = (ROOT / "adk/interposer/interposer_x.drc").read_text(encoding="utf-8")
+    bumps, _, pads = adapter.partition("wire_bond_pad_input = lambda do |src|")
+    assert DECK_READ.findall(pads) == re.findall(r"src\.polygons\((\d+), (\d+)\)", pads)
+    return [{(int(n), int(d)) for n, d in DECK_READ.findall(part)} for part in (bumps, pads)]
+
+
+def test_the_wire_bond_layers_of_the_adapter_are_the_manifests():
+    drawing = {name: (layer, datatype) for name, purpose, layer, datatype in _sheet() if purpose == "drawing"}
+    wire_bond = _manifest()["external"]["wire_bond"]
+    _, pads = _adapter_reads()
+    assert pads == {drawing[wire_bond["pad_layer"]], drawing[wire_bond["opening_layer"]], drawing["UBM"]}
+
+
 def test_the_bump_site_layers_agree():
     _, anchor = _method()
     site = {_pair(pair) for pair in anchor["layers"].values()}
     assert site == {_pair(pair) for pair in _descriptor()["attachment"]["ubm_opening_layers"]}
-    adapter = (ROOT / "adk/interposer/interposer_x.drc").read_text(encoding="utf-8")
-    assert {(int(n), int(d)) for n, d in DECK_READ.findall(adapter)} == site
+    bumps, _ = _adapter_reads()
+    assert bumps == site
 
 
 def test_the_bump_numbers_agree():

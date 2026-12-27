@@ -100,20 +100,20 @@ The tests isolate KLayout from any user configuration, so the cells and decks un
 the ones in this tree.
 
 The tests marked `adk` run the assembly rules of the ADK on small two-die layouts that the tests
-draw: one good, and one for each of three faults (dies too close, bumps too close, a bump across a
-die edge). They need a copy of the ADK and are skipped without one:
+draw: one good, and one for each of four faults (dies too close, bumps too close, a bump across a
+die edge, a wire-bond pad too close to a die). They need a copy of the ADK and are skipped without one:
 
 ```
 git clone --branch v2026.12.1 https://github.com/IHP-GmbH/IHP-Open-ADK ../IHP-Open-ADK
 ADK_ROOT=../IHP-Open-ADK pytest -m adk
 ```
 
-The same layouts also go through the DRC deck of Interposer X. It finds only the bumps that are too
-close: it checks the interposer alone and knows no dies.
+The first four layouts also go through the DRC deck of Interposer X. It finds only the bumps that are
+too close: it checks the interposer alone and knows no dies.
 
 The tests name this repository's adapters through `ADK_REGISTRY_DIR`, so the ADK itself stays as it
-is. Its rule for the distance from a die to a wire-bond pad (ASM.g) is not checked here, because the
-adapter of Interposer X does not declare wire-bond pads.
+is. For its rule on the distance from a die to a wire-bond pad (ASM.g) the ADK must tell the pads of
+the interposer from those of a die, so every die in the boundary file needs its cell in the layout.
 
 ## Licence
 
