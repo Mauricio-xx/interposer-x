@@ -4,6 +4,9 @@ import klayout.db as db
 
 import lefdef
 
+SAVE = db.SaveLayoutOptions()
+SAVE.gds2_write_timestamps = False  # so that two drawings of the same example are the same file
+
 
 def draw(kit, example, routed_def, gds, work):
     """The wires and vias of `routed_def`, the kit's own pad cells and the outline, written to `gds`."""
@@ -40,7 +43,7 @@ def draw(kit, example, routed_def, gds, work):
     for index in list(layout.layer_indexes()):
         if all(cell.shapes(index).is_empty() for cell in layout.each_cell()):
             layout.delete_layer(index)
-    layout.write(str(gds))
+    layout.write(str(gds), SAVE)
 
 
 def differing_layers(one, other):

@@ -4,6 +4,9 @@ Three small design kits of interposers that do not exist. Each is invented: it d
 process, and nothing drawn with it can be fabricated. Each was made to ask one question of a tool
 that [Interposer X](../INTERPOSER_X.md), a silicon interposer with wires on one face, does not ask.
 
+Bumps, or copper pillars, join a die to the front of the interposer. Balls join its back to a board.
+"Carrier" is another word for the interposer that carries the dies.
+
 | Kit | The question it asks |
 | --- | --- |
 | [synthetic_si_tsv](synthetic_si_tsv/README.md) | Can a net go from a die on the front, through the silicon, to a ball on the back? |
@@ -13,24 +16,32 @@ that [Interposer X](../INTERPOSER_X.md), a silicon interposer with wires on one 
 ## How far they go
 
 Each kit has one example: 64 bumps of one die, each joined to one ball on the other face. What was
-done with it, on all three kits:
+done with it, on each of the three kits:
 
 - [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD) routed it, with no rule broken by the
   router's own check;
 - it was drawn as a layout, and the nets were read back from the drawing: 64 of 64 joined, none
   shorted;
-- the kit's own rule deck finds nothing in the layout, and finds each fault that the tests plant;
+- the kit's own rule deck, the script of its design rule check, finds nothing in the layout, and finds
+  each fault that the tests plant;
 - the assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) v2026.12.1, without
-  a change to them, accept a good assembly of two dies and find the planted faults.
+  a change to them, accept a good assembly of two dies and find the planted faults. Six of their seven
+  rules ran. The seventh, ASM.g, is the distance from a die to a wire-bond pad; these kits have no such
+  pad, and the checks report the rule as not applicable.
 
 What was not done, on any of the three:
 
 - **No kit here went through a chiplet design flow.** The example was routed and drawn with the
   scripts in `tools/`.
 - They are not complete packages. The package check of
-  [chiplet-system-spec](https://github.com/IHP-GmbH/chiplet-system-spec) v2026.12.1 passes neither its
-  set A nor its set B: `technology.json` declares no layer sheet, no outer connection, no occupied layer
-  pairs, no rule deck, no fill and no seal ring. The rule deck exists, the manifest does not name it.
+  [chiplet-system-spec](https://github.com/IHP-GmbH/chiplet-system-spec) v2026.12.1 has three sets: for
+  geometry and assembly (A), for automated design (B) and for analysis (C). The kits pass none of them.
+  Seven entries are missing in `technology.json`: the layer sheet, the outer connection (how the
+  interposer is joined to the outside) and the occupied layer pairs (the GDS numbers the kit uses) for A;
+  the rule deck, the fill and the seal ring for B; the current limits for C. The rule deck exists, the
+  manifest does not name it.
+- They have no board template for KiCad, and no layer file for KLayout. Each kit's page lists its layers.
+- Their bumps and pillars name no die technology, and a flow that looks for one mounts no die on them.
 - Nothing was simulated: no signal, no heat, no warpage.
 - The assembly checks see the edges of the dies and the bumps under them. They see no through via, no
   wire and no ball. A fault in those is for the kit's own deck or for the net check.
@@ -40,9 +51,16 @@ What was not done, on any of the three:
 ## Where the numbers come from
 
 `provenance.json` in each kit has one row for each value: *read* in an open publication, with its
-address; *calculated* from other rows, with the formula; or *invented*, with the reason. Different
-values come from different publications, so together they describe no process that exists.
-`tools/check_numbers.py` holds every number in the kit's data files against these rows.
+address; *calculated* from other rows, with the formula; or *invented*, with the reason. The list
+`publications` in the same file gives the title, the authors and the year of each source.
+
+The rules of the front wires of synthetic_si_tsv (width, space, thickness, via) were taken together from
+one publication, and so were the width, space and vias of synthetic_rdl. The rest of each kit comes from
+other publications or is invented, so the whole describes no process that exists. The authors of the
+publications had no part in these kits and did not approve them.
+
+`tools/check_numbers.py` holds every number in the kit's data files against these rows. Layer numbers are
+names and have no row; the tests compare them between the files.
 
 `facts.json` lists what the kit knows and the file formats used here have no place for, such as the
 height of a back metal or the length of a through via. It is a list for people, not a format.
@@ -55,10 +73,11 @@ height of a back metal or the length of a through via. It is a list for people, 
 | `libs.tech/adk/routing/` | Metals, vias, their sizes and GDS layers, for the router |
 | `libs.tech/*_stack.json` | Physical stack of the front face |
 | `libs.tech/klayout/tech/drc/` | The rule deck and the values that only it needs |
-| `libs.tech/klayout/python/` | Bump site, ball pad and via as KLayout cells |
+| `libs.tech/klayout/python/` | Python functions that draw the bump site and the ball pad, with its through via or hole where the kit has one |
+| `libs.tech/chiplet_studio/stackup_fragments/` | The body of the bump or pillar for a 3D view |
 | `interconnect/manifest/` | The bump or pillar and its rules |
-| `adk/` | Two adapters for the assembly checks, and their registry |
-| `example/` | The nets, the routed DEF file and the layout |
+| `adk/` | Two short scripts (adapters) that give the assembly checks the layers and limits of the kit, and their registry |
+| `example/` | The nets, the wires as the router wrote them (a DEF file) and the layout |
 | `provenance.json`, `facts.json` | See above |
 
 ## Running
@@ -71,16 +90,23 @@ klayout -b -r kits/synthetic_glass/libs.tech/klayout/tech/drc/synthetic_glass.dr
         -rd input=kits/synthetic_glass/example/layout.gds -rd report=glass.lyrdb
 ```
 
-KLayout exits 0 whether it finds faults or not; they are in the report. To route the example again,
-draw it, read its nets back and run the deck, with OpenROAD on `PATH`:
+KLayout exits 0 whether it finds faults or not; they are in the report, `glass.lyrdb`, in the folder you
+are in. To read it, open the layout in KLayout and load the report with Tools > Marker Browser; a layout
+without faults has no entry there. A layout without a shape on any layer of the kit is refused.
+
+To route the example again, draw it, read its nets back and run the deck, with OpenROAD on `PATH`:
 
 ```
 python kits/tools/run_example.py kits/synthetic_glass new_folder
 ```
 
-It exits 0 when every net is joined, none is shorted and the deck finds nothing, and says whether the
-layout is the one in the kit. Another version of OpenROAD may choose other wires. The one used here was
-built from commit `dcf36133`; no test needs OpenROAD.
+It exits 0 when the router leaves no violation, every net is joined, none is shorted and the deck finds
+nothing, and says whether the layout is the one in the kit. KLayout warns that it ignores `OUTLINE`; this is
+expected, the script draws the outline itself.
+
+Use OpenROAD built from commit `dcf36133`, as was done here. Another version may choose other wires, or
+fail: with commit `b16bda7e` the glass example stops in the global routing (GRT-0076). No test needs
+OpenROAD.
 
 The tests:
 

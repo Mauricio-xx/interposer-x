@@ -64,6 +64,9 @@ class Drawing:
         assert not taken.is_empty()
         self._replace(layer, everything - taken)
 
+    def clear(self, layer):
+        self._replace(layer, db.Region())
+
     def move(self, layer, at, dx):
         shapes = self.take(layer, at)
         self.top.shapes(self._index(layer)).insert(shapes.moved(round(dx / self.layout.dbu), 0))

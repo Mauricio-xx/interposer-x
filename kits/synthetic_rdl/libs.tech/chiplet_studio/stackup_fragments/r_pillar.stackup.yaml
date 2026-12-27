@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# The pillar of the synthetic organic layers kit for a 3D view, invented.
+# The height is that of the connection_stack of r_pillar in interconnect/manifest/interconnect_methods.json.
+#
+# z = 0 is the top of the pad metal. A viewer adds attachment_surface_z_um of
+# libs.tech/synthetic_rdl_stack.json to place it in the whole stack.
+
+z_reference: attachment_surface
+
+RPillar:
+  index: 551
+  type: 36
+  z: 0.00
+  height: 25.00

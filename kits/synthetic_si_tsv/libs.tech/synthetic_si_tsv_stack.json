@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "note": "Synthetic silicon TSV kit, in um, z = 0 at the front face of the silicon. The front face only: this format has no place for a back metal; see facts.json.",
+  "note": "Synthetic silicon TSV kit, in um, z = 0 at the front face of the silicon. From 0 to 2 um it is oxide, not polyimide. The front face only: this format has no place for a second dielectric or a back metal; see facts.json.",
   "substrate": {
     "material": "Si",
     "epsilon_r": 11.9,

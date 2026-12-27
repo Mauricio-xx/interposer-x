@@ -1,29 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-import json
 import os
-import sys
 from pathlib import Path
 
 import pytest
 
-KITS = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(KITS / "tools"))
-
-from kit import load  # noqa: E402  (found through the line above)
-
-
-class Case:
-    """One kit with its example."""
-
-    def __init__(self, name):
-        self.name = name
-        self.folder = KITS / name
-        self.kit = load(self.folder)
-        self.example = json.loads((self.folder / "example/nets.json").read_text())
-        self.gds = self.folder / "example/layout.gds"
-
-
-CASES = {name: Case(name) for name in ("synthetic_si_tsv", "synthetic_glass", "synthetic_rdl")}
+from kit_cases import CASES
 
 
 @pytest.fixture(params=CASES, scope="session")
@@ -41,7 +22,7 @@ def adk():
 def pytest_generate_tests(metafunc):
     """One test per planted fault, changed value and net case of each kit."""
     from changed_values import changed_values
-    from faults import FAULTS
+    from kit_faults import FAULTS
     from net_cases import NET_CASES
     from planting import Drawing
     tables = {

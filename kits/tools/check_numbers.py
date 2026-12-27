@@ -6,7 +6,8 @@
 A row says where a value comes from: read from a public source, calculated from
 other rows, or invented. Nothing may stand in a file without a row, no row may
 disagree with a file, and each formula and each limit between two values is
-worked out again. Exits 1 with findings.
+worked out again. Layer numbers are names and are not looked at here.
+Exits 1 with findings.
 """
 import json
 import math
@@ -16,6 +17,7 @@ from pathlib import Path
 
 MATHS = {"pi": math.pi, "tan": math.tan, "round": round, "__builtins__": {}}
 NAMES = re.compile(r"/(gds_layer|gds_datatype|major|min_minor)$")  # numbers that are names or versions, not values
+ADAPTER_VALUE = re.compile(r"^interconnect_rules\['(\w+)'\]\s*=\s*([\d.]+)", re.M)
 EXAMPLE = "example"
 
 
@@ -29,6 +31,12 @@ def _numbers(node, place=""):
             yield from _numbers(value, f"{place}/{index}")
     elif isinstance(node, (int, float)) and not isinstance(node, bool) and not NAMES.search(place):
         yield place, node
+
+
+def _document(path):
+    """A JSON file, or the values that an adapter for the assembly checks assigns."""
+    text = path.read_text()
+    return json.loads(text) if path.suffix == ".json" else {key: float(value) for key, value in ADAPTER_VALUE.findall(text)}
 
 
 def _check_row(key, row, rows):
@@ -64,11 +72,11 @@ def check_numbers(folder):
 
     row_of = {place: key for key, row in rows.items() for place in row["used_in"]}
     found = set()
-    for path in sorted(folder.rglob("*.json")):
+    for path in sorted([*folder.rglob("*.json"), *folder.glob("adk/interconnect/*.drc")]):
         relative = path.relative_to(folder)
         if path.name == "provenance.json" or relative.parts[0] == EXAMPLE:
             continue
-        for place, number in _numbers(json.loads(path.read_text())):
+        for place, number in _numbers(_document(path)):
             place = f"{relative.as_posix()}#{place}"
             found.add(place)
             if place not in row_of:
@@ -76,12 +84,7 @@ def check_numbers(folder):
             elif rows[row_of[place]]["value"] != number:
                 findings.append(f"{place} = {number}: its row {row_of[place]} says {rows[row_of[place]]['value']}")
     for place, key in row_of.items():
-        file, _, name = place.partition("#")
-        if file.endswith(".drc") and name == key:  # an adapter is a script: the value must stand in it
-            found.add(place)
-            if not re.search(rf"(?<![\d.]){re.escape(str(rows[key]['value']))}(?![\d.])", (folder / file).read_text()):
-                findings.append(f"{place}: {rows[key]['value']} does not stand in the file")
-        elif place not in found:
+        if place not in found:
             findings.append(f"{place}: row {key} names a place that is not there")
     return len(found), rows, findings
 

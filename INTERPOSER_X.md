@@ -3,7 +3,8 @@
 Interposer X is an open design kit for a silicon interposer that does not exist. Its process,
 "process X", is fictional: its layers, dimensions and limits were chosen for this example. It
 describes no real process, and nothing drawn with it can be fabricated. It is a personal
-demonstrator of its author, not a product or an offer of IHP.
+demonstrator of its author, not a product or an offer of IHP, the research institute whose open design
+kits are mentioned here.
 
 ## Why it exists
 
@@ -11,8 +12,8 @@ An assembly design kit (ADK) holds the rules for placing several dies on one int
 should work for more than one interposer. With a single interposer at hand, nobody can tell whether
 they do.
 
-Interposer X is a second technology to test this with. It has its own layers, stack, rules, DRC deck
-and cells, in the same open file formats as [OpenIntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2),
+Interposer X is a second technology to test this with. It has its own layers, stack, rules, cells
+and DRC deck (the script of its design rule check), in the same open file formats as [OpenIntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2),
 the public design kit of a real interposer. A tool with the layer names, layer numbers or limits of
 one interposer built in fails here or gives a wrong result, and so the assumption can be found.
 
@@ -37,8 +38,8 @@ It is useful for:
   and no through vias. It does not show whether a tool works with another number of layers, another
   substrate, or wiring on both faces.
 - Its values are plausible, not optimized or measured. Some are the same as in public design kits,
-  for example the 10 um of metal around a bump opening and the 50 um from a bump to the seal ring. Do
-  not use them as a reference for a real design.
+  for example the 10 um of metal around a bump opening and the 50 um from a bump to the seal ring (a closed
+  ring of metal along the edge). Do not use them as a reference for a real design.
 - It has metals, vias, pads, bump sites and a seal ring: no devices, no through-silicon vias and no
   backside processing.
 
@@ -60,8 +61,8 @@ files with each other.
 | `libs.tech/klayout/python/*.py` | Two modules an export tool imports, copied unchanged; see `COPIED.md` there |
 | `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
-| `manifest/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
-| `adk/` | Assembly DRC adapters `interposer_x` and `x_sbump`, and their registry |
+| `manifest/interconnect_methods.json` | The ways to join a die to the interposer; here one, the `x_sbump` solder bump |
+| `adk/` | Two short scripts (adapters) that give the assembly rules the layers and limits of this kit, and their registry |
 | `examples/interposer_x_two_dies/` | Two dies, routed and drawn, with their checks |
 | `tests/` | The pytest suite |
 
@@ -77,8 +78,8 @@ pip install "klayout>=0.30" pytest jsonschema pyyaml
 pip install "git+https://github.com/IHP-GmbH/chiplet-system-spec@v2026.12.1#subdirectory=reference/python"
 ```
 
-The last line installs `chiplet_format_io`, whose technology package validator the tests run.
-Without it that test is skipped.
+The last line installs `chiplet_format_io`, whose technology package validator the tests run. It also reads
+the system file of the example. Without it those tests are skipped.
 
 ## Running the DRC
 
@@ -90,7 +91,7 @@ python libs.tech/klayout/tech/drc/run_drc.py --path clean.gds
 ```
 
 The runner calls `klayout` in batch mode. It exits 0 on a clean layout, 1 with violations and 2 when
-KLayout cannot run.
+there is no verdict: KLayout cannot run, or the layout has no shape on any layer of Interposer X.
 
 ## Tests
 
@@ -98,20 +99,24 @@ KLayout cannot run.
 pytest
 ```
 
+This runs the tests of Interposer X in `tests/`. [The example](examples/interposer_x_two_dies/README.md) and
+[the three other kits](kits/README.md#running) have their own.
+
 The tests isolate KLayout from any user configuration, so the cells and decks under test are always
 the ones in this tree.
 
 The tests marked `adk` run the assembly rules of the ADK on small two-die layouts that the tests
-draw: one good, and one for each of four faults (dies too close, bumps too close, a bump across a
-die edge, a wire-bond pad too close to a die). They need a copy of the ADK and are skipped without one:
+draw. Some are good, one of them with wire-bond pads nearer to each other than bumps may be. The others have
+one fault each: dies too close, bumps too close, a bump across a die edge, a wire-bond pad too close to a
+die. They need a copy of the ADK and are skipped without one:
 
 ```
 git clone --branch v2026.12.1 https://github.com/IHP-GmbH/IHP-Open-ADK ../IHP-Open-ADK
 ADK_ROOT=../IHP-Open-ADK pytest -m adk
 ```
 
-The first four layouts also go through the DRC deck of Interposer X. It finds only the bumps that are
-too close: it checks the interposer alone and knows no dies.
+The good layout and the first three faults also go through the DRC deck of Interposer X. It finds only the
+bumps that are too close: it checks the interposer alone and knows no dies.
 
 The tests name this repository's adapters through `ADK_REGISTRY_DIR`, so the ADK itself stays as it
 is. For its rule on the distance from a die to a wire-bond pad (ASM.g) the ADK must tell the pads of
@@ -119,7 +124,7 @@ the interposer from those of a die, so every die in the boundary file needs its 
 
 ## Licence
 
-Copyright 2026 The Interposer X Authors.
+Copyright 2026 The Interposer X Authors, except the parts copied or adapted from other projects, which
+[NOTICE](NOTICE) lists.
 
 Apache-2.0, see [LICENSE](LICENSE). It covers every file, also those that cannot hold a licence line.
-Parts adapted from other projects are listed in [NOTICE](NOTICE).

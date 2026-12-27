@@ -3,11 +3,13 @@
 import copy
 
 
-def _common(nets):
+def _common(nets, die_metal, ball_metal):
     swapped = copy.deepcopy(nets)
     swapped["n12"]["ball"], swapped["n34"]["ball"] = nets["n34"]["ball"], nets["n12"]["ball"]
     return {
         "nothing planted": (lambda d: None, nets, {"joined": 64}),
+        "the metal of a bump taken away": (lambda d: d.take(die_metal, nets["n25"]["die"]), nets, {"joined": 63, "open": ["n25"], "no_metal": ["die of n25"]}),
+        "the metal of a ball taken away": (lambda d: d.take(ball_metal, nets["n25"]["ball"]), nets, {"joined": 63, "open": ["n25"], "no_metal": ["ball of n25"]}),
         # both pieces of metal now carry one end of each net
         "two balls swapped in the list": (lambda d: None, swapped, {"joined": 62, "open": ["n12", "n34"], "shorted": [["n12", "n34"], ["n12", "n34"]]}),
     }
@@ -20,20 +22,20 @@ def _bar(nets, metal):
 
 
 def through_vias(nets):
-    return {**_common(nets),
+    return {**_common(nets, "M3", "BM1"),
             "a through via taken away": (lambda d: d.take("TSV", nets["n25"]["ball"]), nets, {"joined": 63, "open": ["n25"]}),
             "a bar of M1 between two landings": _bar(nets, "M1")}
 
 
 def glass(nets):
-    return {**_common(nets),
+    return {**_common(nets, "M2", "BM2"),
             "a hole taken away": (lambda d: d.take("TGV", nets["n25"]["ball"]), nets, {"joined": 63, "open": ["n25"]}),
             "the small vias of a ball taken away": (lambda d: d.take("BV1", nets["n52"]["ball"], reach=12), nets, {"joined": 63, "open": ["n52"]}),
             "a bar of BM1 between two landings": _bar(nets, "BM1")}
 
 
 def organic_layers(nets):
-    return {**_common(nets),
+    return {**_common(nets, "M4", "M1"),
             "the vias of a ball taken away": (lambda d: d.take_touching("V1", "M1", nets["n25"]["ball"]), nets, {"joined": 63, "open": ["n25"]}),
             "a bar of M1 between two ball pads": _bar(nets, "M1")}
 

@@ -3,8 +3,11 @@
 import json
 import shutil
 
+import klayout.db as db
+import pytest
+
 from changed_values import changed_values
-from faults import FAULTS
+from kit_faults import FAULTS
 from rule_check import rule_check
 
 from planting import Drawing
@@ -31,6 +34,27 @@ def test_a_changed_value(one_kit, change, tmp_path):
     (copy / file).write_text(json.dumps(document))
     _, markers = rule_check(one_kit.folder, one_kit.gds, tmp_path, values_from=copy)
     assert rule in markers
+
+
+def test_the_rules_over_everything_see_every_layer(case, tmp_path):
+    """One box on each layer, over the edge and with one side off the grid: a marker for each box and for each of its two corners."""
+    drawing = Drawing(case.kit, case.gds)
+    layers = [name for name in case.kit.layers if name not in ("Outline", "Text")]
+    for i, name in enumerate(layers):
+        drawing.box(name, -100.002, 100 + 50 * i, -50, 120 + 50 * i)
+    _, markers = rule_check(case.folder, drawing.write(tmp_path / "planted.gds"), tmp_path)
+    assert (markers["OUT.a"], markers["GRID.a"]) == (len(layers), 2 * len(layers))
+
+
+@pytest.mark.parametrize("layer", [None, (999, 0)], ids=["no shape", "a foreign layer"])
+def test_a_layout_with_nothing_to_check_gets_no_verdict(case, tmp_path, layer):
+    layout = db.Layout()
+    top = layout.create_cell("TOP")
+    if layer:
+        top.shapes(layout.layer(*layer)).insert(db.Box(0, 0, 10000, 10000))
+    layout.write(str(tmp_path / "nothing.gds"))
+    with pytest.raises(RuntimeError, match="nothing to check"):
+        rule_check(case.folder, tmp_path / "nothing.gds", tmp_path)
 
 
 def test_no_rule_is_left_out(case, tmp_path):

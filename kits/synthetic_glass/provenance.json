@@ -1,5 +1,5 @@
 {
- "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason).",
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is.",
  "limits": [
   {
    "value": "buildup",
@@ -12,11 +12,171 @@
    "says": "depth over width of the hole"
   }
  ],
+ "publications": {
+  "https://repository.gatech.edu/server/api/core/bitstreams/fc13c217-16bb-47e6-8d75-78926f2b0985/content": {
+   "title": "Electrical Modeling, Design and Characterization of Tapered Through-Package-Vias in Glass Interposers for High-Performance Applications",
+   "authors": [
+    "Jialing Tong"
+   ],
+   "year": 2016,
+   "where": "Ph.D. dissertation, School of Electrical and Computer Engineering, Georgia Institute of Technology, December 2016",
+   "page": "https://repository.gatech.edu/handle/1853/56242"
+  },
+  "https://www.mdpi.com/2072-666X/14/10/1880": {
+   "title": "Electrical Performance Analysis of High-Speed Interconnection and Power Delivery Network (PDN) in Low-Loss Glass Substrate-Based Interposers",
+   "authors": [
+    "Youngwoo Kim"
+   ],
+   "year": 2023,
+   "where": "Micromachines (MDPI), vol. 14, no. 10, article 1880",
+   "page": "https://doi.org/10.3390/mi14101880"
+  },
+  "https://www.mdpi.com/2072-666X/16/11/1256": {
+   "title": "Numerical Investigation of Crack Suppression Strategies in Ultra-Thin Glass Substrates for Advanced Packaging",
+   "authors": [
+    "Xuan-Bach Le",
+    "Kee-Youn Yoo",
+    "Sung-Hoon Choa"
+   ],
+   "year": 2025,
+   "where": "Micromachines (MDPI), vol. 16, no. 11, article 1256",
+   "page": "https://doi.org/10.3390/mi16111256"
+  },
+  "https://www.mdpi.com/2674-0729/4/3/37": {
+   "title": "A Review of Glass Substrate Technologies",
+   "authors": [
+    "Pratik Nimbalkar",
+    "Pragna Bhaskar",
+    "Lakshmi Narasimha Vijay Kumar",
+    "Meghna Narayanan",
+    "Emanuel Torres",
+    "Sai Saravanan Ambi Venkataramanan",
+    "Mohanalingam Kathaperumal"
+   ],
+   "year": 2025,
+   "where": "Chips (MDPI), vol. 4, no. 3, article 37",
+   "page": "https://doi.org/10.3390/chips4030037"
+  },
+  "https://ewh.ieee.org/soc/cpmt/presentations/eps2204a.pdf": {
+   "title": "Semiconductor Packaging: The Future is Now!",
+   "authors": [
+    "Madhavan Swaminathan"
+   ],
+   "year": 2022,
+   "where": "Slides of a talk, April 14, 2022, IEEE Electronics Packaging Society",
+   "page": "https://ewh.ieee.org/soc/cpmt/presentations/eps2204a.pdf"
+  },
+  "https://repository.gatech.edu/server/api/core/bitstreams/ff59ef60-6a5b-4e53-9fc0-817cab4ecd6a/content": {
+   "title": "Design for Mechanical Reliability of Redistribution Layers for Ultra-Thin 2.5D Glass Packages",
+   "authors": [
+    "Scott McCann"
+   ],
+   "year": 2017,
+   "where": "Ph.D. dissertation, George W. Woodruff School of Mechanical Engineering, Georgia Institute of Technology, May 2017",
+   "page": "https://repository.gatech.edu/handle/1853/58252"
+  },
+  "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf": {
+   "title": "Design and Development of High Density Fan-Out Wafer Level Package (HD-FOWLP) for Deep Neural Network (DNN) Chiplet Accelerators using Advanced Interface Bus (AIB)",
+   "authors": [
+    "Mihai D. Rotaru",
+    "Wei Tang",
+    "Dutta Rahul",
+    "Zhengya Zhang"
+   ],
+   "year": 2021,
+   "where": "2021 IEEE 71st Electronic Components and Technology Conference (ECTC), pp. 1258-1263",
+   "page": "https://doi.org/10.1109/ECTC32696.2021.00204"
+  },
+  "https://tentzeris.ece.gatech.edu/ectc19_ali.pdf": {
+   "title": "3D Glass Package-Integrated, High-Performance Power Dividing Networks for 5G Broadband Antennas",
+   "authors": [
+    "Muhammad Ali",
+    "Atom Watanabe",
+    "Tong-Hong Lin",
+    "Markondeya R. Pulugurtha",
+    "Manos M. Tentzeris",
+    "Rao R. Tummala"
+   ],
+   "year": 2019,
+   "where": "2019 IEEE 69th Electronic Components and Technology Conference (ECTC), pp. 960-967",
+   "page": "https://doi.org/10.1109/ECTC.2019.00150"
+  },
+  "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf": {
+   "title": "Corning® EAGLE XG® Glass, Product & Material Information (product information sheet)",
+   "authors": [
+    "Corning Incorporated"
+   ],
+   "year": 2023,
+   "where": "Product information sheet, Corning Incorporated",
+   "page": "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf"
+  },
+  "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode": {
+   "title": "Reliability Simulation Analysis of TSV Structure in Silicon Interposer under Temperature Cycling",
+   "authors": [
+    "Wenchao Tian",
+    "Haojie Dang",
+    "Dexin Li",
+    "Yunhao Cong",
+    "Yuanming Chen"
+   ],
+   "year": 2024,
+   "where": "Micromachines (MDPI), vol. 15, no. 8, article 986",
+   "page": "https://doi.org/10.3390/mi15080986"
+  },
+  "https://www.mdpi.com/1996-1944/15/5/1683": {
+   "title": "Investigation of Warpage for Multi-Die Fan-Out Wafer-Level Packaging Process",
+   "authors": [
+    "Chuan Chen",
+    "Meiying Su",
+    "Rui Ma",
+    "Yunyan Zhou",
+    "Jun Li",
+    "Liqiang Cao"
+   ],
+   "year": 2022,
+   "where": "Materials (MDPI), vol. 15, no. 5, article 1683",
+   "page": "https://doi.org/10.3390/ma15051683"
+  },
+  "https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf": {
+   "title": "Processing Procedures for CYCLOTENE 3000 Series Dry Etch Resins",
+   "authors": [
+    "The Dow Chemical Company"
+   ],
+   "year": 2005,
+   "where": "Processing guide 'CYCLOTENE 3000 Series Advanced Electronic Resins', revised February 2005, The Dow Chemical Company; copy on the UCSB Nanofab Wiki",
+   "page": "https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf"
+  },
+  "https://gtcad.gatech.edu/www/papers/09283591.pdf": {
+   "title": "Silicon vs. Organic Interposer: PPA and Reliability Tradeoffs in Heterogeneous 2.5D Chiplet Integration",
+   "authors": [
+    "Jinwoo Kim",
+    "Venkata Chaitanya Krishna Chekuri",
+    "Nael Mizanur Rahman",
+    "Majid Ahadi Dolatsara",
+    "Hakki Torun",
+    "Madhavan Swaminathan",
+    "Saibal Mukhopadhyay",
+    "Sung Kyu Lim"
+   ],
+   "year": 2020,
+   "where": "2020 IEEE 38th International Conference on Computer Design (ICCD), pp. 80-87",
+   "page": "https://doi.org/10.1109/ICCD50377.2020.00030"
+  },
+  "https://repository.gatech.edu/server/api/core/bitstreams/e5704bcc-562c-4270-aaae-1a5f2a7aee31/content": {
+   "title": "Modeling, Design, Fabrication and Characterization of Glass Package-to-PCB Interconnections",
+   "authors": [
+    "Gary Quentin Menezes"
+   ],
+   "year": 2014,
+   "where": "M.S. thesis, School of Electrical and Computer Engineering, Georgia Institute of Technology, May 2014",
+   "page": "https://repository.gatech.edu/handle/1853/51781"
+  }
+ },
  "values": {
   "dbu": {
    "value": 0.001,
    "kind": "invented",
-   "says": "convention of the other kits",
+   "says": "the same as in Interposer X",
    "used_in": [
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/identity/dbu_um",
     "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/identity/dbu_um",
@@ -26,7 +186,7 @@
   "grid": {
    "value": 0.005,
    "kind": "invented",
-   "says": "convention of the other kits",
+   "says": "the same as in Interposer X",
    "used_in": [
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/identity/manufacturing_grid_um",
     "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/identity/manufacturing_grid_um",
@@ -134,15 +294,16 @@
   },
   "aspect_limit": {
    "value": 10.0,
-   "kind": "invented",
-   "says": "depth over width that suppliers offer without special claims, from a public review",
+   "kind": "read",
+   "source": "https://www.mdpi.com/2674-0729/4/3/37 (section 2.1.3)",
+   "says": "depth over width up to 10:1 is what several makers of glass holes give; others claim more",
    "used_in": []
   },
   "aspect": {
    "value": 6.0,
    "kind": "calculated",
    "formula": "glass/hole",
-   "says": "depth over front width",
+   "says": "depth over width at the front; at the narrow end, 29 um, it is 10.3",
    "used_in": []
   },
   "line": {
@@ -213,8 +374,9 @@
   },
   "via_enc": {
    "value": 5.0,
-   "kind": "invented",
-   "says": "the ring that a public pair of 12 um via and 22 um pad has",
+   "kind": "read",
+   "source": "https://ewh.ieee.org/soc/cpmt/presentations/eps2204a.pdf (page 12)",
+   "says": "a 12 um via on a 22 um pad: 5 um all around",
    "used_in": [
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/enclosure_bottom_um",
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/enclosure_top_um",
@@ -476,8 +638,9 @@
   },
   "k_cu": {
    "value": 380.0,
-   "kind": "invented",
-   "says": "the value of the silicon kit with through vias",
+   "kind": "read",
+   "says": "380.0 W/(m K)",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
    "used_in": [
     "facts.json#/facts/19/value"
    ]
@@ -552,7 +715,7 @@
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/g_bump/body_diameter_um",
     "interconnect/manifest/interconnect_methods.json#/methods/g_bump/connection_stack/layers/0/diameter",
-    "adk/interconnect/g_bump.drc#bump"
+    "adk/interconnect/g_bump.drc#/IXN_pad_size"
    ]
   },
   "bump_h": {
@@ -571,7 +734,7 @@
    "says": "bump pitch 150 um, on an organic interposer",
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/g_bump/pitch_rules/IXN_pitch",
-    "adk/interconnect/g_bump.drc#bump_pitch"
+    "adk/interconnect/g_bump.drc#/IXN_pitch"
    ]
   },
   "bump_space": {
@@ -581,7 +744,7 @@
    "says": "edge to edge",
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/g_bump/pitch_rules/IXN_spacing",
-    "adk/interconnect/g_bump.drc#bump_space"
+    "adk/interconnect/g_bump.drc#/IXN_spacing"
    ]
   },
   "open": {

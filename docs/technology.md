@@ -171,7 +171,7 @@ The [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) holds the assembly 
 it about Interposer X:
 
 - `adk/interposer/interposer_x.drc`: `chiplet_attachment_input` = UBM and PadOpen intersection. No
-  overrides of `drc_rules`.
+  overrides of `drc_rules`. `wire_bond_pad_input` = PadOpen without UBM, for the rule ASM.g.
 - `adk/interconnect/x_sbump.drc`: the three IXN keys from the table above.
 - `adk/registry.json`: an `adk-registry` 1.0 file that registers both ids and the folder of this kit, for
   `$ADK_REGISTRY_DIR`, so the ADK itself changes nothing.
@@ -182,14 +182,15 @@ it about Interposer X:
    [chiplet-system-spec](https://github.com/IHP-GmbH/chiplet-system-spec) accepts the repository, with
    its own method registry, for its three uses: geometry and assembly (A), automated design (B) and
    analysis (C). It reports no findings and no notes.
-2. Every DRC rule fires on its known-bad layout and stays silent on the known-good one.
+2. Every DRC rule fires on its known-bad layout and stays silent on the known-good one. The outline and
+   grid rules read every layer of the layer sheet that holds shapes.
 3. The layer sheet, the `.lyp`, the descriptor and the decks agree, and the manifest's occupied
    pairs are recomputed by a test in the repository, which `measured_by` names.
 4. The ADK assembly DRC, selected with `--interposer-adapter interposer_x` and
-   `--interconnect-adapter x_sbump` through `$ADK_REGISTRY_DIR`, runs one known-good and three
-   known-bad two-die layouts and gives the expected verdicts. The test draws them, each with the
-   file that lists the die outlines. The deck of this repository, on the same layouts, reports only
-   the bumps that are too close, because it knows no dies.
+   `--interconnect-adapter x_sbump` through `$ADK_REGISTRY_DIR`, gives the expected verdicts on
+   good two-die layouts and on four with one fault each. The test draws them, each with the file that
+   lists the die outlines. The deck of this repository, on a good one and on the three without a
+   wire-bond pad fault, reports only the bumps that are too close, because it knows no dies.
 5. The rule values agree wherever they are written: the routing descriptor, the deck rows, the
    test layouts and the tables of this document, and the bump values of the interconnect
    registry, the rule values file, the deck, the cells and this document.

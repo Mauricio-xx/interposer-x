@@ -2,7 +2,7 @@
 """The assembly checks of IHP-Open-ADK on each kit, with the ADK as it was released.
 
 They see the edges of the dies and the bumps under them. They see no through
-via, no metal and no ball. The kit gives them its registry and two adapters.
+via, no metal and no ball, and they have no wire-bond pads to check (ASM.g). The kit gives them its registry and two adapters.
 Needs a checkout of the ADK, named by ADK_ROOT.
 """
 import json
@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 import klayout.db as db
 import pytest
@@ -64,6 +65,8 @@ def assembly_check(adk, folder, kit, gds, work, interconnect=True):
     rules, markers = read_report(work / "assembly.lyrdb")
     assert run.returncode == (1 if markers else 0), run.stdout + run.stderr
     assert ("IXN.b" in rules) == interconnect
+    described = {c.findtext("name").strip("'"): c.findtext("description") for c in ET.parse(work / "assembly.lyrdb").getroot().findall("categories/category")}
+    assert {rule for rule, text in described.items() if "not applicable" in text} == {"ASM.g"}  # no wire-bond pads in these kits
     return markers
 
 
@@ -106,6 +109,12 @@ def test_a_bump_across_a_die_edge(adk, case, assembly, tmp_path):
     assembly.draw_dies_and_balls()
     assembly.site(assembly.right[2], assembly.middle)
     assert assembly_check(adk, case.folder, case.kit, assembly.write(tmp_path), tmp_path) == {"ASM.f": 1}
+
+
+def test_under_bump_metal_without_an_opening_is_no_bump(adk, case, assembly, tmp_path):
+    assembly.draw_dies_and_balls()
+    assembly.top.shapes(assembly.layout.layer(*case.kit.layers["UBM"])).insert(case.kit.polygon("round", case.kit.ubm, assembly.right[2], assembly.middle))
+    assert assembly_check(adk, case.folder, case.kit, assembly.write(tmp_path), tmp_path) == {}
 
 
 def test_bumps_too_close(adk, case, assembly, tmp_path):

@@ -12,9 +12,11 @@ extra = JSON.parse(File.read(File.join(PKG, "libs.tech/klayout/tech/drc/syntheti
 pillar = JSON.parse(File.read(File.join(PKG, "interconnect/manifest/interconnect_methods.json")))["methods"]["r_pillar"]
 rule  = extra["rules"]
 tol   = rule["round_allowance"]
+grid = tech["identity"]["manufacturing_grid_um"]
+near = 2 * grid  # corners lie on the grid, so two round shapes may stand this much nearer than their centres say
 
 source($input)
-report("Synthetic organic layers kit", $report || "#{File.basename($input, ".*")}_drc.lyrdb")
+report("Synthetic organic layers kit", File.expand_path($report || "#{File.basename($input, ".*")}_drc.lyrdb"))
 
 name = {}
 layer = {}
@@ -23,6 +25,9 @@ layer = {}
   layer[l["emitter_name"]] = input(l["gds_layer"], l["gds_datatype"])
 end
 extra["layers"].each { |n, gds| layer[n] = input(*gds.split("/").map(&:to_i)) }
+if layer.values.all?(&:is_empty?)
+  raise "synthetic_rdl.drc: the layout has no shape on any layer of this kit, so there is nothing to check. Check that this is the right file."
+end
 
 # The shapes that are not round and "size" across.
 def not_round(shapes, size, tol)
@@ -59,24 +64,23 @@ metals.not(outline.sized(-rule["metal_to_edge"].um)).output("EDGE.a", "EDGE.a : 
 
 # Pillar sites: an opening of the top cover on M4 with the under-bump metal over it.
 fab = pillar["fab_params"]
-opening, pad_enc, ubm_enc = fab.values_at("passiv_opening_um", "tm2_enclosure_um", "ubm_enclosure_um")
+pad_enc, ubm_enc = fab.values_at("tm2_enclosure_um", "ubm_enclosure_um")
 space, width = pillar["pitch_rules"]["IXN_spacing"], pillar["body_diameter_um"]
 open, ubm = layer["FrontOpen"], layer["UBM"]
 open.sized((pad_enc - tol).um).not(layer["M4"]).output("PAD.a", "PAD.a : Min. M4 enclosure of the opening is #{pad_enc} um")
 (open.sized((ubm_enc - tol).um).not(ubm) + ubm.not(open.sized((ubm_enc + tol).um)))
   .output("PAD.b", "PAD.b : The under-bump metal is the opening grown by #{ubm_enc} um")
-ubm.space((space - tol).um, euclidian).output("PAD.c", "PAD.c : Min. space of two pillars is #{space} um")
+ubm.space((space - near).um, euclidian).output("PAD.c", "PAD.c : Min. space of two pillars is #{space} um")
 not_round(ubm, width, tol).output("PAD.d", "PAD.d : A pillar site is round and #{width} um across")
 
 # Ball pads: an opening of the lower cover on M1, the lowest metal.
 back, size, enc, bspace = layer["BackOpen"], rule["back_opening"], rule["back_opening_enclosure"], rule["back_opening_space"]
 back.sized((enc - tol).um).not(layer["M1"]).output("BP.a", "BP.a : Min. M1 enclosure of the back opening is #{enc} um")
 not_round(back, size, tol).output("BP.b", "BP.b : A back opening is round and #{size} um across")
-back.space((bspace - tol).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
+back.space((bspace - near).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
 
 # Outline, grid and layers, over everything drawn.
 drawn = layer.reject { |n, _| n == "Outline" || n == "Text" }.values
-grid = tech["identity"]["manufacturing_grid_um"]
 drawn.inject(:+).not(outline).output("OUT.a", "OUT.a : Every shape lies inside the outline")
 (outline.count == 1 ? polygon_layer : extent).output("OUT.b", "OUT.b : The layout has exactly one outline")
 (drawn + [outline]).map { |l| l.ongrid(grid.um) }.inject(:+).output("GRID.a", "GRID.a : Every corner is on the #{grid} um grid")

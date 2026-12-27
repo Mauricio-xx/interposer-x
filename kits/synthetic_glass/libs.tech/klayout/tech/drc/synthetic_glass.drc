@@ -12,9 +12,11 @@ extra = JSON.parse(File.read(File.join(PKG, "libs.tech/klayout/tech/drc/syntheti
 bump  = JSON.parse(File.read(File.join(PKG, "interconnect/manifest/interconnect_methods.json")))["methods"]["g_bump"]
 rule  = extra["rules"]
 tol   = rule["round_allowance"]
+grid = tech["identity"]["manufacturing_grid_um"]
+near = 2 * grid  # corners lie on the grid, so two round shapes may stand this much nearer than their centres say
 
 source($input)
-report("Synthetic glass kit", $report || "#{File.basename($input, ".*")}_drc.lyrdb")
+report("Synthetic glass kit", File.expand_path($report || "#{File.basename($input, ".*")}_drc.lyrdb"))
 
 name = {}
 layer = {}
@@ -23,6 +25,9 @@ layer = {}
   layer[l["emitter_name"]] = input(l["gds_layer"], l["gds_datatype"])
 end
 extra["layers"].each { |n, gds| layer[n] = input(*gds.split("/").map(&:to_i)) }
+if layer.values.all?(&:is_empty?)
+  raise "synthetic_glass.drc: the layout has no shape on any layer of this kit, so there is nothing to check. Check that this is the right file."
+end
 
 # The shapes that are not round and "size" across.
 def not_round(shapes, size, tol)
@@ -48,7 +53,7 @@ tech["vias"].each do |v|
   less = round ? tol : 0
   wrong = round ? not_round(cut, size, tol) : cut.non_squares + cut.squares.without_bbox_width(size.um)
   wrong.output("#{n}.a", "#{n}.a : #{n} is #{round ? "round and" : "a square,"} #{size} um across")
-  cut.space((space - less).um, euclidian).output("#{n}.b", "#{n}.b : Min. #{n} space is #{space} um")
+  cut.space((space - (round ? near : 0)).um, euclidian).output("#{n}.b", "#{n}.b : Min. #{n} space is #{space} um")
   [["c", 0, "enclosure_bottom_um"], ["d", 1, "enclosure_top_um"]].each do |id, side, key|
     metal = name[v["connects"][side]]
     cut.sized((v[key] - less).um).not(layer[metal]).output("#{n}.#{id}", "#{n}.#{id} : Min. #{metal} enclosure of #{n} is #{v[key]} um")
@@ -69,27 +74,26 @@ metals.not(outline.sized(-rule["metal_to_edge"].um)).output("EDGE.a", "EDGE.a : 
 
 # Bump sites: an opening of the front cover on M2 with the under-bump metal over it.
 fab = bump["fab_params"]
-opening, m2_enc, ubm_enc = fab.values_at("passiv_opening_um", "tm2_enclosure_um", "ubm_enclosure_um")
+m2_enc, ubm_enc = fab.values_at("tm2_enclosure_um", "ubm_enclosure_um")
 space, width = bump["pitch_rules"]["IXN_spacing"], bump["body_diameter_um"]
 open, ubm = layer["FrontOpen"], layer["UBM"]
 open.sized((m2_enc - tol).um).not(layer["M2"]).output("PAD.a", "PAD.a : Min. M2 enclosure of the opening is #{m2_enc} um")
 (open.sized((ubm_enc - tol).um).not(ubm) + ubm.not(open.sized((ubm_enc + tol).um)))
   .output("PAD.b", "PAD.b : The under-bump metal is the opening grown by #{ubm_enc} um")
-ubm.space((space - tol).um, euclidian).output("PAD.c", "PAD.c : Min. space of two bumps is #{space} um")
+ubm.space((space - near).um, euclidian).output("PAD.c", "PAD.c : Min. space of two bumps is #{space} um")
 not_round(ubm, width, tol).output("PAD.d", "PAD.d : A bump site is round and #{width} um across")
 
 # Ball pads: an opening of the back cover on BM2.
 back, size, enc, bspace = layer["BackOpen"], rule["back_opening"], rule["back_opening_enclosure"], rule["back_opening_space"]
 back.sized((enc - tol).um).not(layer["BM2"]).output("BP.a", "BP.a : Min. BM2 enclosure of the back opening is #{enc} um")
 not_round(back, size, tol).output("BP.b", "BP.b : A back opening is round and #{size} um across")
-back.space((bspace - tol).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
+back.space((bspace - near).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
 pads = layer["BM2"].interacting(back)
 pads.not_interacting(hole).output("BP.d", "BP.d : A ball pad has a hole through the glass")
 pads.not_interacting(layer["BV1"]).output("BP.e", "BP.e : A ball pad has a small via to BM1")
 
 # Outline, grid and layers, over everything drawn.
 drawn = layer.reject { |n, _| n == "Outline" || n == "Text" }.values
-grid = tech["identity"]["manufacturing_grid_um"]
 drawn.inject(:+).not(outline).output("OUT.a", "OUT.a : Every shape lies inside the outline")
 (outline.count == 1 ? polygon_layer : extent).output("OUT.b", "OUT.b : The layout has exactly one outline")
 (drawn + [outline]).map { |l| l.ongrid(grid.um) }.inject(:+).output("GRID.a", "GRID.a : Every corner is on the #{grid} um grid")

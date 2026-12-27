@@ -4,3 +4,10 @@ Copyright 2026 The Interposer X Authors
 Parts of tests/test_manifest.py are adapted from OpenIntM4TM2
 (https://github.com/IHP-GmbH/OpenIntM4TM2), Copyright 2026 IHP PDK Authors,
 Apache License 2.0.
+
+libs.tech/klayout/python/bump3d_generator.py and
+libs.tech/klayout/python/interconnect_manifest.py are copied unchanged from
+IHP-Interconnect-IntM4TM2
+(https://github.com/IHP-GmbH/IHP-Interconnect-IntM4TM2), commit 79d79208,
+Apache License 2.0. The two files name no copyright holder; other files of that
+repository name IHP GmbH.

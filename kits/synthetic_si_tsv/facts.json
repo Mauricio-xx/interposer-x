@@ -38,7 +38,7 @@
       "no_field": "stack: body thickness is substrate plus attach plane"
     },
     {
-      "name": "through via, length as drawn",
+      "name": "through via, length as drawn; the resistance in the routing file is for 100 um",
       "value": 105.5,
       "unit": "um",
       "no_field": "routing tech: a via has no length and does not say that it crosses the silicon"
@@ -50,7 +50,7 @@
       "no_field": "routing tech: via"
     },
     {
-      "name": "through via, keep-out from its edge",
+      "name": "through via, keep-out from its edge for M1 of another net",
       "value": 10.0,
       "unit": "um",
       "no_field": "routing tech: via"
@@ -192,6 +192,12 @@
       "value": 0.35,
       "unit": "1",
       "no_field": "stack: material without this property"
+    },
+    {
+      "name": "silicon, front oxide, z = 0 to 2 um",
+      "value": 2.0,
+      "unit": "um",
+      "no_field": "stack: one dielectric; the kit gives no permittivity for the oxide"
     }
   ]
 }

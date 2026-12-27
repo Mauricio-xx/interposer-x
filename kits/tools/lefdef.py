@@ -24,13 +24,13 @@ proc named {{file}} {{
 proc route_and_check {{}} {{
   detailed_route -output_drc left.rpt -droute_end_iter 64 -verbose 1
   ::drt::check_drc -output_file check.rpt
-  return "left by the router [named left.rpt], named by its check [named check.rpt]"
+  return "[named left.rpt] violations left, [named check.rpt] named by its own check"
 }}
 
 set result [route_and_check]
-puts "EXAMPLE $result"
+puts "ROUTER: $result"
 if {{[named left.rpt] == 0 && [named check.rpt] > 0}} {{
-  puts "EXAMPLE once more: [route_and_check]"
+  puts "ROUTER, second pass: [route_and_check]"
 }}
 write_def routed.def
 exit

@@ -24,7 +24,7 @@ keeps its files where they were; its description moved from `README.md` to `INTE
 - `examples/interposer_x_two_dies`, a routed layout of two dies on Interposer X, with its checks;
 - `kits/`, three more invented kits, each with a routed example: `synthetic_si_tsv`, `synthetic_glass` and
   `synthetic_rdl`;
-- `AUTHORS` and `CITATION.cff`.
+- `AUTHORS` and `CITATION.cff`, and in `NOTICE` the two modules copied from another repository.
 
 ## 0.2.0
 

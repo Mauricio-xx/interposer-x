@@ -2,8 +2,11 @@
 
 A collection of open design kits (PDKs) for interposers that do not exist. Every kit here is
 invented: its process is fictional, its layers, dimensions and limits were chosen for the kit, and
-nothing drawn with it can be fabricated. None of them describes the process of a foundry. The
-collection is a personal project of its author, not a product or an offer of IHP.
+nothing drawn with it can be fabricated. None of them describes the process of a foundry. The kits in
+`kits/` take some of their values, among them the rules of the front wires, from open publications, which
+each kit names. The authors of these had no part in the kits and did not approve them. The collection is
+a personal project of its author, not a product or an offer of IHP, the research institute whose open
+design kits are mentioned here.
 
 ## Why it exists
 
@@ -35,7 +38,7 @@ and how to run its checks. [Two dies on it](examples/interposer_x_two_dies/READM
 drawn as an example.
 
 The other three are in `kits/`. Each asks something of a tool that Interposer X does not, and each has
-one routed example with its own rule deck. None of the four was taken through a whole chiplet design
+its own rule deck and one routed example. None of the four was taken through a whole chiplet design
 flow; [kits/README.md](kits/README.md) says what was run and what was not.
 
 ## Versions
@@ -44,10 +47,12 @@ The tags `v0.1.0` and `v0.2.0`, and version 0.3.0, are versions of Interposer X.
 their own revision, in their `technology.json`; it is 0.0.1 for each. [CHANGELOG.md](CHANGELOG.md) says what
 changed. To use a kit in a test, name a tag or a commit, so that the result can be repeated.
 
+In v0.1.0 and v0.2.0 the rule deck of Interposer X calls an empty layout clean. Version 0.3.0 refuses it.
+
 This repository was called `interposer-x` when those versions were made. The old address leads here.
 
 ## Licence
 
-Apache-2.0, see [LICENSE](LICENSE). Parts adapted from other projects are listed in
+Apache-2.0, see [LICENSE](LICENSE). Parts copied or adapted from other projects are listed in
 [NOTICE](NOTICE). The authors are in [AUTHORS](AUTHORS), and [CITATION.cff](CITATION.cff) says how to
 cite this repository.

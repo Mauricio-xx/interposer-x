@@ -11,9 +11,11 @@ extra  = JSON.parse(File.read(File.join(PKG, "libs.tech/klayout/tech/drc/synthet
 pillar = JSON.parse(File.read(File.join(PKG, "interconnect/manifest/interconnect_methods.json")))["methods"]["v_pillar"]
 rule   = extra["rules"]
 tol    = rule["round_allowance"]
+grid = tech["identity"]["manufacturing_grid_um"]
+near = 2 * grid  # corners lie on the grid, so two round shapes may stand this much nearer than their centres say
 
 source($input)
-report("Synthetic silicon TSV kit", $report || "#{File.basename($input, ".*")}_drc.lyrdb")
+report("Synthetic silicon TSV kit", File.expand_path($report || "#{File.basename($input, ".*")}_drc.lyrdb"))
 
 name = {}
 layer = {}
@@ -22,6 +24,17 @@ layer = {}
   layer[l["emitter_name"]] = input(l["gds_layer"], l["gds_datatype"])
 end
 extra["layers"].each { |n, gds| layer[n] = input(*gds.split("/").map(&:to_i)) }
+if layer.values.all?(&:is_empty?)
+  raise "synthetic_si_tsv.drc: the layout has no shape on any layer of this kit, so there is nothing to check. Check that this is the right file."
+end
+
+# The shapes that are not round and "size" across.
+def not_round(shapes, size, tol)
+  low, high = size - tol, size + tol
+  disc = Math::PI / 4
+  shapes - shapes.with_bbox_width(low.um, high.um).with_bbox_height(low.um, high.um)
+                 .with_area(0.995 * disc * low * low, disc * high * high)
+end
 
 # Metals: least width (.a) and space (.b).
 tech["routing_layers"].each do |l|
@@ -44,34 +57,32 @@ tech["vias"].each do |v|
 end
 keepout = rule["tsv_keepout"]
 # The keep-out is a distance from the via's edge, so it is round at the corners.
-# M1 inside the keep-out of a via must be a piece that reaches that via.
+# M1 inside the keep-out of a via must be a piece that reaches that via. A wire
+# of the via's own net that leaves the ring and comes back into it is named too.
 (layer["M1"] & layer["TSV"].sized(keepout.um).rounded_corners(0, keepout.um, 256)).not_interacting(layer["TSV"])
   .output("TSV.e", "TSV.e : M1 of another net stays #{keepout} um away from a through via")
 
 # Pillar sites: an opening of the front cover on M3 with the under-bump metal over it.
 fab = pillar["fab_params"]
-opening, m3_enc, ubm_enc = fab.values_at("passiv_opening_um", "tm2_enclosure_um", "ubm_enclosure_um")
+m3_enc, ubm_enc = fab.values_at("tm2_enclosure_um", "ubm_enclosure_um")
 space, width = pillar["pitch_rules"]["IXN_spacing"], pillar["body_diameter_um"]
 open, ubm = layer["FrontOpen"], layer["UBM"]
 open.sized((m3_enc - tol).um).not(layer["M3"]).output("PAD.a", "PAD.a : Min. M3 enclosure of the opening is #{m3_enc} um")
 (open.sized((ubm_enc - tol).um).not(ubm) + ubm.not(open.sized((ubm_enc + tol).um)))
   .output("PAD.b", "PAD.b : The under-bump metal is the opening grown by #{ubm_enc} um")
-ubm.space((space - tol).um, euclidian).output("PAD.c", "PAD.c : Min. space of two pillars is #{space} um")
-(ubm - ubm.with_bbox_width((width - tol).um, (width + tol).um).with_bbox_height((width - tol).um, (width + tol).um))
-  .output("PAD.d", "PAD.d : A pillar site is #{width} um across")
+ubm.space((space - near).um, euclidian).output("PAD.c", "PAD.c : Min. space of two pillars is #{space} um")
+not_round(ubm, width, tol).output("PAD.d", "PAD.d : A pillar site is round and #{width} um across")
 
 # Back pads: an opening of the back cover on BM1.
 back, size, enc, bspace = layer["BackOpen"], rule["back_opening"], rule["back_opening_enclosure"], rule["back_opening_space"]
 back.sized((enc - tol).um).not(layer["BM1"]).output("BP.a", "BP.a : Min. BM1 enclosure of the back opening is #{enc} um")
-(back - back.with_bbox_width((size - tol).um, (size + tol).um).with_bbox_height((size - tol).um, (size + tol).um))
-  .output("BP.b", "BP.b : A back opening is #{size} um across")
-back.space((bspace - tol).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
+not_round(back, size, tol).output("BP.b", "BP.b : A back opening is round and #{size} um across")
+back.space((bspace - near).um, euclidian).output("BP.c", "BP.c : Min. space of two back openings is #{bspace} um")
 
 layer["BM1"].interacting(back).not_interacting(layer["TSV"]).output("BP.d", "BP.d : A back pad has a through via")
 
 # Outline, grid and layers, over everything drawn.
 drawn = layer.reject { |n, _| n == "Outline" || n == "Text" }.values
-grid = tech["identity"]["manufacturing_grid_um"]
 drawn.inject(:+).not(layer["Outline"]).output("OUT.a", "OUT.a : Every shape lies inside the outline")
 one = layer["Outline"].count == 1
 (one ? polygon_layer : extent).output("OUT.b", "OUT.b : The layout has exactly one outline")

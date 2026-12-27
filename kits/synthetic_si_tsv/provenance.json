@@ -1,5 +1,125 @@
 {
- "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source; the reason).",
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is.",
+ "publications": {
+  "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content": {
+   "title": "Key Technologies and Design Aspects for Wafer Level Packaging of High Performance Computing Modules",
+   "authors": [
+    "Kai Zoschke",
+    "Hermann Oppermann",
+    "Michael Schiffer",
+    "Ivan Ndip",
+    "Karl-Friedrich Becker",
+    "Marius Adler",
+    "Alexander Gäbler",
+    "Uwe Maaß",
+    "Gianna Paulin",
+    "Walter Kocon"
+   ],
+   "year": 2024,
+   "where": "2024 IEEE 74th Electronic Components and Technology Conference (ECTC), pp. 433-440",
+   "page": "https://doi.org/10.1109/ECTC51529.2024.00340"
+  },
+  "https://imapsource.org/api/v1/articles/57280-full-integration-and-electrical-characterization-of-3d-silicon-interposer-demonstrator-incorporating-high-density-tsvs-and-interconnects.pdf": {
+   "title": "Full Integration and Electrical Characterization of 3D Silicon Interposer Demonstrator Incorporating High Density TSVs and Interconnects",
+   "authors": [
+    "Ken Miyairi",
+    "Masahiro Sunohara",
+    "Jean Charbonnier",
+    "Myriam Assous",
+    "Jean-Philippe Bally",
+    "Robert Cuchet",
+    "Helene Feldis",
+    "Kei Murayama",
+    "Mitsuhiro Aizawa",
+    "Gilles Simon",
+    "Mitsutoshi Higashi"
+   ],
+   "year": 2012,
+   "where": "International Symposium on Microelectronics (45th, San Diego, September 9-13, 2012), vol. 2012, no. 1, pp. 984-990; hosted by IMAPSource Proceedings",
+   "page": "https://doi.org/10.4071/isom-2012-WP63"
+  },
+  "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content": {
+   "title": "Vertical Interconnections using Through Encapsulant Via (TEV) and Through Silicon Via (TSV) for High-Frequency System-in-Package Integration",
+   "authors": [
+    "M. Wojnowski",
+    "K. Pressel",
+    "G. Beer",
+    "A. Heinig",
+    "M. Dittrich",
+    "J. Wolf"
+   ],
+   "year": 2014,
+   "where": "2014 IEEE 16th Electronics Packaging Technology Conference (EPTC), Singapore, pp. 122-127",
+   "page": "https://doi.org/10.1109/EPTC.2014.7028413"
+  },
+  "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode": {
+   "title": "Reliability Simulation Analysis of TSV Structure in Silicon Interposer under Temperature Cycling",
+   "authors": [
+    "Wenchao Tian",
+    "Haojie Dang",
+    "Dexin Li",
+    "Yunhao Cong",
+    "Yuanming Chen"
+   ],
+   "year": 2024,
+   "where": "Micromachines (MDPI), vol. 15, no. 8, article 986",
+   "page": "https://doi.org/10.3390/mi15080986"
+  },
+  "https://imapsource.org/article/56837-photosensitive-polyimide-having-low-loss-tangent-for-rf-application.pdf": {
+   "title": "Photosensitive Polyimide having low loss tangent for RF application",
+   "authors": [
+    "Masao Tomikawa",
+    "Hitoshi Araki",
+    "Yohei Kiuchi",
+    "Akira Shimada"
+   ],
+   "year": 2018,
+   "where": "International Symposium on Microelectronics (IMAPS 2018, 51st, Pasadena, October 8-11, 2018), vol. 2018, no. 1, pp. 476-482; hosted by IMAPSource Proceedings",
+   "page": "https://doi.org/10.4071/2380-4505-2018.1.000476"
+  },
+  "https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2024.1470365/full": {
+   "title": "Lifetime prediction of copper pillar bumps based on fatigue crack propagation",
+   "authors": [
+    "Yuege Zhou",
+    "Qingsheng Liu",
+    "Tengfei Ma",
+    "Shupeng Li",
+    "Xinyu Zhang"
+   ],
+   "year": 2024,
+   "where": "Frontiers in Materials, vol. 11, article 1470365",
+   "page": "https://doi.org/10.3389/fmats.2024.1470365"
+  },
+  "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf": {
+   "title": "Design and Development of High Density Fan-Out Wafer Level Package (HD-FOWLP) for Deep Neural Network (DNN) Chiplet Accelerators using Advanced Interface Bus (AIB)",
+   "authors": [
+    "Mihai D. Rotaru",
+    "Wei Tang",
+    "Dutta Rahul",
+    "Zhengya Zhang"
+   ],
+   "year": 2021,
+   "where": "2021 IEEE 71st Electronic Components and Technology Conference (ECTC), pp. 1258-1263",
+   "page": "https://doi.org/10.1109/ECTC32696.2021.00204"
+  },
+  "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode": {
+   "title": "Multi-Objective Optimization for Through-Silicon via Structure Considering Thermomechanical Reliability and Electrical Performance",
+   "authors": [
+    "Siyi Chen",
+    "Wanlu Hu",
+    "Song Xue",
+    "Qiongfang Zhang",
+    "Jinyang Mu",
+    "Shaoyi Liu",
+    "Wenzhi Wu",
+    "Dongchao Diwu",
+    "Congsi Wang"
+   ],
+   "year": 2026,
+   "where": "Micromachines (MDPI), vol. 17, no. 5, article 601",
+   "page": "https://doi.org/10.3390/mi17050601"
+  }
+ },
  "values": {
   "line": {
    "value": 4.0,
@@ -87,7 +207,7 @@
    "value": 8.0,
    "kind": "calculated",
    "formula": "line + space",
-   "says": "the least; pads of 24 um need it: the router tool refuses a coarser one, since a wire could then miss the round pad",
+   "says": "the least: width plus space",
    "used_in": [
     "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/0/pitch_um",
     "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/routing_layers/1/pitch_um",
@@ -135,7 +255,7 @@
    "value": 0.022,
    "kind": "read",
    "source": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content",
-   "says": "22 mOhm at DC, calculated for a solid 10 um via; 19 to 22 measured in the paper of the value tsv",
+   "says": "22 mOhm at DC, calculated for a solid 10 um via, 100 um long; 19 to 22 measured in the paper of the value tsv. The via of this kit is 105.5 um long, for which rho gives 0.0232 Ohm",
    "used_in": [
     "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/vias/0/resistance_ohm_per_cut"
    ]
@@ -187,7 +307,9 @@
    "kind": "read",
    "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
    "says": "front oxide 2 um",
-   "used_in": []
+   "used_in": [
+    "facts.json#/facts/32/value"
+   ]
   },
   "back_ox": {
    "value": 0.5,
@@ -419,7 +541,7 @@
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/body_diameter_um",
     "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/connection_stack/layers/0/diameter",
-    "adk/interconnect/v_pillar.drc#pillar"
+    "adk/interconnect/v_pillar.drc#/IXN_pad_size"
    ]
   },
   "pillar_h": {
@@ -438,7 +560,7 @@
    "says": "54 um pitch",
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/pitch_rules/IXN_pitch",
-    "adk/interconnect/v_pillar.drc#pillar_pitch"
+    "adk/interconnect/v_pillar.drc#/IXN_pitch"
    ]
   },
   "pillar_space": {
@@ -448,7 +570,7 @@
    "says": "edge to edge",
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/v_pillar/pitch_rules/IXN_spacing",
-    "adk/interconnect/v_pillar.drc#pillar_space"
+    "adk/interconnect/v_pillar.drc#/IXN_spacing"
    ]
   },
   "open": {
@@ -478,7 +600,7 @@
   "dbu": {
    "value": 0.001,
    "kind": "invented",
-   "says": "convention of the other kit",
+   "says": "the same as in Interposer X",
    "used_in": [
     "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/identity/dbu_um",
     "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/identity/dbu_um",
@@ -488,7 +610,7 @@
   "grid": {
    "value": 0.005,
    "kind": "invented",
-   "says": "convention of the other kit",
+   "says": "the same as in Interposer X",
    "used_in": [
     "libs.tech/adk/routing/synthetic_si_tsv.front.routing_tech.json#/identity/manufacturing_grid_um",
     "libs.tech/adk/routing/synthetic_si_tsv.both_faces.routing_tech.json#/identity/manufacturing_grid_um",
@@ -527,7 +649,7 @@
   "keepout": {
    "value": 10.0,
    "kind": "invented",
-   "says": "one via across, from the via's edge; at the 50 um pitch it leaves 20 um free between two vias. No public value was found for a 10 um via in a passive part",
+   "says": "one via across, from the via's edge, for M1 of another net; M2 and M3 may cross. At the 50 um pitch it leaves 20 um free between two vias. No public value was found for a 10 um via in a passive part",
    "used_in": [
     "facts.json#/facts/8/value",
     "libs.tech/klayout/tech/drc/synthetic_si_tsv_rules.json#/rules/tsv_keepout"

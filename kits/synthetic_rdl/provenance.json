@@ -1,5 +1,5 @@
 {
- "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason).",
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is.",
  "limits": [
   {
    "value": "die_on",
@@ -7,11 +7,94 @@
    "says": "a die on its pillars must fit the mold body"
   }
  ],
+ "publications": {
+  "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content": {
+   "title": "Key Technologies and Design Aspects for Wafer Level Packaging of High Performance Computing Modules",
+   "authors": [
+    "Kai Zoschke",
+    "Hermann Oppermann",
+    "Michael Schiffer",
+    "Ivan Ndip",
+    "Karl-Friedrich Becker",
+    "Marius Adler",
+    "Alexander Gäbler",
+    "Uwe Maaß",
+    "Gianna Paulin",
+    "Walter Kocon"
+   ],
+   "year": 2024,
+   "where": "2024 IEEE 74th Electronic Components and Technology Conference (ECTC), pp. 433-440",
+   "page": "https://doi.org/10.1109/ECTC51529.2024.00340"
+  },
+  "https://www.mdpi.com/1996-1944/15/5/1683": {
+   "title": "Investigation of Warpage for Multi-Die Fan-Out Wafer-Level Packaging Process",
+   "authors": [
+    "Chuan Chen",
+    "Meiying Su",
+    "Rui Ma",
+    "Yunyan Zhou",
+    "Jun Li",
+    "Liqiang Cao"
+   ],
+   "year": 2022,
+   "where": "Materials (MDPI), vol. 15, no. 5, article 1683",
+   "page": "https://doi.org/10.3390/ma15051683"
+  },
+  "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf": {
+   "title": "Design and Development of High Density Fan-Out Wafer Level Package (HD-FOWLP) for Deep Neural Network (DNN) Chiplet Accelerators using Advanced Interface Bus (AIB)",
+   "authors": [
+    "Mihai D. Rotaru",
+    "Wei Tang",
+    "Dutta Rahul",
+    "Zhengya Zhang"
+   ],
+   "year": 2021,
+   "where": "2021 IEEE 71st Electronic Components and Technology Conference (ECTC), pp. 1258-1263",
+   "page": "https://doi.org/10.1109/ECTC32696.2021.00204"
+  },
+  "https://imapsource.org/article/147290.pdf": {
+   "title": "Novel Photo Imageable Film for RDL Application",
+   "authors": [
+    "Mitsuya Uchida",
+    "Yasuyo Kanazawa",
+    "Yuna Kawata",
+    "Yusuke Naka",
+    "Kazutaka Nakada",
+    "Kazuyoshi Yoneda",
+    "Hidekazu Miyabe"
+   ],
+   "year": 2025,
+   "where": "IMAPSource Proceedings, vol. 2025, issue Symposium (IMAPS 2025 Symposium, San Diego, September 29 to October 2, 2025), pp. 328-331",
+   "page": "https://doi.org/10.4071/001c.147290"
+  },
+  "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode": {
+   "title": "Reliability Simulation Analysis of TSV Structure in Silicon Interposer under Temperature Cycling",
+   "authors": [
+    "Wenchao Tian",
+    "Haojie Dang",
+    "Dexin Li",
+    "Yunhao Cong",
+    "Yuanming Chen"
+   ],
+   "year": 2024,
+   "where": "Micromachines (MDPI), vol. 15, no. 8, article 986",
+   "page": "https://doi.org/10.3390/mi15080986"
+  },
+  "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2026/06/tds_PI2600_series.pdf": {
+   "title": "PI-2600 Series Low Stress Polyimide (Technical Information)",
+   "authors": [
+    "HD MicroSystems (Hitachi Chemical DuPont MicroSystems)"
+   ],
+   "year": 2018,
+   "where": "Technical data sheet, dated 06 February 2018, v1.0.18, HD MicroSystems; copy on the site of EPFL's Center of MicroNanoTechnology",
+   "page": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2026/06/tds_PI2600_series.pdf"
+  }
+ },
  "values": {
   "dbu": {
    "value": 0.001,
    "kind": "invented",
-   "says": "convention of the other kits",
+   "says": "the same as in Interposer X",
    "used_in": [
     "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/identity/dbu_um",
     "libs.tech/adk/technology.json#/dbu_um"
@@ -20,7 +103,7 @@
   "grid": {
    "value": 0.005,
    "kind": "invented",
-   "says": "convention of the other kits",
+   "says": "the same as in Interposer X",
    "used_in": [
     "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json#/identity/manufacturing_grid_um",
     "libs.tech/adk/technology.json#/manufacturing_grid_um"
@@ -352,7 +435,7 @@
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/body_diameter_um",
     "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/connection_stack/layers/0/diameter",
-    "adk/interconnect/r_pillar.drc#bump"
+    "adk/interconnect/r_pillar.drc#/IXN_pad_size"
    ]
   },
   "bump_h": {
@@ -371,7 +454,7 @@
    "says": "55 um pitch in x",
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/pitch_rules/IXN_pitch",
-    "adk/interconnect/r_pillar.drc#bump_pitch"
+    "adk/interconnect/r_pillar.drc#/IXN_pitch"
    ]
   },
   "bump_space": {
@@ -381,7 +464,7 @@
    "says": "edge to edge",
    "used_in": [
     "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/pitch_rules/IXN_spacing",
-    "adk/interconnect/r_pillar.drc#bump_space"
+    "adk/interconnect/r_pillar.drc#/IXN_spacing"
    ]
   },
   "open": {
@@ -499,8 +582,9 @@
   },
   "k_cu": {
    "value": 380.0,
-   "kind": "invented",
-   "says": "the value of the silicon kit with through vias",
+   "kind": "read",
+   "says": "380.0 W/(m K)",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
    "used_in": [
     "facts.json#/facts/7/value"
    ]

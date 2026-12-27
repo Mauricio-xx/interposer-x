@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# The pillar of the synthetic silicon TSV kit for a 3D view, invented.
+# The height is that of the connection_stack of v_pillar in interconnect/manifest/interconnect_methods.json.
+#
+# z = 0 is the top of the pad metal. A viewer adds attachment_surface_z_um of
+# libs.tech/synthetic_si_tsv_stack.json to place it in the whole stack.
+
+z_reference: attachment_surface
+
+VPillar:
+  index: 531
+  type: 36
+  z: 0.00
+  height: 40.00

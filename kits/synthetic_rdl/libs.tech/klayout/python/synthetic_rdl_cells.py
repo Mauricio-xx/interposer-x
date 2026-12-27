@@ -51,7 +51,7 @@ class Kit:
     def fill(self, layout, cell, name, x=0.0, y=0.0):
         """The shapes of the cell called name, into a cell of the layout."""
         for layer, form, size, dx, dy in self.shapes(name):
-            cell.shapes(layout.layer(*self.layers[layer])).insert(self.polygon(form, size, x + dx, y + dy))
+            cell.shapes(layout.layer(*self.layers[layer])).insert(self.polygon(form, size, x + dx, y + dy).to_dtype(self.tech["identity"]["dbu_um"]))
 
     def lef(self, name):
         """The cell for the router: its pin alone. CLASS PAD,
