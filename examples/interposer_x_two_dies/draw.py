@@ -90,7 +90,8 @@ class Drawing:
                 return (p["x"] - p["w"] / 2 - e, p["y"] - p["h"] / 2 - e, p["x"] + p["w"] / 2 + e, p["y"] + p["h"] / 2 + e)
             if p["tm"] is not None:
                 yield "TM", around(p["tm"])
-            yield "UBM", around(p["ubm"])
+            if p["ubm"] is not None:
+                yield "UBM", around(p["ubm"])
             if p["open"]:
                 yield "PadOpen", around(0)
         for layer, *b in self.boxes:

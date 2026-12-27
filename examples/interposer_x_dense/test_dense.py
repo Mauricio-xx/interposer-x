@@ -62,6 +62,23 @@ def test_a_net_without_its_wires_is_open(tmp_path):
     assert (found["open"], found["shorted"]) == (["n0708"], [])
 
 
+@pytest.mark.parametrize("change, no_metal", [({"open": False}, []), ({"ubm": None}, ["U1 P0000"])], ids=["without its opening", "without the metal of its bump"])
+def test_a_pad_that_reaches_no_bump_leaves_its_net_open(change, no_metal, tmp_path):
+    drawing = Drawing(Kit(), HERE)
+    drawing.pads[0].update(change)
+    drawing.write(tmp_path / "layout.gds")
+    assert read_nets(tmp_path / "layout.gds", folder=HERE) == {"nets": 256, "no_metal": no_metal, "open": ["n0000"], "shorted": []}
+
+
+def test_two_bumps_joined_by_their_own_metal_are_shorted(tmp_path):
+    drawing = Drawing(Kit(), HERE)
+    a, b = drawing.pads[0], min((p for p in drawing.pads if p["net"] != drawing.pads[0]["net"] and p["y"] == drawing.pads[0]["y"]), key=lambda p: abs(p["x"] - drawing.pads[0]["x"]))
+    left, right = sorted((a["x"], b["x"]))
+    drawing.boxes.append(("UBM", left, a["y"] - 5, right, a["y"] + 5))
+    drawing.write(tmp_path / "layout.gds")
+    assert read_nets(tmp_path / "layout.gds", folder=HERE)["shorted"] == [sorted((a["net"], b["net"]))]
+
+
 def test_the_rule_deck_finds_nothing(layout, tmp_path):
     rules, markers = own_deck(layout, tmp_path)
     assert markers == {} and len(rules) == 34
@@ -83,11 +100,13 @@ def _as_traces():
 def test_the_comparison_finds_equal_wires_equal_in_any_order():
     traces = _as_traces()
     traces["nets"].reverse()
-    traces["nets"][0]["segments"] = traces["nets"][0]["segments"][::-1]
+    wires = traces["nets"][0]["segments"]
+    traces["nets"][0]["segments"] = [dict(wires[-1], x0=wires[-1]["x1"], y0=wires[-1]["y1"], x1=wires[-1]["x0"], y1=wires[-1]["y0"]), *wires[-2::-1]]
     assert differences(wires_of(traces), WIRES) == []
 
 
-@pytest.mark.parametrize("change", ["a wire moved", "a wire wider", "a via gone", "a net gone"])
+@pytest.mark.parametrize("change", ["a wire moved", "a wire wider", "a wire on another metal", "a wire twice", "a via moved", "a via between other metals",
+                                    "a via of another size", "a via gone", "a net gone", "a net twice", "a net twice, once with other wires"])
 def test_the_comparison_names_a_net_that_differs(change):
     traces = copy.deepcopy(_as_traces())
     net = traces["nets"][7]
@@ -95,8 +114,22 @@ def test_the_comparison_names_a_net_that_differs(change):
         net["segments"][0]["y0"] += 0.005
     elif change == "a wire wider":
         net["segments"][0]["width"] += 0.01
+    elif change == "a wire on another metal":
+        net["segments"][0]["layer"] = "M3"
+    elif change == "a wire twice":
+        net["segments"].append(net["segments"][0])
+    elif change == "a via moved":
+        net["vias"][0]["x"] += 0.005
+    elif change == "a via between other metals":
+        net["vias"][0].update(bottom_layer="M1", top_layer="TM")
+    elif change == "a via of another size":
+        net["vias"][0]["size"] = 9.0
     elif change == "a via gone":
         net["vias"].pop()
+    elif change == "a net twice":
+        traces["nets"].append(net)
+    elif change == "a net twice, once with other wires":
+        traces["nets"].insert(0, {**net, "segments": net["segments"][1:]})
     else:
         traces["nets"].remove(net)
     assert differences(wires_of(traces), WIRES) == [net["name"]]

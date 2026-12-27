@@ -3,8 +3,12 @@
 
     python read_nets.py <layout.gds> [<folder of the example>]
 
-Each pad must stand on metal, the pads of a net, two or more, on one piece, and
-no piece may hold pads of two nets. Exits 0 when so, 1 when not.
+At each pad there must be metal of the interposer (TM) and, over it, the metal of
+the bump (UBM), joined through an opening in the cover. From the bump the metal is
+followed to the other pads: the pads of a net, two or more, must be on one piece, and
+no piece may hold pads of two nets. A pad that lacks one of the two metals is named
+in no_metal; one without its opening leaves its net open. Exits 0 when all is so, 1
+when not.
 """
 import json
 import sys
@@ -21,22 +25,22 @@ def read_nets(gds, pads=None, folder=HERE):
     layout = db.Layout()
     layout.read(str(gds))
     extractor = db.LayoutToNetlist(db.RecursiveShapeIterator(layout, layout.top_cell(), []))
-    names = [*kit.metals, *(via["emitter_name"] for via in kit.vias.values())]
+    names = [*kit.metals, *(via["emitter_name"] for via in kit.vias.values()), "PadOpen", "UBM"]
     region = {name: extractor.make_layer(layout.layer(*kit.layers[name]), name) for name in names}
     for shapes in region.values():
         extractor.connect(shapes)
-    for (below, above), via in kit.vias.items():
-        cut = region[via["emitter_name"]]
+    for below, name, above in [*((below, via["emitter_name"], above) for (below, above), via in kit.vias.items()), ("TM", "PadOpen", "UBM")]:
+        cut = region[name]
         extractor.connect(region[below], cut)
         extractor.connect(cut, region[above])
     extractor.extract_netlist()
 
-    metal = db.Region(layout.top_cell().begin_shapes_rec(layout.layer(*kit.layers["TM"]))).merged()
-    pieces, no_metal = {}, []  # pieces: net -> the piece of metal under each of its pads, or None
+    metals = [db.Region(layout.top_cell().begin_shapes_rec(layout.layer(*kit.layers[name]))).merged() for name in ("TM", "UBM")]
+    pieces, no_metal = {}, []  # pieces: net -> the piece of metal at each of its pads, or None
     for pad in pads:
         # KLayout also finds the net of a via that stands there without metal, so the metal is looked for first
         spot = db.Region(db.DBox(pad["x"], pad["y"], pad["x"], pad["y"]).enlarged(layout.dbu, layout.dbu).to_itype(layout.dbu))
-        piece = extractor.probe_net(region["TM"], db.DPoint(pad["x"], pad["y"])) if metal.covering(spot).count() else None
+        piece = extractor.probe_net(region["UBM"], db.DPoint(pad["x"], pad["y"])) if all(metal.covering(spot).count() for metal in metals) else None
         if piece is None:
             no_metal.append(f"{pad['component']} {pad['pad']}")
         pieces.setdefault(pad["net"], []).append(piece and piece.cluster_id)

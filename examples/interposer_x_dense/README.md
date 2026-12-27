@@ -6,7 +6,8 @@ stand 200 um apart, the least that the assembly rules allow. There are 256 nets,
 joined, one of each die. The rows are reversed, so the nets cross. Nothing here can be fabricated.
 
 [The example of two dies](../interposer_x_two_dies/README.md) is the small one, with planted faults. This one
-is dense enough to be work for a router, and it has the commands to route it again.
+is dense enough to be work for a router, and it has the commands to route it again, for a router that is
+not public yet.
 
 ## What it shows
 
@@ -14,6 +15,8 @@ is dense enough to be work for a router, and it has the commands to route it aga
   shorted. The nets are read back from the drawing.
 - The design rule check (DRC), which tests the widths, spaces and overlaps of what is drawn, finds nothing. Its
   rules are the rule deck of Interposer X.
+- Every pad has its metal, its opening in the cover and the metal of its bump, one over the other. Without one of
+  them its net would count as open.
 - The assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) v2026.12.1 find nothing. They
   look at the places of the dies and at their bumps.
 - The wires can be made again and compared, net by net, with those kept here.
@@ -62,8 +65,9 @@ is skipped without one.
 ## Routing it again
 
 **This needs a router that is not public yet.** It is the program `interposer-pnr`, version 0.6.0, which has the
-option `--rounds` and comes with release v2027.01 of the ADK tools. You can repeat the route when that release is
-open. The program calls [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD); the wires here were made with
+option `--rounds`. It comes with release v2027.01 of the ADK tools, a set of programs for chiplet design that work
+with IHP-Open-ADK. You can repeat the route when that release is open. The program calls
+[OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD); the wires here were made with
 its commit `dcf36133`. Another version of OpenROAD may give other wires.
 
 From the top of the repository, with `OPENROAD` set to the path of the program `openroad`:

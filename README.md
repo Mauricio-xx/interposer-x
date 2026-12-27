@@ -38,7 +38,7 @@ Interposer X is the first kit of the collection and the most complete one. Its f
 this repository, and [INTERPOSER_X.md](INTERPOSER_X.md) says what each one holds, how to use it
 in KLayout and KiCad and how to run its checks. [Two dies on it](examples/interposer_x_two_dies/README.md)
 are routed and drawn as an example, and [a denser one](examples/interposer_x_dense/README.md)
-has 256 nets and the commands that route it again.
+has 256 nets. The commands that route it again are there too, for a router that is not public yet.
 
 The other three are in `kits/`. Each asks something of a tool that Interposer X does not, and each has
 its own rule deck (the script of its design rule check, DRC) and one routed example. These three were not

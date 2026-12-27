@@ -69,7 +69,7 @@ files with each other.
 | `manifest/interconnect_methods.json` | The ways to join a die to the interposer; here one, the `x_sbump` solder bump |
 | `adk/` | Two short scripts (adapters) that give the assembly rules the layers and limits of this kit, and their registry |
 | `examples/interposer_x_two_dies/` | Two dies, routed and drawn, with their checks |
-| `examples/interposer_x_dense/` | Two dies with 256 nets, their wires, and the commands that route them again |
+| `examples/interposer_x_dense/` | Two dies with 256 nets, their wires, and the commands that route them again with a router that is not public yet |
 | `tests/` | The pytest suite |
 
 ## Installation

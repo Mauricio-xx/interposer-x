@@ -36,7 +36,7 @@ the nets cross. Nothing here can be fabricated.
 | `pads.json`, `wires.json` | The pads of the dies and what the router gave |
 | `draw.py` | Draws the layout from them, with every size read from the files of Interposer X |
 | `layout.gds`, `layout.boundaries.json` | The drawn layout and the outlines of the dies |
-| `read_nets.py` | Follows the metal in the drawing and names pads without metal, open nets and shorted nets |
+| `read_nets.py` | Follows the metal in the drawing, from bump to bump, and names pads without metal, open nets and shorted nets |
 | `faults.py` | The planted faults |
 | `checks.py` | Runs the DRC and the assembly checks for the tests, and reads their reports |
 | `test_two_dies.py` | The checks above |
@@ -57,8 +57,8 @@ pytest examples/interposer_x_two_dies
 1. `draw.py` prints nothing and writes two files: the layout `new.gds` and the outlines of the dies,
    `new.boundaries.json`.
 2. `read_nets.py` follows the nets in `new.gds` and prints
-   `{"nets": 25, "no_metal": [], "open": [], "shorted": []}`: 25 nets, no pad without metal under it, no net
-   in pieces and no two nets joined.
+   `{"nets": 25, "no_metal": [], "open": [], "shorted": []}`: 25 nets, no pad without its metal or
+   the metal of its bump, no net in pieces and no two nets joined. A pad without its opening leaves its net open.
 3. `run_drc.py` runs the DRC on `new.gds`. Its last line is `0 violations, report new_drc.lyrdb`; KLayout
    opens that report in its marker browser.
 4. `pytest` checks the layout kept here, `layout.gds`, and the planted faults.
