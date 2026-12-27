@@ -41,9 +41,10 @@ are routed and drawn as an example, and [a denser one](examples/interposer_x_den
 has 256 nets and the commands that route it again.
 
 The other three are in `kits/`. Each asks something of a tool that Interposer X does not, and each has
-its own rule deck (the script of its design rule check, DRC) and one routed example. None of the four was
-taken through a whole chiplet design flow; [kits/README.md](kits/README.md) says what was run and what was
-not.
+its own rule deck (the script of its design rule check, DRC) and one routed example. These three were not
+taken through a chiplet design flow; [kits/README.md](kits/README.md) says what was run and what was not.
+One system on Interposer X was, with a development version of a flow;
+[INTERPOSER_X.md](INTERPOSER_X.md#what-it-does-not-show) says how far.
 
 ## A test on another interposer
 
