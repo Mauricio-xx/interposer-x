@@ -1,0 +1,26 @@
+{
+ "chiplet_name": "CLOSED_DIE",
+ "die": {"width_um": 1000, "height_um": 800},
+ "pads": [
+  {"name": "PAD01", "x_um": -300, "y_um": -225, "w_um": 40, "h_um": 40},
+  {"name": "PAD02", "x_um": -300, "y_um": -75, "w_um": 40, "h_um": 40},
+  {"name": "PAD03", "x_um": -300, "y_um": 75, "w_um": 40, "h_um": 40},
+  {"name": "PAD04", "x_um": -300, "y_um": 225, "w_um": 40, "h_um": 40},
+  {"name": "PAD05", "x_um": -150, "y_um": -225, "w_um": 40, "h_um": 40},
+  {"name": "PAD06", "x_um": -150, "y_um": -75, "w_um": 40, "h_um": 40},
+  {"name": "PAD07", "x_um": -150, "y_um": 75, "w_um": 40, "h_um": 40},
+  {"name": "PAD08", "x_um": -150, "y_um": 225, "w_um": 40, "h_um": 40},
+  {"name": "PAD09", "x_um": 0, "y_um": -225, "w_um": 40, "h_um": 40},
+  {"name": "PAD10", "x_um": 0, "y_um": -75, "w_um": 40, "h_um": 40},
+  {"name": "PAD11", "x_um": 0, "y_um": 75, "w_um": 40, "h_um": 40},
+  {"name": "PAD12", "x_um": 0, "y_um": 225, "w_um": 40, "h_um": 40},
+  {"name": "PAD13", "x_um": 150, "y_um": -225, "w_um": 40, "h_um": 40},
+  {"name": "PAD14", "x_um": 150, "y_um": -75, "w_um": 40, "h_um": 40},
+  {"name": "PAD15", "x_um": 150, "y_um": 75, "w_um": 40, "h_um": 40},
+  {"name": "PAD16", "x_um": 150, "y_um": 225, "w_um": 40, "h_um": 40},
+  {"name": "PAD17", "x_um": 300, "y_um": -225, "w_um": 40, "h_um": 40},
+  {"name": "PAD18", "x_um": 300, "y_um": -75, "w_um": 40, "h_um": 40},
+  {"name": "PAD19", "x_um": 300, "y_um": 75, "w_um": 40, "h_um": 40},
+  {"name": "PAD20", "x_um": 300, "y_um": 225, "w_um": 40, "h_um": 40}
+ ]
+}

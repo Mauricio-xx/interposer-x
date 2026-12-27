@@ -35,12 +35,19 @@ manufacturing. Do not take a value from here as a reference for a real design.
 
 Interposer X is the first kit of the collection and the most complete one. Its files are at the top of
 this repository, and [INTERPOSER_X.md](INTERPOSER_X.md) says what each one holds, how to use it
-in KLayout and KiCad and how to run its checks. [Two dies on it](examples/interposer_x_two_dies/README.md) are routed and
-drawn as an example.
+in KLayout and KiCad and how to run its checks. [Two dies on it](examples/interposer_x_two_dies/README.md)
+are routed and drawn as an example.
 
 The other three are in `kits/`. Each asks something of a tool that Interposer X does not, and each has
-its own rule deck (the script of its design rule check, DRC) and one routed example. None of the four was taken through a whole chiplet design
-flow; [kits/README.md](kits/README.md) says what was run and what was not.
+its own rule deck (the script of its design rule check, DRC) and one routed example. None of the four was
+taken through a whole chiplet design flow; [kits/README.md](kits/README.md) says what was run and what was
+not.
+
+## A test on another interposer
+
+[A closed die beside an open one](examples/closed_die_on_intm4tm2/README.md) uses none of the kits here. Its
+interposer is drawn with [IntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2), the open design kit of an
+interposer of IHP. The closed die, of which only a name, a size and a list of pads are known, is invented.
 
 ## Versions
 
