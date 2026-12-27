@@ -65,10 +65,10 @@ is skipped without one.
 ## Routing it again
 
 **This needs a router that is not public yet.** It is the program `interposer-pnr`, version 0.6.0, which has the
-option `--rounds`. It comes with release v2027.01 of the ADK tools, a set of programs for chiplet design that work
-with IHP-Open-ADK. You can repeat the route when that release is open. The program calls
-[OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD); the wires here were made with
-its commit `dcf36133`. Another version of OpenROAD may give other wires.
+option `--rounds`. It will come with the next release of the ADK tools, a set of programs for chiplet design that
+work with IHP-Open-ADK. That release is planned as v2027.01 and is not out yet; you can repeat the route when it is
+public. The program calls [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD). The wires here were made
+with its commit `dcf36133`; another version of OpenROAD may give other wires.
 
 From the top of the repository, with `OPENROAD` set to the path of the program `openroad`:
 
