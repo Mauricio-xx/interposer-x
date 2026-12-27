@@ -20,6 +20,9 @@ tm_pin   = input(116, 2)
 # Every polygon layer, for the outline and grid rules. Text (125/0) carries
 # labels only and is not checked.
 DRAWN = [m1, v1, m2, v2, m3, tv, tm, pad_open, ubm, sealring, m1_pin, m2_pin, m3_pin, tm_pin]
+if (DRAWN + [outline]).all?(&:is_empty?)
+  raise "interposer_x.drc: the layout has no shape on any layer of Interposer X, so there is nothing to check"
+end
 
 # Manufacturing grid, in um.
 GRID = 0.005
