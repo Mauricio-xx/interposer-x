@@ -80,7 +80,7 @@ python $E/compare_wires.py traces.json
 ```
 
 1. `bumps` writes where each pad stands on the interposer. It takes a second.
-2. `route` took 1 h 4 min and 450 MB of memory, on two processors of a busy machine. It names 14 places where wires
+2. `route` took 55 and 64 minutes in two runs, and 450 MB of memory, on two processors of a busy machine. It names 14 places where wires
    were too near each other and says that a second pass of the router removed them. With 5 rounds, which is what
    the program takes without the option, it stopped with 231 violations left.
 3. `compare_wires.py` prints `{"nets_kept": 256, "nets_new": 256, "different": []}` when every net has the same wires.
