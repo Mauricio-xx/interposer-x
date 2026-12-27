@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The planted faults of the three kits: name -> (the rules that must fire, how to draw it).
 
-Exactly the named rules must fire, no others. Each fault is drawn at (x, y), a
+Exactly the named rules must fire, no others; one entry is no fault and names none. Each fault is drawn at (x, y), a
 place left free by the example; the ones on a ball use the ball of net n00.
 A size is wrong by STEP, two steps of the grid, or by ROUND where the deck
 allows for a round shape drawn with 64 points.
@@ -70,6 +70,11 @@ def _bump_sites(kit, x, y):
         d.square("FrontOpen", x, y, kit.opening)
         d.square("UBM", x, y, kit.ubm)
 
+    def around(d):
+        d.square(kit.die_metal, x, y, kit.die_pad)
+        d.around("FrontOpen", x, y, kit.opening)
+        d.around("UBM", x, y, kit.ubm)
+
     def beside(d):
         d.bump_site(x, y)
         d.move("UBM", (x, y), ROUND)
@@ -98,6 +103,7 @@ def _bump_sites(kit, x, y):
         "two bumps too close": ("PAD.c", two_sites),
         "a bump site too large": ("PAD.d PAD.e", lambda d: d.bump_site(x, y, pad=kit.die_pad + more, opening=kit.opening + more, ubm=kit.ubm + more)),
         "a square bump site": ("PAD.d PAD.e", square_site),
+        "a site drawn around the disc, no fault": ("", around),
         "under-bump metal like a plus": ("PAD.b PAD.d", plus("UBM", kit.ubm)),
         "an opening like a plus": ("PAD.b PAD.e", plus("FrontOpen", kit.opening)),
         "a piece of the cover left in an opening": ("PAD.e", island),

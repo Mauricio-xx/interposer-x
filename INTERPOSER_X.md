@@ -83,15 +83,15 @@ the system file of the example. Without it those tests are skipped.
 
 ## Using it in KLayout and KiCad
 
-From the top of the repository, start KLayout with the layers and the cells of this kit:
+From the top of the repository, start KLayout with the technology and the cells of this kit:
 
 ```
-KLAYOUT_PATH="$PWD/libs.tech/klayout" klayout -e -n interposer_x \
+KLAYOUT_PATH="$PWD/libs.tech/klayout" klayout -e \
     -rm libs.tech/klayout/python/interposer_x_pycells/__init__.py
 ```
 
-A new layout then has the technology `interposer_x`, and the library `InterposerX` offers the cells `bondpad`,
-`bumppad` and `sealring`.
+In File > New Layout, choose the technology `interposer_x`. The new layout then has the layers of the kit, and
+the library `InterposerX` offers the cells `bondpad`, `bumppad` and `sealring`.
 
 For a board in KiCad 9 or newer, copy the three files of `libs.tech/kicad/` together into a new folder and open
 `interposer_x.kicad_pro`. The board has the four metals under their names and the rules for their width and

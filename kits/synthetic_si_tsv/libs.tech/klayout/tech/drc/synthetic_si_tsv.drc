@@ -29,13 +29,14 @@ if layer.values.all?(&:is_empty?)
 end
 
 # The shapes that are not round and "size" across. A disc has the least perimeter for
-# its area, so a shape held to the area and to the perimeter of the disc is one.
+# its area, so a shape held to the area and to the perimeter of the disc is one. Half a
+# per cent is left for a circle drawn with 64 corners, on the disc or around it.
 def not_round(shapes, size, tol)
   low, high = size - tol, size + tol
   disc = Math::PI / 4
   shapes - shapes.with_bbox_width(low.um, high.um).with_bbox_height(low.um, high.um)
                  .with_area(0.995 * disc * low * low, disc * high * high)
-                 .with_perimeter(0, Math::PI * high)
+                 .with_perimeter(0, 1.005 * Math::PI * high)
 end
 
 # Metals: least width (.a) and space (.b).

@@ -40,6 +40,13 @@ class Drawing:
             half = [round(side / 2 / 0.005) * 0.005 for side in (wide, high)]
             self.box(layer, x - half[0], y - half[1], x + half[0], y + half[1])
 
+    def around(self, layer, x, y, size):
+        """A circle of 64 corners whose sides, not corners, touch the disc."""
+        grid = self.layout.dbu * 5
+        turn = [(2 * i + 1) * math.pi / 64 for i in range(64)]
+        reach = size / 2 / math.cos(math.pi / 64)
+        self.put(layer, db.Region(db.DPolygon([db.DPoint(x + round(reach * math.cos(t) / grid) * grid, y + round(reach * math.sin(t) / grid) * grid) for t in turn]).to_itype(self.layout.dbu)))
+
     def diamond(self, layer, x, y, size):
         half = size / 2
         self.put(layer, db.Region(db.DPolygon([db.DPoint(x - half, y), db.DPoint(x, y + half), db.DPoint(x + half, y), db.DPoint(x, y - half)]).to_itype(self.layout.dbu)))

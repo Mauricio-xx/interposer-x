@@ -625,7 +625,7 @@
   "glass_eps": {
    "value": 5.5,
    "kind": "invented",
-   "says": "chosen for this kit; it is the value of no real glass",
+   "says": "chosen for this kit, not taken from a real glass",
    "used_in": [
     "libs.tech/synthetic_glass_stack.json#/substrate/epsilon_r"
    ]

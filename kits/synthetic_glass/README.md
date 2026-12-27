@@ -23,8 +23,9 @@ them need care:
 
 - The 300 um from a hole to the edge come from a simulation of another stack in a publication.
 - The limit of 75 um for the layers on both faces together was given for glass 100 um thick.
-- Invented are, in the table above, the width, space and thickness of the wires, the 50 um of the hole and the
-  160 um from metal to the edge, and besides them the size of the small vias and the thickness of the polymer.
+- Invented are, among others, in the table above the width, space and thickness of the wires, the 50 um of the
+  hole and the 160 um from metal to the edge, and besides them the size of the small vias, the opening of a bump,
+  the thickness of the polymer, and the permittivity, loss and expansion of the glass.
 - The hole is 6 times as deep as it is wide at the front, and 10.3 times at its narrow end. The limit of
   10 in the kit is held against the front; with the narrow end the hole would not keep it.
 
