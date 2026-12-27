@@ -31,7 +31,8 @@ end
 
 # The shapes that are not round and "size" across. A disc has the least perimeter for
 # its area, so a shape held to the area and to the perimeter of the disc is one. Half a
-# per cent is left for a circle drawn with 64 corners, on the disc or around it.
+# per cent is left for the corners of a drawn circle. How wide it may be, corners
+# included, is the size and the round_allowance of the rules file.
 def not_round(shapes, size, tol)
   low, high = size - tol, size + tol
   disc = Math::PI / 4
