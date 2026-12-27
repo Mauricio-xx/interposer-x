@@ -64,6 +64,7 @@ files with each other.
 | `manifest/interconnect_methods.json` | The ways to join a die to the interposer; here one, the `x_sbump` solder bump |
 | `adk/` | Two short scripts (adapters) that give the assembly rules the layers and limits of this kit, and their registry |
 | `examples/interposer_x_two_dies/` | Two dies, routed and drawn, with their checks |
+| `examples/interposer_x_dense/` | Two dies with 256 nets, their wires, and the commands that route them again |
 | `tests/` | The pytest suite |
 
 ## Installation
@@ -79,7 +80,7 @@ pip install "git+https://github.com/IHP-GmbH/chiplet-system-spec@v2026.12.1#subd
 ```
 
 The last line installs `chiplet_format_io`, whose technology package validator the tests run. It also reads
-the system file of the example. Without it those tests are skipped.
+the system files of the examples. Without it those tests are skipped.
 
 ## Using it in KLayout and KiCad
 
@@ -115,8 +116,9 @@ there is no verdict: KLayout cannot run, or the layout has no shape on any layer
 pytest
 ```
 
-This runs the tests of Interposer X in `tests/`. [The example](examples/interposer_x_two_dies/README.md) and
-[the three other kits](kits/README.md#running) have their own.
+This runs the tests of Interposer X in `tests/`. The examples of [two dies](examples/interposer_x_two_dies/README.md)
+and of [256 nets](examples/interposer_x_dense/README.md), and
+[the three other kits](kits/README.md#running), have their own.
 
 The tests isolate KLayout from any user configuration, so the cells and decks under test are always
 the ones in this tree.

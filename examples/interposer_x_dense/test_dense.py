@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The checks of the dense example: the design, its wires, the rule deck of Interposer X and the assembly checks of IHP-Open-ADK.
+
+They draw the layout from the wires kept here. None of them runs the router.
+"""
+import copy
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "interposer_x_two_dies")]
+
+from checks import assembly_checks, own_deck  # noqa: E402  (found through the line above)
+from compare_wires import differences, wires_of  # noqa: E402
+from draw import Drawing, Kit  # noqa: E402
+from make_design import write  # noqa: E402
+from read_nets import read_nets  # noqa: E402
+
+WIRES = json.loads((HERE / "wires.json").read_text())["nets"]
+
+
+@pytest.fixture(scope="module")
+def layout(tmp_path_factory):
+    gds = tmp_path_factory.mktemp("dense") / "layout.gds"
+    Drawing(Kit(), HERE).write(gds)
+    return gds
+
+
+def test_the_design_kept_here_is_what_the_script_writes(tmp_path):
+    write(tmp_path)
+    names = sorted(path.name for path in tmp_path.iterdir())
+    assert names == ["U1.pins.json", "U2.pins.json", "ix_dense.chiplet", "pads.json"]
+    for name in names:
+        assert (tmp_path / name).read_bytes() == (HERE / name).read_bytes(), name
+
+
+def test_the_system_and_the_wires_have_the_same_nets():
+    system = yaml.safe_load((HERE / "ix_dense.chiplet").read_text())
+    names = [net["name"] for net in system["netlist"]["nets"]]
+    assert len(names) == 256 and sorted(names) == sorted(net["name"] for net in WIRES)
+
+
+def test_the_format_accepts_the_system():
+    pytest.importorskip("chiplet_format_io", reason="chiplet_format_io is not installed: see INTERPOSER_X.md").load(HERE / "ix_dense.chiplet")
+
+
+def test_all_nets_are_joined(layout):
+    assert read_nets(layout, folder=HERE) == {"nets": 256, "no_metal": [], "open": [], "shorted": []}
+
+
+def test_a_net_without_its_wires_is_open(tmp_path):
+    drawing = Drawing(Kit(), HERE)
+    drawing.wires = [wire for wire in drawing.wires if wire["net"] != "n0708"]
+    drawing.vias = [via for via in drawing.vias if via["net"] != "n0708"]
+    drawing.write(tmp_path / "layout.gds")
+    found = read_nets(tmp_path / "layout.gds", folder=HERE)
+    assert (found["open"], found["shorted"]) == (["n0708"], [])
+
+
+def test_the_rule_deck_finds_nothing(layout, tmp_path):
+    rules, markers = own_deck(layout, tmp_path)
+    assert markers == {} and len(rules) == 34
+
+
+@pytest.mark.adk
+@pytest.mark.skipif(not os.environ.get("ADK_ROOT"), reason="ADK_ROOT names no ADK checkout")
+def test_the_assembly_checks_find_nothing(layout, tmp_path):
+    assert assembly_checks(layout, tmp_path)[1] == {}
+
+
+def _as_traces():
+    """The kept wires in the form in which the router writes them."""
+    return {"nets": [{"name": net["name"], "segments": net["segments"],
+                      "vias": [{"via": "any", "x": via["x"], "y": via["y"], "bottom_layer": via["between"][0], "top_layer": via["between"][1], "size": None}
+                               for via in net["vias"]]} for net in WIRES]}
+
+
+def test_the_comparison_finds_equal_wires_equal_in_any_order():
+    traces = _as_traces()
+    traces["nets"].reverse()
+    traces["nets"][0]["segments"] = traces["nets"][0]["segments"][::-1]
+    assert differences(wires_of(traces), WIRES) == []
+
+
+@pytest.mark.parametrize("change", ["a wire moved", "a wire wider", "a via gone", "a net gone"])
+def test_the_comparison_names_a_net_that_differs(change):
+    traces = copy.deepcopy(_as_traces())
+    net = traces["nets"][7]
+    if change == "a wire moved":
+        net["segments"][0]["y0"] += 0.005
+    elif change == "a wire wider":
+        net["segments"][0]["width"] += 0.01
+    elif change == "a via gone":
+        net["vias"].pop()
+    else:
+        traces["nets"].remove(net)
+    assert differences(wires_of(traces), WIRES) == [net["name"]]

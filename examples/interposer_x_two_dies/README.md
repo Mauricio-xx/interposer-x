@@ -38,6 +38,7 @@ the nets cross. Nothing here can be fabricated.
 | `layout.gds`, `layout.boundaries.json` | The drawn layout and the outlines of the dies |
 | `read_nets.py` | Follows the metal in the drawing and names pads without metal, open nets and shorted nets |
 | `faults.py` | The planted faults |
+| `checks.py` | Runs the DRC and the assembly checks for the tests, and reads their reports |
 | `test_two_dies.py` | The checks above |
 | `test_system_file.py` | Compares `two_dies.chiplet` with the pads, the layout and the files of Interposer X |
 

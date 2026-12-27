@@ -6,10 +6,7 @@ rule. The assembly checks need a checkout of the ADK, named by ADK_ROOT.
 """
 import json
 import os
-import subprocess
 import sys
-import xml.etree.ElementTree as ET
-from collections import Counter
 from pathlib import Path
 
 import klayout.db as db
@@ -17,7 +14,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from draw import HERE, INTERPOSER_X, Drawing, Kit  # noqa: E402  (found through the line above)
+from checks import assembly_checks, own_deck  # noqa: E402  (found through the line above)
+from draw import HERE, Drawing, Kit  # noqa: E402
 from faults import FAULTS  # noqa: E402
 from read_nets import read_nets  # noqa: E402
 
@@ -37,26 +35,6 @@ def _draw(folder, fault=None):
         FAULTS[fault](drawing)
     drawing.write(folder / "layout.gds")
     return folder / "layout.gds"
-
-
-def _check(runner, gds, folder, *options, **environment):
-    """The rules a runner reports, and the markers of each. Its exit status must agree with them."""
-    kept = {name: value for name, value in os.environ.items() if name not in ("KLAYOUT_PATH", "ADK_REGISTRY_DIR")}
-    (folder / "klayout_home").mkdir()
-    env = {**kept, "KLAYOUT_HOME": str(folder / "klayout_home"), "XDG_CONFIG_HOME": str(folder / "xdg"), **environment}
-    report = folder / "report.lyrdb"
-    run = subprocess.run([sys.executable, str(runner), "--path", str(gds), "--report", str(report), *options],
-                         env=env, cwd=folder, capture_output=True, text=True, timeout=300)
-    assert report.exists(), run.stdout + run.stderr
-    root = ET.parse(report).getroot()
-    rules = {c.findtext("name").strip("'"): c.findtext("description") for c in root.findall("categories/category")}
-    markers = dict(Counter(item.findtext("category").strip("'") for item in root.iter("item")))
-    assert run.returncode == (1 if markers else 0), run.stdout + run.stderr
-    return rules, markers
-
-
-def _own_deck(gds, folder):
-    return _check(INTERPOSER_X / "libs.tech/klayout/tech/drc/run_drc.py", gds, folder)
 
 
 def test_the_layout_kept_here_is_what_draw_writes(tmp_path):
@@ -89,19 +67,19 @@ def test_a_net_with_one_pad_is_not_joined():
 
 
 def test_the_rule_deck_finds_nothing(tmp_path):
-    rules, markers = _own_deck(HERE / "layout.gds", tmp_path)
+    rules, markers = own_deck(HERE / "layout.gds", tmp_path)
     assert markers == {} and set(OWN) <= set(rules)
 
 
 @pytest.mark.parametrize("fault", OWN)
 def test_the_rule_deck_names_a_planted_fault(fault, tmp_path):
-    _, markers = _own_deck(_draw(tmp_path, fault), tmp_path)
+    _, markers = own_deck(_draw(tmp_path, fault), tmp_path)
     assert set(markers) == {fault} | ALSO.get(fault, set())
 
 
 def test_the_rule_deck_does_not_see_an_open_net(tmp_path):
     """Which is why the nets are followed by a check of their own."""
-    assert _own_deck(_draw(tmp_path, "open"), tmp_path)[1] == {}
+    assert own_deck(_draw(tmp_path, "open"), tmp_path)[1] == {}
 
 
 @pytest.mark.adk
@@ -109,8 +87,6 @@ def test_the_rule_deck_does_not_see_an_open_net(tmp_path):
 @pytest.mark.parametrize("fault", ASSEMBLY)
 def test_the_assembly_checks(fault, tmp_path):
     gds = _draw(tmp_path, fault)
-    rules, markers = _check(Path(os.environ["ADK_ROOT"]).resolve() / "klayout/drc/run_drc.py", gds, tmp_path,
-                        "--interposer-adapter", "interposer_x", "--interconnect-adapter", "x_sbump",
-                        "--run_dir", str(tmp_path / "run"), "--threads", "1", ADK_REGISTRY_DIR=str(INTERPOSER_X / "adk"))
+    rules, markers = assembly_checks(gds, tmp_path)
     assert markers == ASSEMBLY[fault]
     assert not [rule for rule, text in rules.items() if "not applicable" in text]

@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Draw the routed two-die example as a layout.
+"""Draw a routed two-die example as a layout.
 
-    python draw.py <out.gds>
+    python draw.py <out.gds> [<folder of the example>]
 
-Writes <out.gds> with one cell TOP and, beside it, <out>.boundaries.json with the
-outlines of the dies, which the assembly checks read. Each die is an empty cell in
-its place: the checks ask for the cell, and the dies themselves are not part of
-this example. No size is entered here:
-the wires come from wires.json, the pads from pads.json, and cuts, landings,
+The folder is this one unless another is named. Writes <out.gds> with one cell TOP
+and, beside it, <out>.boundaries.json with the outlines of the dies, which the
+assembly checks read. Each die is an empty cell in its place: the checks ask for
+the cell, and the dies themselves are not part of the example. No size is entered
+here: the wires come from wires.json, the pads from pads.json, and cuts, landings,
 openings and layer numbers from the files of Interposer X. Drawn are wires,
 vias, one bump site for each pad and the outline. Not drawn: seal ring, labels
 and wire-bond pads.
@@ -47,11 +47,11 @@ class Kit:
 
 
 class Drawing:
-    def __init__(self, kit):
+    def __init__(self, kit, folder=HERE):
         self.kit = kit
-        system = yaml.safe_load((HERE / "two_dies.chiplet").read_text())
-        pads = json.loads((HERE / "pads.json").read_text())["pads"]
-        wires = json.loads((HERE / "wires.json").read_text())
+        system = yaml.safe_load(next(folder.glob("*.chiplet")).read_text())
+        pads = json.loads((folder / "pads.json").read_text())["pads"]
+        wires = json.loads((folder / "wires.json").read_text())
         self.wires = [dict(s, net=n["name"]) for n in wires["nets"] for s in n["segments"]]
         self.vias = []
         for n in wires["nets"]:
@@ -122,4 +122,4 @@ class Drawing:
 
 
 if __name__ == "__main__":
-    Drawing(Kit()).write(Path(sys.argv[1]))
+    Drawing(Kit(), *map(Path, sys.argv[2:3])).write(Path(sys.argv[1]))

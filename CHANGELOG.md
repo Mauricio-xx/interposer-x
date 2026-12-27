@@ -23,6 +23,7 @@ The repository became a collection, `synthetic-interposer-pdks`. Interposer X is
 keeps its files where they were; its description moved from `README.md` to `INTERPOSER_X.md`. New beside it:
 
 - `examples/interposer_x_two_dies`, a routed layout of two dies on Interposer X, with its checks;
+- `examples/interposer_x_dense`, two dies with 256 nets on Interposer X, with their wires and the commands of the route;
 - `kits/`, three more invented kits, each with a routed example: `synthetic_si_tsv`, `synthetic_glass` and
   `synthetic_rdl`;
 - `examples/closed_die_on_intm4tm2`, a test of public tools with a closed die on IntM4TM2, an interposer kit of

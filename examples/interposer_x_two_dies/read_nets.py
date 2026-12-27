@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Follow the nets in the drawn layout with KLayout and compare them with pads.json.
+"""Follow the nets in the drawn layout with KLayout and compare them with the pads.json of the example.
 
-    python read_nets.py <layout.gds>
+    python read_nets.py <layout.gds> [<folder of the example>]
 
 Each pad must stand on metal, the pads of a net, two or more, on one piece, and
 no piece may hold pads of two nets. Exits 0 when so, 1 when not.
@@ -15,9 +15,9 @@ import klayout.db as db
 from draw import HERE, Kit
 
 
-def read_nets(gds, pads=None):
+def read_nets(gds, pads=None, folder=HERE):
     kit = Kit()
-    pads = pads or json.loads((HERE / "pads.json").read_text())["pads"]
+    pads = pads or json.loads((folder / "pads.json").read_text())["pads"]
     layout = db.Layout()
     layout.read(str(gds))
     extractor = db.LayoutToNetlist(db.RecursiveShapeIterator(layout, layout.top_cell(), []))
@@ -47,6 +47,6 @@ def read_nets(gds, pads=None):
 
 
 if __name__ == "__main__":
-    found = read_nets(Path(sys.argv[1]))
+    found = read_nets(Path(sys.argv[1]), folder=Path(sys.argv[2]) if sys.argv[2:] else HERE)
     print(json.dumps(found))
     sys.exit(bool(found["no_metal"] or found["open"] or found["shorted"]))
