@@ -115,6 +115,13 @@ def short(d):
     d.boxes.append(("M3", mid - 0.75, min(s["y0"], t["y0"]), mid + 0.75, max(s["y0"], t["y0"])))
 
 
+def via_without_metal(d):
+    """A pad that has lost its TM, with a via and its lower landing left under it."""
+    pad, via = d.pads[0], next(v for v in d.vias if v["cut"] == "TV")
+    pad.update(tm=None)
+    d.vias.append(dict(via, net=pad["net"], x=pad["x"], y=pad["y"], above=0.0))
+
+
 FAULTS = {
     **{f"{m}.a": lambda d, m=m: thin(d, m) for m in ("M2", "M3", "TM")},
     **{f"{m}.b": lambda d, m=m: beside(d, m, d.kit.metals[m]["min_spacing_um"] - STEP) for m in ("M2", "M3", "TM")},
@@ -141,6 +148,7 @@ FAULTS = {
     "ASM.g": bond_pad,
     # faults of a net
     "no_metal": lambda d: d.pads[0].update(tm=None),
+    "no_metal, via": via_without_metal,
     "open": lambda d: d.vias.__setitem__(0, dict(d.vias[0], half=0.0)),
     "short": short,
 }

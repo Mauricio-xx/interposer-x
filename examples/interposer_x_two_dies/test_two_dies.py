@@ -23,7 +23,7 @@ from read_nets import read_nets  # noqa: E402
 
 # What is found for a fault in a net: how many pads without metal, nets not joined and pairs of shorted nets.
 NET_FAULTS = {"open": {"no_metal": 0, "open": 1, "shorted": 0}, "short": {"no_metal": 0, "open": 0, "shorted": 1},
-              "no_metal": {"no_metal": 1, "open": 1, "shorted": 0}}
+              "no_metal": {"no_metal": 1, "open": 1, "shorted": 0}, "no_metal, via": {"no_metal": 1, "open": 1, "shorted": 0}}
 # What the assembly checks count. A bump too near its neighbour also breaks PAD.d of the interposer's own deck.
 ASSEMBLY = {None: {}, "ASM.a": {"ASM.a": 1}, "ASM.b": {"ASM.b": 1}, "ASM.e": {"ASM.e": 1}, "ASM.f": {"ASM.f": 5}, "ASM.g": {"ASM.g": 1},
             "PAD.d": {"IXN.b": 1, "IXN.e": 1}}

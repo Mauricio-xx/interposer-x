@@ -31,9 +31,12 @@ def read_nets(gds, pads=None):
         extractor.connect(cut, region[above])
     extractor.extract_netlist()
 
+    metal = db.Region(layout.top_cell().begin_shapes_rec(layout.layer(*kit.layers["TM"]))).merged()
     pieces, no_metal = {}, []  # pieces: net -> the piece of metal under each of its pads, or None
     for pad in pads:
-        piece = extractor.probe_net(region["TM"], db.DPoint(pad["x"], pad["y"]))
+        # KLayout also finds the net of a via that stands there without metal, so the metal is looked for first
+        spot = db.Region(db.DBox(pad["x"], pad["y"], pad["x"], pad["y"]).enlarged(layout.dbu, layout.dbu).to_itype(layout.dbu))
+        piece = extractor.probe_net(region["TM"], db.DPoint(pad["x"], pad["y"])) if metal.covering(spot).count() else None
         if piece is None:
             no_metal.append(f"{pad['component']} {pad['pad']}")
         pieces.setdefault(pad["net"], []).append(piece and piece.cluster_id)
