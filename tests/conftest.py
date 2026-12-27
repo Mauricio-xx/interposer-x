@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 import sys
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+from repository import ROOT
+
 sys.path.insert(0, str(ROOT / "libs.tech/klayout/tech/drc"))
 
 

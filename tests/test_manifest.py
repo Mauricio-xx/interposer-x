@@ -19,7 +19,7 @@ import tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from conftest import ROOT
+from repository import ROOT, layer_sheet
 
 ADK = ROOT / "libs.tech/adk"
 TECH = ROOT / "libs.tech/klayout/tech"
@@ -50,18 +50,8 @@ def _descriptor():
     return _json(ROOT / _manifest()["routing"]["variants"]["base"]["path"])
 
 
-def _sheet():
-    """(name, purpose, layer, datatype) rows of the layer sheet."""
-    rows = []
-    for line in (TECH / "interposer_x_layers.txt").read_text(encoding="utf-8").splitlines():
-        if line.strip() and not line.startswith("#"):
-            name, purpose, layer, datatype = line.split()
-            rows.append((name, purpose, int(layer), int(datatype)))
-    return rows
-
-
 def _sheet_pairs():
-    return {(layer, datatype) for _, _, layer, datatype in _sheet()}
+    return {(layer, datatype) for _, _, layer, datatype in layer_sheet()}
 
 
 def _lyp():
@@ -161,7 +151,7 @@ def test_the_database_unit_and_grid_are_the_technologys():
 
 def test_the_wire_bond_layers_are_on_the_sheet():
     wire_bond = _manifest()["external"]["wire_bond"]
-    assert {wire_bond["pad_layer"], wire_bond["opening_layer"]} <= {name for name, *_ in _sheet()}
+    assert {wire_bond["pad_layer"], wire_bond["opening_layer"]} <= {name for name, *_ in layer_sheet()}
 
 
 def test_the_pad_cell_is_the_librarys():
@@ -181,6 +171,8 @@ def test_the_profile_names_layers_of_the_sheet_and_the_manifests_pad():
     assert set(layers.values()) <= {name for name, _source in _lyp()}
     assert layers["metal"].split(".")[0] == external["wire_bond"]["pad_layer"]
     assert layers["opening"].split(".")[0] == external["wire_bond"]["opening_layer"]
+    assert layers["pad_mark"] == f"{external['wire_bond']['pad_layer']}.pin"
+    assert layers["boundary"] == "Outline.drawing"
 
 
 def test_the_registry_names_this_kit_as_its_root():
@@ -207,11 +199,11 @@ def test_every_attach_method_names_the_dies_it_mounts():
 # One source per fact
 
 def test_the_lyp_is_the_layer_sheet():
-    assert _lyp() == {(f"{name}.{purpose}", f"{layer}/{datatype}") for name, purpose, layer, datatype in _sheet()}
+    assert _lyp() == {(f"{name}.{purpose}", f"{layer}/{datatype}") for name, purpose, layer, datatype in layer_sheet()}
 
 
 def test_the_descriptor_layers_are_the_sheets():
-    sheet = {(name, purpose): (layer, datatype) for name, purpose, layer, datatype in _sheet()}
+    sheet = {(name, purpose): (layer, datatype) for name, purpose, layer, datatype in layer_sheet()}
     descriptor = _descriptor()
     for shape in descriptor["routing_layers"] + descriptor["vias"]:
         assert sheet[(shape["emitter_name"], "drawing")] == (shape["gds_layer"], shape["gds_datatype"])
@@ -250,7 +242,7 @@ def _adapter_reads():
 
 
 def test_the_wire_bond_layers_of_the_adapter_are_the_manifests():
-    drawing = {name: (layer, datatype) for name, purpose, layer, datatype in _sheet() if purpose == "drawing"}
+    drawing = {name: (layer, datatype) for name, purpose, layer, datatype in layer_sheet() if purpose == "drawing"}
     wire_bond = _manifest()["external"]["wire_bond"]
     _, pads = _adapter_reads()
     assert pads == {drawing[wire_bond["pad_layer"]], drawing[wire_bond["opening_layer"]], drawing["UBM"]}

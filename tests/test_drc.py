@@ -2,6 +2,7 @@
 """The Interposer X DRC deck: silent on a clean layout, and each rule fires,
 alone, on the layout that breaks it."""
 
+import re
 import xml.etree.ElementTree as ET
 
 import klayout.db as db
@@ -28,6 +29,23 @@ def test_rule_fires_alone(clean_klayout, tmp_path, rule, add):
     drawing = layouts.clean()
     add(drawing)
     assert _check(drawing, tmp_path) == {rule}
+
+
+def test_the_outline_and_grid_rules_read_every_layer(clean_klayout, tmp_path):
+    """One box on each layer of the layer sheet, outside the Outline and with a side off the grid.
+    Text holds labels only. A marker names its layer by its place."""
+    names = [name for name in layouts.LAYERS if name != "Text"]
+    drawing = layouts.clean()
+    for row, name in enumerate(names):
+        drawing.box(name, 2100.002, 10 * row, 2104, 10 * row + 4)
+    run_drc.run(drawing.write(tmp_path / "layers.gds"), tmp_path / "layers.lyrdb")
+    found = {"OUT.a": set(), "GRID.a": set()}
+    for item in ET.parse(tmp_path / "layers.lyrdb").getroot().iter("item"):
+        rule = item.findtext("category").strip("'")
+        if rule in found:
+            y = re.search(r",([0-9.]+)", item.findtext("values/value")).group(1)
+            found[rule].add(names[int(float(y)) // 10])
+    assert found == {"OUT.a": set(names) - {"Outline"}, "GRID.a": set(names)}
 
 
 def test_a_layout_without_outline_breaks_both_outline_rules(clean_klayout, tmp_path):

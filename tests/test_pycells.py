@@ -2,6 +2,7 @@
 """The InterposerX cells: each is DRC clean in a layout of its own, and draws
 the sizes docs/technology.md gives."""
 
+import json
 import sys
 
 import klayout.db as db
@@ -9,7 +10,7 @@ import pytest
 
 import layouts
 import run_drc
-from conftest import ROOT
+from repository import ROOT
 
 sys.path.insert(0, str(ROOT / "libs.tech/klayout/python"))
 import interposer_x_pycells as cells  # noqa: E402
@@ -45,9 +46,11 @@ def test_cell_is_drc_clean(clean_klayout, tmp_path, name, params, at, outline):
     assert run_drc.run(gds, tmp_path / f"{name}.lyrdb") == {}
 
 
-def test_bondpad_is_the_wire_bond_pad():
+def test_the_pad_cell_of_the_manifest_is_the_wire_bond_pad():
     assert cells.BOND_PAD_SIZE == layouts.BOND_OPENING + 2 * layouts.TM_ENCLOSURE
-    drawing, cell = _place("bondpad", {})
+    manifest = json.loads((ROOT / "libs.tech/adk/technology.json").read_text(encoding="utf-8"))
+    drawing, cell = _place(manifest["pcells"]["bondpad"], {})
+    assert _bbox(drawing, cell, "UBM").empty()
     assert _bbox(drawing, cell, "PadOpen").width() == layouts.BOND_OPENING
     assert _bbox(drawing, cell, "TM").width() == layouts.BOND_OPENING + 2 * layouts.TM_ENCLOSURE
 

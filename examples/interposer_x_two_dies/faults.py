@@ -140,6 +140,7 @@ FAULTS = {
     # and a pad added on the interposer
     "ASM.g": bond_pad,
     # faults of a net
+    "no_metal": lambda d: d.pads[0].update(tm=None),
     "open": lambda d: d.vias.__setitem__(0, dict(d.vias[0], half=0.0)),
     "short": short,
 }

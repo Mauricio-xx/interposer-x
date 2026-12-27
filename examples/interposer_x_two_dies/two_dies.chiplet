@@ -14,9 +14,9 @@ components:
     type: interposer
     technology: interposer_x
     anchor: bbox_center
-    top_cell: INTERPOSER
+    top_cell: TOP
     position: {x: 1400.0, y: 800.0, z: 0.0}
-    dimensions: {width: 2800.0, height: 1600.0, thickness: 8.6}
+    dimensions: {width: 2800.0, height: 1600.0, thickness: 300.0}
     attachment_surface_z: 8.6
   - id: U1
     type: die
@@ -24,7 +24,7 @@ components:
     anchor: bbox_center
     orientation: flip_chip
     connection: x_sbump
-    top_cell: TRIAL_U1
+    top_cell: U1_pads
     position: {x: 700.0, y: 800.0, z: 78.6}
     dimensions: {width: 1000.0, height: 1000.0, thickness: 750.0}
     rotation: {z: 0.0}
@@ -34,7 +34,7 @@ components:
     anchor: bbox_center
     orientation: flip_chip
     connection: x_sbump
-    top_cell: TRIAL_U2
+    top_cell: U2_pads
     position: {x: 2100.0, y: 800.0, z: 78.6}
     dimensions: {width: 1000.0, height: 1000.0, thickness: 750.0}
     rotation: {z: 0.0}

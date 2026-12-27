@@ -7,21 +7,19 @@ breaks one rule. All coordinates are in um.
 """
 
 import json
-from pathlib import Path
 from typing import NamedTuple
 
 import klayout.db as db
 
-ROOT = Path(__file__).resolve().parents[1]
+from repository import ROOT, layer_sheet
+
 DESCRIPTOR = ROOT / "libs.tech/adk/routing/interposer_x.routing_tech.json"
 REGISTRY = ROOT / "manifest/interconnect_methods.json"
 RULE_VALUES = ROOT / "libs.tech/klayout/tech/drc/rule_decks/x_sbump_rules.json"
 
-LAYERS = {
-    "M1": (110, 0), "V1": (111, 0), "M2": (112, 0), "V2": (113, 0), "M3": (114, 0),
-    "TV": (115, 0), "TM": (116, 0), "PadOpen": (120, 0), "UBM": (121, 0),
-    "Outline": (122, 0), "SealRing": (123, 0), "M1.pin": (110, 2),
-}
+# A drawing layer by its name, any other by name and purpose: "M1", "M1.pin".
+LAYERS = {name if purpose == "drawing" else f"{name}.{purpose}": (layer, datatype)
+          for name, purpose, layer, datatype in layer_sheet()}
 
 
 class Metal(NamedTuple):

@@ -88,7 +88,8 @@ class Drawing:
         for p in self.pads:
             def around(e):
                 return (p["x"] - p["w"] / 2 - e, p["y"] - p["h"] / 2 - e, p["x"] + p["w"] / 2 + e, p["y"] + p["h"] / 2 + e)
-            yield "TM", around(p["tm"])
+            if p["tm"] is not None:
+                yield "TM", around(p["tm"])
             yield "UBM", around(p["ubm"])
             if p["open"]:
                 yield "PadOpen", around(0)
@@ -111,7 +112,9 @@ class Drawing:
         for die, (x0, y0, _, _) in self.dies.items():
             cell = layout.create_cell(f"{die}_{SOURCE_DIE}")  # the name the assembly checks look for
             top.insert(db.DCellInstArray(cell, db.DTrans(x0, y0)))
-        layout.write(str(gds))
+        options = db.SaveLayoutOptions()
+        options.gds2_write_timestamps = False  # the same drawing gives the same bytes
+        layout.write(str(gds), options)
         doc = {"schema": "adk-boundary-manifest", "version": "1.0.0", "dbu_um": DBU, "top_cell": "TOP", "boundaries": [
             {"instance": i, "source_die": SOURCE_DIE, "polygon_dbu": [[nm(x), nm(y)] for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]}
             for i, (x0, y0, x1, y1) in self.dies.items()]}
