@@ -75,6 +75,14 @@ def test_the_runner_as_a_flow_calls_it(clean_klayout, tmp_path, capfd):
     assert root.findtext("top-cell") == "TOP"
 
 
+def test_relative_paths_are_taken_from_the_folder_of_the_call(clean_klayout, tmp_path, monkeypatch):
+    layouts.clean().write(tmp_path / "clean.gds")
+    (tmp_path / "run").mkdir()
+    monkeypatch.chdir(tmp_path)
+    assert run_drc.main(["--path", "clean.gds", "--topcell", "TOP", "--run_dir", "run"]) == 0
+    assert (tmp_path / "run/clean_TOP_all.lyrdb").is_file()
+
+
 def test_a_deck_that_stops_early_gives_no_verdict(clean_klayout, tmp_path, monkeypatch):
     clean = layouts.clean().write(tmp_path / "clean.gds")
     deck = tmp_path / "early.drc"

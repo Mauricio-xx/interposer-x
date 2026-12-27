@@ -35,6 +35,8 @@ def violations(report):
 
 
 def run(path, report, topcell=None, threads=None):
+    # KLayout reads a relative report path from the layout's folder, not from here.
+    path, report = path.resolve(), report.resolve()
     cmd = ["klayout", "-b", "-r", str(DECK), "-rd", f"input={path}", "-rd", f"report={report}"]
     if topcell:
         cmd += ["-rd", f"topcell={topcell}"]
