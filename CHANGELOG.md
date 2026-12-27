@@ -1,10 +1,8 @@
 # Changelog
 
-## Not yet in a version
+The versions below are versions of Interposer X.
 
-The repository is now a collection, `synthetic-interposer-pdks`. Interposer X is its first kit and
-keeps its files where they were; its description moved from `README.md` to `INTERPOSER_X.md`. No layer,
-rule or value changed.
+## 0.3.0
 
 Files a design flow needs to start on Interposer X. No layer, rule or value changed.
 
@@ -14,12 +12,12 @@ Files a design flow needs to start on Interposer X. No layer, rule or value chan
   library, but no flow draws it.
 - The method registry moved to `manifest/`, with the two modules that read it for an export beside the
   cells, so one folder serves as the interposer and as the interconnect kit. The ADK registry names it.
-
 - The ADK adapter declares the wire-bond pads, so the assembly rule ASM.g, from a die edge to such a pad,
   is now checked. Before, the ADK reported it as not applicable. Every die that the boundary file names
   must now have its cell in the layout; the ADK stops when one is missing.
 
-The versions below are versions of Interposer X.
+The repository became a collection, `synthetic-interposer-pdks`. Interposer X is its first kit and
+keeps its files where they were; its description moved from `README.md` to `INTERPOSER_X.md`.
 
 ## 0.2.0
 
