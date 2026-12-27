@@ -1,6 +1,6 @@
 {
   "schema": "technology-package",
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "id": "interposer_x",
   "roles": [
     "carrier"
@@ -38,8 +38,12 @@
   "external": {
     "wire_bond": {
       "pad_layer": "TM",
-      "opening_layer": "PadOpen"
-    }
+      "opening_layer": "PadOpen",
+      "profiles": {
+        "interposer_x_wire_bond_v0": "libs.tech/adk/profiles/interposer_x_wire_bond_v0.json"
+      }
+    },
+    "default_profile": "interposer_x_wire_bond_v0"
   },
   "occupied_pairs": {
     "state": "measured",
@@ -117,10 +121,7 @@
     "runner": "libs.tech/klayout/tech/drc/run_drc.py"
   },
   "fill": "none",
-  "seal_ring": {
-    "library": "InterposerX",
-    "cell": "sealring"
-  },
+  "seal_ring": "none",
   "pcells": {
     "library": "InterposerX",
     "bondpad": "bondpad"

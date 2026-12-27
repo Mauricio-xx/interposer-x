@@ -18,7 +18,7 @@ from conftest import ROOT
 
 
 def test_the_package_passes_every_set_with_nothing_left_unchecked():
-    report = technology_package.check_package(ROOT, methods=ROOT / "interconnect/interconnect_methods.json")
+    report = technology_package.check_package(ROOT, methods=ROOT / "interconnect/manifest/interconnect_methods.json")
     for name in ("A", "B", "C"):
         assert report.passes(name), (name, report.findings[name])
         assert report.findings[name] == [], name

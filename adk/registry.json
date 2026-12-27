@@ -4,5 +4,8 @@
   "adapters": {
     "interposer_x": "interposer/interposer_x.drc",
     "x_sbump": "interconnect/x_sbump.drc"
+  },
+  "roots": {
+    "interposer_x": ".."
   }
 }

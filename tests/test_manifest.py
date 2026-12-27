@@ -24,7 +24,7 @@ from conftest import ROOT
 ADK = ROOT / "libs.tech/adk"
 TECH = ROOT / "libs.tech/klayout/tech"
 MANIFEST = ADK / "technology.json"
-REGISTRY = ROOT / "interconnect/interconnect_methods.json"
+REGISTRY = ROOT / "interconnect/manifest/interconnect_methods.json"
 PYCELLS = ROOT / "libs.tech/klayout/python/interposer_x_pycells/__init__.py"
 RULE_VALUES = ROOT / "libs.tech/klayout/tech/drc/rule_decks/x_sbump_rules.json"
 DECK_READ = re.compile(r"\b(?:input|polygons)\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)")
@@ -164,13 +164,28 @@ def test_the_wire_bond_layers_are_on_the_sheet():
     assert {wire_bond["pad_layer"], wire_bond["opening_layer"]} <= {name for name, *_ in _sheet()}
 
 
-def test_the_seal_ring_and_pad_cells_are_the_librarys():
+def test_the_pad_cell_is_the_librarys():
     source = PYCELLS.read_text(encoding="utf-8")
     library = re.search(r'^LIBRARY = "([^"]+)"', source, re.M).group(1)
     cells = set(re.findall(r'register_pcell\("([^"]+)"', source))
     manifest = _manifest()
-    assert manifest["seal_ring"]["library"] == manifest["pcells"]["library"] == library
-    assert {manifest["seal_ring"]["cell"], manifest["pcells"]["bondpad"]} <= cells
+    assert manifest["pcells"]["library"] == library
+    assert manifest["pcells"]["bondpad"] in cells
+
+
+def test_the_profile_names_layers_of_the_sheet_and_the_manifests_pad():
+    external = _manifest()["external"]
+    profile = _json(ROOT / external["wire_bond"]["profiles"][external["default_profile"]])
+    assert profile["id"] == external["default_profile"]
+    layers = profile["gds_layers"]
+    assert set(layers.values()) <= {name for name, _source in _lyp()}
+    assert layers["metal"].split(".")[0] == external["wire_bond"]["pad_layer"]
+    assert layers["opening"].split(".")[0] == external["wire_bond"]["opening_layer"]
+
+
+def test_the_registry_names_this_kit_as_its_root():
+    registry = ROOT / "adk/registry.json"
+    assert (registry.parent / _json(registry)["roots"][_manifest()["id"]]).resolve() == ROOT
 
 
 def test_the_attach_methods_are_the_registrys_for_this_carrier():

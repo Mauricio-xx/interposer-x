@@ -14,7 +14,7 @@ import klayout.db as db
 
 ROOT = Path(__file__).resolve().parents[1]
 DESCRIPTOR = ROOT / "libs.tech/adk/routing/interposer_x.routing_tech.json"
-REGISTRY = ROOT / "interconnect/interconnect_methods.json"
+REGISTRY = ROOT / "interconnect/manifest/interconnect_methods.json"
 RULE_VALUES = ROOT / "libs.tech/klayout/tech/drc/rule_decks/x_sbump_rules.json"
 
 LAYERS = {

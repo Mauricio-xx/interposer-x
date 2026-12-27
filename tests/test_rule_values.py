@@ -20,7 +20,7 @@ def _json(relative):
 
 
 def _method():
-    return _json("interconnect/interconnect_methods.json")["methods"]["x_sbump"]
+    return _json("interconnect/manifest/interconnect_methods.json")["methods"]["x_sbump"]
 
 
 def test_the_deck_metal_rows_are_the_descriptors():

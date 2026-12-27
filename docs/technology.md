@@ -161,7 +161,8 @@ A small KLayout Python library, `InterposerX`, with three parameterised cells:
   the shared format: `tm2_enclosure_um` is the enclosure by the top metal, here TM.
 - `sealring`, a closed ring on M1 to TM with stacked vias, plus the SealRing marker.
 
-The manifest names them in `seal_ring` and `pcells`.
+The manifest names the library and the bond pad in `pcells`. Its `seal_ring` is `none`: a flow adds no
+ring by itself, and the cell is there for a layout drawn by hand.
 
 ## Adapters for the assembly design kit (ADK)
 
@@ -171,7 +172,7 @@ it about Interposer X:
 - `adk/interposer/interposer_x.drc`: `chiplet_attachment_input` = UBM and PadOpen intersection. No
   overrides of `drc_rules`.
 - `adk/interconnect/x_sbump.drc`: the three IXN keys from the table above.
-- `adk/registry.json`: an `adk-registry` 1.0 file that registers both ids, for
+- `adk/registry.json`: an `adk-registry` 1.0 file that registers both ids and the folder of this kit, for
   `$ADK_REGISTRY_DIR`, so the ADK itself changes nothing.
 
 ## What the tests prove

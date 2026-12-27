@@ -51,13 +51,14 @@ files with each other.
 | --- | --- |
 | `libs.tech/adk/technology.json` | Technology manifest, the entry point of the package |
 | `libs.tech/adk/routing/` | Routing descriptor: metals, vias, GDS layer map, attachment |
+| `libs.tech/adk/profiles/` | Wire-bond profile: the layers of an outer pad and of the outline |
 | `libs.tech/adk/em_limits.json` | Electromigration current limits per metal and via |
 | `libs.tech/interposer_x_stack.json` | Physical stack: substrate, metals, dielectric, passivation |
 | `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the DRC deck with its runner |
 | `libs.tech/klayout/python/interposer_x_pycells/` | `InterposerX` cell library: bondpad, bumppad, sealring |
 | `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
-| `interconnect/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
+| `interconnect/manifest/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
 | `adk/` | Assembly DRC adapters `interposer_x` and `x_sbump`, and their registry |
 | `tests/` | The pytest suite |
 

@@ -2,7 +2,7 @@
 # Outline: exactly one Outline polygon (.b), and every drawn shape inside it (.a).
 
 DRAWN.inject(:+).not(outline).output("OUT.a", "OUT.a : Every shape lies inside the Outline")
-if outline.count != 1
-  (outline.is_empty? ? extent : outline)
-    .output("OUT.b", "OUT.b : The layout has exactly one Outline polygon")
-end
+# Written also when it holds, with no marker, so the report lists every rule that ran.
+wrong_outline = outline.is_empty? ? extent : outline
+wrong_outline = polygon_layer if outline.count == 1
+wrong_outline.output("OUT.b", "OUT.b : The layout has exactly one Outline polygon")

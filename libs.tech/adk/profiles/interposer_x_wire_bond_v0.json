@@ -1,0 +1,11 @@
+{
+  "schema": "chiplet-flow-terminal-profile",
+  "version": "0.3",
+  "id": "interposer_x_wire_bond_v0",
+  "gds_layers": {
+    "metal": "TM.drawing",
+    "pad_mark": "TM.pin",
+    "opening": "PadOpen.drawing",
+    "boundary": "Outline.drawing"
+  }
+}

@@ -4,7 +4,7 @@
 # were chosen for this example and follow docs/technology.md.
 #
 # Run it through run_drc.py, or directly:
-#   klayout -b -r interposer_x.drc -rd input=<layout.gds> [-rd topcell=<cell>] [-rd report=<file.lyrdb>]
+#   klayout -b -r interposer_x.drc -rd input=<layout.gds> [-rd topcell=<cell>] [-rd report=<file.lyrdb>] [-rd threads=<n>]
 #
 # The rule decks in rule_decks/ are concatenated in DECKS order and evaluated
 # once, so the layers that layers.drc defines are locals the other decks see.
@@ -14,7 +14,11 @@ raise "interposer_x.drc: pass the layout with -rd input=<file>" unless $input
 $topcell && !$topcell.empty? ? source($input, $topcell) : source($input)
 report("Interposer X DRC", $report || "#{File.basename($input, File.extname($input))}_drc.lyrdb")
 deep
+threads($threads.to_i) if $threads
 
 DECKS = %w[layers.drc metal.drc via.drc pad.drc outline.drc grid.drc]
 rule_decks = File.join(File.dirname(__FILE__), "rule_decks")
 eval(DECKS.map { |deck| File.read(File.join(rule_decks, deck)) }.join("\n"))
+
+# Read by the runner and by the flow: without it the check has no verdict.
+puts "DRC check complete for interposer backend layers"

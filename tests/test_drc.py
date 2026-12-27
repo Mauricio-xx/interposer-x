@@ -2,6 +2,8 @@
 """The Interposer X DRC deck: silent on a clean layout, and each rule fires,
 alone, on the layout that breaks it."""
 
+import xml.etree.ElementTree as ET
+
 import pytest
 
 import layouts
@@ -52,3 +54,30 @@ def test_runner_exit_status(clean_klayout, tmp_path):
     bad = drawing.write(tmp_path / "bad.gds")
     assert run_drc.main(["--path", str(bad)]) == 1
     assert run_drc.main(["--path", str(tmp_path / "missing.gds")]) == 2
+
+
+def test_the_runner_as_a_flow_calls_it(clean_klayout, tmp_path, capfd):
+    drawing = layouts.clean()
+    drawing.box("M1", 100, 1500, 120, 1500.5)
+    bad = drawing.write(tmp_path / "bad.gds")
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    before = sorted(tmp_path.iterdir())
+    call = ["--path", str(bad), "--topcell", "TOP", "--run_dir", str(run_dir), "--threads", "2", "--mp", "1"]
+    assert run_drc.main(call) == 1
+    out = capfd.readouterr().out.splitlines()
+    assert run_drc.COMPLETE in out and "Violated rules: ['M1.a']" in out
+    assert [p.name for p in run_dir.iterdir()] == ["bad_TOP_all.lyrdb"]
+    assert sorted(tmp_path.iterdir()) == before
+    # Every rule that ran is a category, also the ones with no marker.
+    root = ET.parse(run_dir / "bad_TOP_all.lyrdb").getroot()
+    assert {c.findtext("name") for c in root.find("categories")} == sources.deck_rule_ids()
+    assert root.findtext("top-cell") == "TOP"
+
+
+def test_a_deck_that_stops_early_gives_no_verdict(clean_klayout, tmp_path, monkeypatch):
+    clean = layouts.clean().write(tmp_path / "clean.gds")
+    deck = tmp_path / "early.drc"
+    deck.write_text('source($input)\nreport("early", $report)\ninput(110, 0).width(1.um).output("M1.a")\n')
+    monkeypatch.setattr(run_drc, "DECK", deck)
+    assert run_drc.main(["--path", str(clean)]) == 2
