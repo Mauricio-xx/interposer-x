@@ -1,5 +1,5 @@
 {
- "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is.",
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is, and the rows read from it.",
  "publications": {
   "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/ff933e31-6eba-4947-ac78-1a8c2391a22a/content": {
    "title": "Key Technologies and Design Aspects for Wafer Level Packaging of High Performance Computing Modules",
@@ -17,7 +17,16 @@
    ],
    "year": 2024,
    "where": "2024 IEEE 74th Electronic Components and Technology Conference (ECTC), pp. 433-440",
-   "page": "https://doi.org/10.1109/ECTC51529.2024.00340"
+   "page": "https://doi.org/10.1109/ECTC51529.2024.00340",
+   "values": [
+    "line",
+    "space",
+    "cu",
+    "gap",
+    "via",
+    "via_space",
+    "via_enc"
+   ]
   },
   "https://imapsource.org/api/v1/articles/57280-full-integration-and-electrical-characterization-of-3d-silicon-interposer-demonstrator-incorporating-high-density-tsvs-and-interconnects.pdf": {
    "title": "Full Integration and Electrical Characterization of 3D Silicon Interposer Demonstrator Incorporating High Density TSVs and Interconnects",
@@ -36,7 +45,13 @@
    ],
    "year": 2012,
    "where": "International Symposium on Microelectronics (45th, San Diego, September 9-13, 2012), vol. 2012, no. 1, pp. 984-990; hosted by IMAPSource Proceedings",
-   "page": "https://doi.org/10.4071/isom-2012-WP63"
+   "page": "https://doi.org/10.4071/isom-2012-WP63",
+   "values": [
+    "si",
+    "tsv",
+    "tsv_pitch",
+    "ball_pitch"
+   ]
   },
   "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/df0581e2-1ee9-4cb8-90ca-d3ba88d1372b/content": {
    "title": "Vertical Interconnections using Through Encapsulant Via (TEV) and Through Silicon Via (TSV) for High-Frequency System-in-Package Integration",
@@ -50,7 +65,15 @@
    ],
    "year": 2014,
    "where": "2014 IEEE 16th Electronics Packaging Technology Conference (EPTC), Singapore, pp. 122-127",
-   "page": "https://doi.org/10.1109/EPTC.2014.7028413"
+   "page": "https://doi.org/10.1109/EPTC.2014.7028413",
+   "values": [
+    "tsv_r",
+    "si_eps",
+    "tsv_r1g",
+    "tsv_l",
+    "tsv_c",
+    "si_rho"
+   ]
   },
   "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode": {
    "title": "Reliability Simulation Analysis of TSV Structure in Silicon Interposer under Temperature Cycling",
@@ -63,7 +86,24 @@
    ],
    "year": 2024,
    "where": "Micromachines (MDPI), vol. 15, no. 8, article 986",
-   "page": "https://doi.org/10.3390/mi15080986"
+   "page": "https://doi.org/10.3390/mi15080986",
+   "values": [
+    "ox",
+    "back_ox",
+    "back_pi",
+    "back_cu",
+    "back_cover",
+    "liner",
+    "ball_pad",
+    "k_cu",
+    "cte_cu",
+    "k_si",
+    "cte_si",
+    "k_sio2",
+    "cte_sio2",
+    "k_pi",
+    "cte_pi"
+   ]
   },
   "https://imapsource.org/article/56837-photosensitive-polyimide-having-low-loss-tangent-for-rf-application.pdf": {
    "title": "Photosensitive Polyimide having low loss tangent for RF application",
@@ -75,7 +115,11 @@
    ],
    "year": 2018,
    "where": "International Symposium on Microelectronics (IMAPS 2018, 51st, Pasadena, October 8-11, 2018), vol. 2018, no. 1, pp. 476-482; hosted by IMAPSource Proceedings",
-   "page": "https://doi.org/10.4071/2380-4505-2018.1.000476"
+   "page": "https://doi.org/10.4071/2380-4505-2018.1.000476",
+   "values": [
+    "eps",
+    "tan"
+   ]
   },
   "https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2024.1470365/full": {
    "title": "Lifetime prediction of copper pillar bumps based on fatigue crack propagation",
@@ -88,7 +132,12 @@
    ],
    "year": 2024,
    "where": "Frontiers in Materials, vol. 11, article 1470365",
-   "page": "https://doi.org/10.3389/fmats.2024.1470365"
+   "page": "https://doi.org/10.3389/fmats.2024.1470365",
+   "values": [
+    "pillar",
+    "pillar_h",
+    "pillar_pitch"
+   ]
   },
   "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf": {
    "title": "Design and Development of High Density Fan-Out Wafer Level Package (HD-FOWLP) for Deep Neural Network (DNN) Chiplet Accelerators using Advanced Interface Bus (AIB)",
@@ -100,7 +149,10 @@
    ],
    "year": 2021,
    "where": "2021 IEEE 71st Electronic Components and Technology Conference (ECTC), pp. 1258-1263",
-   "page": "https://doi.org/10.1109/ECTC32696.2021.00204"
+   "page": "https://doi.org/10.1109/ECTC32696.2021.00204",
+   "values": [
+    "ball"
+   ]
   },
   "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC13210189/unicode": {
    "title": "Multi-Objective Optimization for Through-Silicon via Structure Considering Thermomechanical Reliability and Electrical Performance",
@@ -117,7 +169,15 @@
    ],
    "year": 2026,
    "where": "Micromachines (MDPI), vol. 17, no. 5, article 601",
-   "page": "https://doi.org/10.3390/mi17050601"
+   "page": "https://doi.org/10.3390/mi17050601",
+   "values": [
+    "e_si",
+    "nu_si",
+    "e_cu",
+    "nu_cu",
+    "e_sio2",
+    "nu_sio2"
+   ]
   }
  },
  "values": {

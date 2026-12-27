@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+from collections import defaultdict
 
 import pytest
 
@@ -101,8 +102,11 @@ def test_the_page_of_the_kit_gives_its_layers_and_counts(case):
 
 def test_every_source_is_a_publication_with_its_authors(case):
     document = _json(case.folder / "provenance.json")
-    cited = {row["source"].split(" ")[0] for row in document["values"].values() if row["kind"] == "read"}
-    assert cited == set(document["publications"])
+    read_from = defaultdict(list)
+    for name, row in document["values"].items():
+        if row["kind"] == "read":
+            read_from[row["source"].split(" ")[0]].append(name)
+    assert {address: publication["values"] for address, publication in document["publications"].items()} == read_from
     for publication in document["publications"].values():
         assert publication["title"] and publication["authors"] and publication["year"] and publication["page"].startswith("http")
 

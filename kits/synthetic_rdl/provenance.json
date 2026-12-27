@@ -1,5 +1,5 @@
 {
- "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is.",
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is, and the rows read from it.",
  "limits": [
   {
    "value": "die_on",
@@ -24,7 +24,14 @@
    ],
    "year": 2024,
    "where": "2024 IEEE 74th Electronic Components and Technology Conference (ECTC), pp. 433-440",
-   "page": "https://doi.org/10.1109/ECTC51529.2024.00340"
+   "page": "https://doi.org/10.1109/ECTC51529.2024.00340",
+   "values": [
+    "line",
+    "space",
+    "via",
+    "via_space",
+    "via_enc"
+   ]
   },
   "https://www.mdpi.com/1996-1944/15/5/1683": {
    "title": "Investigation of Warpage for Multi-Die Fan-Out Wafer-Level Packaging Process",
@@ -38,7 +45,24 @@
    ],
    "year": 2022,
    "where": "Materials (MDPI), vol. 15, no. 5, article 1683",
-   "page": "https://doi.org/10.3390/ma15051683"
+   "page": "https://doi.org/10.3390/ma15051683",
+   "values": [
+    "cu",
+    "gap",
+    "bump",
+    "bump_h",
+    "mold",
+    "die",
+    "cte_cu",
+    "e_cu",
+    "nu_cu",
+    "cte_pi",
+    "e_pi",
+    "nu_pi",
+    "cte_mold",
+    "e_mold",
+    "nu_mold"
+   ]
   },
   "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf": {
    "title": "Design and Development of High Density Fan-Out Wafer Level Package (HD-FOWLP) for Deep Neural Network (DNN) Chiplet Accelerators using Advanced Interface Bus (AIB)",
@@ -50,7 +74,14 @@
    ],
    "year": 2021,
    "where": "2021 IEEE 71st Electronic Components and Technology Conference (ECTC), pp. 1258-1263",
-   "page": "https://doi.org/10.1109/ECTC32696.2021.00204"
+   "page": "https://doi.org/10.1109/ECTC32696.2021.00204",
+   "values": [
+    "wire_r",
+    "wire_w",
+    "bump_pitch",
+    "ball",
+    "ball_pitch"
+   ]
   },
   "https://imapsource.org/article/147290.pdf": {
    "title": "Novel Photo Imageable Film for RDL Application",
@@ -65,7 +96,11 @@
    ],
    "year": 2025,
    "where": "IMAPSource Proceedings, vol. 2025, issue Symposium (IMAPS 2025 Symposium, San Diego, September 29 to October 2, 2025), pp. 328-331",
-   "page": "https://doi.org/10.4071/001c.147290"
+   "page": "https://doi.org/10.4071/001c.147290",
+   "values": [
+    "eps",
+    "tan_d"
+   ]
   },
   "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode": {
    "title": "Reliability Simulation Analysis of TSV Structure in Silicon Interposer under Temperature Cycling",
@@ -78,7 +113,10 @@
    ],
    "year": 2024,
    "where": "Micromachines (MDPI), vol. 15, no. 8, article 986",
-   "page": "https://doi.org/10.3390/mi15080986"
+   "page": "https://doi.org/10.3390/mi15080986",
+   "values": [
+    "k_cu"
+   ]
   },
   "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2026/06/tds_PI2600_series.pdf": {
    "title": "PI-2600 Series Low Stress Polyimide (Technical Information)",
@@ -87,7 +125,10 @@
    ],
    "year": 2018,
    "where": "Technical data sheet, dated 06 February 2018, v1.0.18, HD MicroSystems; copy on the site of EPFL's Center of MicroNanoTechnology",
-   "page": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2026/06/tds_PI2600_series.pdf"
+   "page": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2026/06/tds_PI2600_series.pdf",
+   "values": [
+    "k_pi"
+   ]
   }
  },
  "values": {

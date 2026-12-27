@@ -52,12 +52,14 @@ What was not done, on any of the three:
 
 `provenance.json` in each kit has one row for each value: *read* in an open publication, with its
 address; *calculated* from other rows, with the formula; or *invented*, with the reason. The list
-`publications` in the same file gives the title, the authors and the year of each source.
+`publications` in the same file gives the title, the authors and the year of each source, and the rows that
+were read from it.
 
 The rules of the front wires of synthetic_si_tsv (width, space, thickness, via) were taken together from
 one publication, and so were the width, space and vias of synthetic_rdl. The rest of each kit comes from
 other publications or is invented, so the whole describes no process that exists. The authors of the
-publications had no part in these kits and did not approve them.
+publications had no part in these kits and did not approve them. The kits are invented: no company named in
+those lists has anything to do with them, and no kit describes a product of theirs.
 
 `tools/check_numbers.py` holds every number in the kit's data files against these rows. Layer numbers are
 names and have no row; the tests compare them between the files.

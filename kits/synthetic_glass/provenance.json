@@ -1,5 +1,5 @@
 {
- "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is.",
+ "note": "One row per value. kind: read (a public source says it), calculated (from other rows, formula given), invented (no public source for this very value; the reason). publications: what each source is, and the rows read from it.",
  "limits": [
   {
    "value": "buildup",
@@ -20,7 +20,12 @@
    ],
    "year": 2016,
    "where": "Ph.D. dissertation, School of Electrical and Computer Engineering, Georgia Institute of Technology, December 2016",
-   "page": "https://repository.gatech.edu/handle/1853/56242"
+   "page": "https://repository.gatech.edu/handle/1853/56242",
+   "values": [
+    "glass",
+    "hole_pitch",
+    "taper"
+   ]
   },
   "https://www.mdpi.com/2072-666X/14/10/1880": {
    "title": "Electrical Performance Analysis of High-Speed Interconnection and Power Delivery Network (PDN) in Low-Loss Glass Substrate-Based Interposers",
@@ -29,7 +34,10 @@
    ],
    "year": 2023,
    "where": "Micromachines (MDPI), vol. 14, no. 10, article 1880",
-   "page": "https://doi.org/10.3390/mi14101880"
+   "page": "https://doi.org/10.3390/mi14101880",
+   "values": [
+    "hole_enc"
+   ]
   },
   "https://www.mdpi.com/2072-666X/16/11/1256": {
    "title": "Numerical Investigation of Crack Suppression Strategies in Ultra-Thin Glass Substrates for Advanced Packaging",
@@ -40,7 +48,12 @@
    ],
    "year": 2025,
    "where": "Micromachines (MDPI), vol. 16, no. 11, article 1256",
-   "page": "https://doi.org/10.3390/mi16111256"
+   "page": "https://doi.org/10.3390/mi16111256",
+   "values": [
+    "hole_edge",
+    "cte_film",
+    "e_film"
+   ]
   },
   "https://www.mdpi.com/2674-0729/4/3/37": {
    "title": "A Review of Glass Substrate Technologies",
@@ -55,7 +68,10 @@
    ],
    "year": 2025,
    "where": "Chips (MDPI), vol. 4, no. 3, article 37",
-   "page": "https://doi.org/10.3390/chips4030037"
+   "page": "https://doi.org/10.3390/chips4030037",
+   "values": [
+    "aspect_limit"
+   ]
   },
   "https://ewh.ieee.org/soc/cpmt/presentations/eps2204a.pdf": {
    "title": "Semiconductor Packaging: The Future is Now!",
@@ -64,7 +80,10 @@
    ],
    "year": 2022,
    "where": "Slides of a talk, April 14, 2022, IEEE Electronics Packaging Society",
-   "page": "https://ewh.ieee.org/soc/cpmt/presentations/eps2204a.pdf"
+   "page": "https://ewh.ieee.org/soc/cpmt/presentations/eps2204a.pdf",
+   "values": [
+    "via_enc"
+   ]
   },
   "https://repository.gatech.edu/server/api/core/bitstreams/ff59ef60-6a5b-4e53-9fc0-817cab4ecd6a/content": {
    "title": "Design for Mechanical Reliability of Redistribution Layers for Ultra-Thin 2.5D Glass Packages",
@@ -73,7 +92,10 @@
    ],
    "year": 2017,
    "where": "Ph.D. dissertation, George W. Woodruff School of Mechanical Engineering, Georgia Institute of Technology, May 2017",
-   "page": "https://repository.gatech.edu/handle/1853/58252"
+   "page": "https://repository.gatech.edu/handle/1853/58252",
+   "values": [
+    "buildup_limit"
+   ]
   },
   "https://oar.a-star.edu.sg/storage/o/orwjr2rp80/post-print-design-and-development-of-high-density-fan-out-wafer-level-package.pdf": {
    "title": "Design and Development of High Density Fan-Out Wafer Level Package (HD-FOWLP) for Deep Neural Network (DNN) Chiplet Accelerators using Advanced Interface Bus (AIB)",
@@ -85,7 +107,11 @@
    ],
    "year": 2021,
    "where": "2021 IEEE 71st Electronic Components and Technology Conference (ECTC), pp. 1258-1263",
-   "page": "https://doi.org/10.1109/ECTC32696.2021.00204"
+   "page": "https://doi.org/10.1109/ECTC32696.2021.00204",
+   "values": [
+    "wire_r",
+    "wire_w"
+   ]
   },
   "https://tentzeris.ece.gatech.edu/ectc19_ali.pdf": {
    "title": "3D Glass Package-Integrated, High-Performance Power Dividing Networks for 5G Broadband Antennas",
@@ -99,7 +125,11 @@
    ],
    "year": 2019,
    "where": "2019 IEEE 69th Electronic Components and Technology Conference (ECTC), pp. 960-967",
-   "page": "https://doi.org/10.1109/ECTC.2019.00150"
+   "page": "https://doi.org/10.1109/ECTC.2019.00150",
+   "values": [
+    "eps",
+    "tan_d"
+   ]
   },
   "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf": {
    "title": "Corning® EAGLE XG® Glass, Product & Material Information (product information sheet)",
@@ -108,7 +138,11 @@
    ],
    "year": 2023,
    "where": "Product information sheet, Corning Incorporated",
-   "page": "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf"
+   "page": "https://www.corning.com/media/worldwide/cdt/documents/EAGLE_XG_Glass_PI_Sheet.pdf",
+   "values": [
+    "k_glass",
+    "e_glass"
+   ]
   },
   "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode": {
    "title": "Reliability Simulation Analysis of TSV Structure in Silicon Interposer under Temperature Cycling",
@@ -121,7 +155,10 @@
    ],
    "year": 2024,
    "where": "Micromachines (MDPI), vol. 15, no. 8, article 986",
-   "page": "https://doi.org/10.3390/mi15080986"
+   "page": "https://doi.org/10.3390/mi15080986",
+   "values": [
+    "k_cu"
+   ]
   },
   "https://www.mdpi.com/1996-1944/15/5/1683": {
    "title": "Investigation of Warpage for Multi-Die Fan-Out Wafer-Level Packaging Process",
@@ -135,7 +172,14 @@
    ],
    "year": 2022,
    "where": "Materials (MDPI), vol. 15, no. 5, article 1683",
-   "page": "https://doi.org/10.3390/ma15051683"
+   "page": "https://doi.org/10.3390/ma15051683",
+   "values": [
+    "cte_cu",
+    "e_cu",
+    "nu_cu",
+    "bump",
+    "bump_h"
+   ]
   },
   "https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf": {
    "title": "Processing Procedures for CYCLOTENE 3000 Series Dry Etch Resins",
@@ -144,7 +188,10 @@
    ],
    "year": 2005,
    "where": "Processing guide 'CYCLOTENE 3000 Series Advanced Electronic Resins', revised February 2005, The Dow Chemical Company; copy on the UCSB Nanofab Wiki",
-   "page": "https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf"
+   "page": "https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf",
+   "values": [
+    "k_film"
+   ]
   },
   "https://gtcad.gatech.edu/www/papers/09283591.pdf": {
    "title": "Silicon vs. Organic Interposer: PPA and Reliability Tradeoffs in Heterogeneous 2.5D Chiplet Integration",
@@ -160,7 +207,10 @@
    ],
    "year": 2020,
    "where": "2020 IEEE 38th International Conference on Computer Design (ICCD), pp. 80-87",
-   "page": "https://doi.org/10.1109/ICCD50377.2020.00030"
+   "page": "https://doi.org/10.1109/ICCD50377.2020.00030",
+   "values": [
+    "bump_pitch"
+   ]
   },
   "https://repository.gatech.edu/server/api/core/bitstreams/e5704bcc-562c-4270-aaae-1a5f2a7aee31/content": {
    "title": "Modeling, Design, Fabrication and Characterization of Glass Package-to-PCB Interconnections",
@@ -169,7 +219,13 @@
    ],
    "year": 2014,
    "where": "M.S. thesis, School of Electrical and Computer Engineering, Georgia Institute of Technology, May 2014",
-   "page": "https://repository.gatech.edu/handle/1853/51781"
+   "page": "https://repository.gatech.edu/handle/1853/51781",
+   "values": [
+    "ball",
+    "ball_pitch",
+    "ball_pad",
+    "back_open"
+   ]
   }
  },
  "values": {

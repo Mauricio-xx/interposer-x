@@ -47,7 +47,7 @@ def main():
     left = re.search(r": (\d+) violations left, (\d+) named by its own check$", said[-1]) if said else None
     routed = bool(left) and left.groups() == ("0", "0")
     if not routed:
-        print("The router left violations, or did not say how many. This run does not pass.")
+        print(f"The router left violations, or did not say how many. This run does not pass. Read its messages in {folder / 'openroad.log'}")
 
     gds = folder / "layout.gds"
     layout.draw(kit, example, folder / "routed.def", gds, folder)

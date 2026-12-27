@@ -43,7 +43,7 @@ def test_a_clean_run_passes(case, tmp_path):
 def test_a_run_whose_router_is_not_clean_does_not_pass(line, tmp_path):
     code, said = _run(SILICON, tmp_path / "run", _stand_in(tmp_path, _hands_over(SILICON), line))
     assert code == 1
-    assert "The router left violations, or did not say how many. This run does not pass." in said
+    assert "The router left violations, or did not say how many. This run does not pass. Read its messages in" in said
 
 
 def test_a_router_that_fails_ends_the_run(tmp_path):
