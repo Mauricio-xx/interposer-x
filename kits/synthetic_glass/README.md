@@ -23,7 +23,8 @@ them need care:
 
 - The 300 um from a hole to the edge come from a simulation of another stack in a publication.
 - The limit of 75 um for the layers on both faces together was given for glass 100 um thick.
-- The width and space of the wires and the size of the small vias are invented.
+- Invented are, in the table above, the width, space and thickness of the wires, the 50 um of the hole and the
+  160 um from metal to the edge, and besides them the size of the small vias and the thickness of the polymer.
 - The hole is 6 times as deep as it is wide at the front, and 10.3 times at its narrow end. The limit of
   10 in the kit is held against the front; with the narrow end the hole would not keep it.
 
@@ -49,11 +50,11 @@ them need care:
 ## What ran on it
 
 - The example, 64 nets from a bump to a ball with one hole each: routed, drawn, all joined, no fault
-  found by the kit's own rule deck (37 rules). It checks the taper of the hole and its distance to the edge too.
+  found by the kit's own rule deck (38 rules). It checks the taper of the hole and its distance to the edge too.
 - Planted faults on both faces, each found by its rule.
 - The assembly checks of IHP-Open-ADK v2026.12.1 on two dies, good and with faults.
 
-## What did not
+## What was not run, and limits
 
 - It did not go through a chiplet design flow, and it is not a complete package; see
   [the page of the three kits](../README.md).

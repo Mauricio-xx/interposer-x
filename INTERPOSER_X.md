@@ -13,7 +13,7 @@ should work for more than one interposer. With a single interposer at hand, nobo
 they do.
 
 Interposer X is a second technology to test this with. It has its own layers, stack, rules, cells
-and DRC deck (the script of its design rule check), in the same open file formats as [OpenIntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2),
+and rule deck (the script of its design rule check, DRC), in the same open file formats as [OpenIntM4TM2](https://github.com/IHP-GmbH/OpenIntM4TM2),
 the public design kit of a real interposer. A tool with the layer names, layer numbers or limits of
 one interposer built in fails here or gives a wrong result, and so the assumption can be found.
 
@@ -29,7 +29,7 @@ It is useful for:
 
 - It is not a second real process. A check that passes here says something about the tools,
   and nothing about manufacturing.
-- The package is not made of data only. The DRC decks, the ADK adapters and the cell library are
+- The package is not made of data only. The rule deck, the ADK adapters and the cell library are
   scripts; the layers, limits, stack and routing description are data.
 - Of a chiplet design flow, only single steps were run on it: a router and the assembly rules, on
   [an example of two dies](examples/interposer_x_two_dies/README.md). The layout of that example was
@@ -52,13 +52,13 @@ files with each other.
 | Path | What it holds |
 | --- | --- |
 | `libs.tech/adk/technology.json` | Technology manifest, the entry point of the package |
-| `libs.tech/adk/routing/` | Routing descriptor: metals, vias, GDS layer map, attachment |
+| `libs.tech/adk/routing/` | Routing descriptor: metals, vias, GDS layer map, and the layers a die is joined to |
 | `libs.tech/adk/profiles/` | Wire-bond profile: the layers of an outer pad and of the outline |
 | `libs.tech/adk/em_limits.json` | Electromigration current limits per metal and via |
 | `libs.tech/interposer_x_stack.json` | Physical stack: substrate, metals, dielectric, passivation |
-| `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the DRC deck with its runner |
+| `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the rule deck with its runner |
 | `libs.tech/klayout/python/interposer_x_pycells/` | `InterposerX` cell library: bondpad, bumppad, sealring |
-| `libs.tech/klayout/python/*.py` | Two modules an export tool imports, copied unchanged; see `COPIED.md` there |
+| `libs.tech/klayout/python/*.py` | Two modules for a tool that writes a layout from a board, copied unchanged, see `COPIED.md` there; nothing in this repository uses them |
 | `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
 | `manifest/interconnect_methods.json` | The ways to join a die to the interposer; here one, the `x_sbump` solder bump |
@@ -80,6 +80,22 @@ pip install "git+https://github.com/IHP-GmbH/chiplet-system-spec@v2026.12.1#subd
 
 The last line installs `chiplet_format_io`, whose technology package validator the tests run. It also reads
 the system file of the example. Without it those tests are skipped.
+
+## Using it in KLayout and KiCad
+
+From the top of the repository, start KLayout with the layers and the cells of this kit:
+
+```
+KLAYOUT_PATH="$PWD/libs.tech/klayout" klayout -e -n interposer_x \
+    -rm libs.tech/klayout/python/interposer_x_pycells/__init__.py
+```
+
+A new layout then has the technology `interposer_x`, and the library `InterposerX` offers the cells `bondpad`,
+`bumppad` and `sealring`.
+
+For a board in KiCad 9 or newer, copy the three files of `libs.tech/kicad/` together into a new folder and open
+`interposer_x.kicad_pro`. The board has the four metals under their names and the rules for their width and
+space.
 
 ## Running the DRC
 
@@ -115,7 +131,7 @@ git clone --branch v2026.12.1 https://github.com/IHP-GmbH/IHP-Open-ADK ../IHP-Op
 ADK_ROOT=../IHP-Open-ADK pytest -m adk
 ```
 
-The good layout and the first three faults also go through the DRC deck of Interposer X. It finds only the
+The good layout and the first three faults also go through the rule deck of Interposer X. It finds only the
 bumps that are too close: it checks the interposer alone and knows no dies.
 
 The tests name this repository's adapters through `ADK_REGISTRY_DIR`, so the ADK itself stays as it

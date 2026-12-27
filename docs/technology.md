@@ -45,7 +45,7 @@ a value of its own: tools compute it from the stack file, and the KiCad board ge
 
 The GDS numbers of the mask layers lie between 110 and 125 and were chosen for this example. They are
 not unique: SG13G2, whose dies `x_sbump` mounts, uses 110/0 to 116/0 and 125/0 for other layers. Run
-the DRC deck of this repository on the interposer layout alone, not on one with the dies merged in.
+the rule deck of this repository on the interposer layout alone, not on one with the dies merged in.
 
 | Name | Purpose | GDS | Used for |
 |---|---|---|---|
@@ -99,7 +99,8 @@ Electromigration limits, for checks of the current:
 One fictional attach method, `x_sbump`, a 90 um solder ball on a UBM pad, registered in the
 repository's own interconnect method registry. The registry has the format of
 [IHP-Interconnect-IntM4TM2](https://github.com/IHP-GmbH/IHP-Interconnect-IntM4TM2), in its version
-1.1; the fab anchor `x_sbump_anchor` names the attachment adapter `interposer_x`.
+1.1. Its entry `x_sbump_anchor` (a "fab anchor" in that format) says which layers of this interposer the bump
+stands on, and names the ADK adapter `interposer_x`.
 It lists one die technology, `sg13g2` (`die_processes`), the open IHP SG13G2 process, so that the
 example has a real die technology to name. That is a setting of the example and does not say that
 such a die can be mounted on a real interposer. A method that names no die technology mounts no
@@ -132,20 +133,20 @@ Wire bond: a TM pad with a PadOpen opening and no UBM, a 70 um opening in a 90 u
 The manifest declares `external.wire_bond` with pad layer TM and opening layer PadOpen.
 The ADK adapter declares the same pads for the rule on their distance from a die, ASM.g.
 
-## DRC deck
+## Rule deck
 
-A small KLayout deck with its own runner, one rule per row, each with a known-good and a
-known-bad test layout:
+A small KLayout deck for the design rule check, with its own runner. It has 34 rules, each with a test layout
+that breaks it:
 
-- width and space on M1, M2, M3, TM; max width on each;
-- exact cut size, cut space and both enclosures on V1, V2, TV;
-- PadOpen enclosed by TM by 10 um; every PadOpen opening square; UBM only over PadOpen, and
-  exactly PadOpen grown by 5 um;
-- a bump site (PadOpen and UBM) is a 75 um square, and bump sites are 75 um apart edge to edge,
-  the 150 um pitch;
-- a bump site is at least 50 um from the seal ring, edge to edge;
-- every shape inside Outline and on the 5 nm grid, on every polygon layer, pin layers included.
-  Text carries labels only and is not checked.
+- least width, least space and largest width of M1, M2, M3 and TM (M1.a to M1.c, and so on to TM.c);
+- exact cut size, cut space and both enclosures on V1, V2, TV (V1.a to V1.d, and so on to TV.d);
+- PadOpen enclosed by TM by 10 um (PAD.a); every PadOpen opening square (PAD.f); UBM only over PadOpen (PAD.b),
+  and exactly PadOpen grown by 5 um (PAD.c);
+- a bump site (PadOpen and UBM) is a 75 um square (PAD.e), and bump sites are 75 um apart edge to edge,
+  the 150 um pitch (PAD.d);
+- a bump site is at least 50 um from the seal ring, edge to edge (PAD.g);
+- exactly one shape on Outline (OUT.b), every other shape inside it (OUT.a), and all on the 5 nm
+  grid (GRID.a), on every polygon layer, pin layers included. Text carries labels only and is not checked.
 
 No density rule and no fill (`fill: none`).
 
@@ -170,8 +171,8 @@ ring by itself, and the cell is there for a layout drawn by hand.
 The [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) holds the assembly rules. These files tell
 it about Interposer X:
 
-- `adk/interposer/interposer_x.drc`: `chiplet_attachment_input` = UBM and PadOpen intersection. No
-  overrides of `drc_rules`. `wire_bond_pad_input` = PadOpen without UBM, for the rule ASM.g.
+- `adk/interposer/interposer_x.drc`: `chiplet_attachment_input` = UBM and PadOpen intersection. It
+  changes no limit of the ADK's own rules (`drc_rules`). `wire_bond_pad_input` = PadOpen without UBM, for the rule ASM.g.
 - `adk/interconnect/x_sbump.drc`: the three IXN keys from the table above.
 - `adk/registry.json`: an `adk-registry` 1.0 file that registers both ids and the folder of this kit, for
   `$ADK_REGISTRY_DIR`, so the ADK itself changes nothing.

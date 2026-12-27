@@ -57,7 +57,8 @@ def changed_values(kit, drawing, example):
     for key, value in kit.extra["rules"].items():
         if key != "round_allowance":  # what a round shape of 64 corners loses, not a rule
             changes[key] = (RULE_OF[key], rules_file, ["rules", key], past.get(key, lambda: value + 1)())
-    for group, key, rule in (("fab_params", "tm2_enclosure_um", "PAD.a"), ("fab_params", "ubm_enclosure_um", "PAD.b"), ("pitch_rules", "IXN_spacing", "PAD.c")):
+    for group, key, rule in (("fab_params", "tm2_enclosure_um", "PAD.a"), ("fab_params", "ubm_enclosure_um", "PAD.b"),
+                             ("fab_params", "passiv_opening_um", "PAD.e"), ("pitch_rules", "IXN_spacing", "PAD.c")):
         changes[key] = (rule, METHODS, ["methods", kit.method, group, key], kit.bump[group][key] + 1)
     changes["body_diameter_um"] = ("PAD.d", METHODS, ["methods", kit.method, "body_diameter_um"], kit.bump["body_diameter_um"] + 1)
     changes["manufacturing_grid_um"] = ("GRID.a", routing, ["identity", "manufacturing_grid_um"], 0.05)

@@ -23,7 +23,11 @@ done with it, on each of the three kits:
 - it was drawn as a layout, and the nets were read back from the drawing: 64 of 64 joined, none
   shorted;
 - the kit's own rule deck, the script of its design rule check, finds nothing in the layout, and finds
-  each fault that the tests plant;
+  each fault that the tests plant.
+
+It has one die. So for the assembly rules the tests draw small layouts of two dies, with bumps and balls and
+without wires. On each of the three kits:
+
 - the assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) v2026.12.1, without
   a change to them, accept a good assembly of two dies and find the planted faults. Six of their seven
   rules ran. The seventh, ASM.g, is the distance from a die to a wire-bond pad; these kits have no such
@@ -38,7 +42,8 @@ What was not done, on any of the three:
   geometry and assembly (A), for automated design (B) and for analysis (C). The kits pass none of them.
   Seven entries are missing in `technology.json`: the layer sheet, the outer connection (how the
   interposer is joined to the outside) and the occupied layer pairs (the GDS numbers the kit uses) for A;
-  the rule deck, the fill and the seal ring for B; the current limits for C. The rule deck exists, the
+  the rule deck, the fill (metal added to even out its density) and the seal ring (a closed metal frame along
+  the edge) for B; the current limits for C. The rule deck exists, the
   manifest does not name it.
 - They have no board template for KiCad, and no layer file for KLayout. Each kit's page lists its layers.
 - Their bumps and pillars name no die technology, and a flow that looks for one mounts no die on them.
@@ -55,13 +60,15 @@ address; *calculated* from other rows, with the formula; or *invented*, with the
 `publications` in the same file gives the title, the authors and the year of each source, and the rows that
 were read from it.
 
-The rules of the front wires of synthetic_si_tsv (width, space, thickness, via) were taken together from
+The rules of the front wires of synthetic_si_tsv (width, space, thickness, via, and the polymer between the
+metals) were taken together from
 one publication, and so were the width, space and vias of synthetic_rdl. The rest of each kit comes from
 other publications or is invented, so the whole describes no process that exists. The authors of the
 publications had no part in these kits and did not approve them. The kits are invented: no company named in
 those lists has anything to do with them, and no kit describes a product of theirs.
 
-`tools/check_numbers.py` holds every number in the kit's data files against these rows. Layer numbers are
+`tools/check_numbers.py` holds every number in the kit's JSON files, in the adapter of its bump or pillar
+and in the 3D fragment against these rows. Layer numbers are
 names and have no row; the tests compare them between the files.
 
 `facts.json` lists what the kit knows and the file formats used here have no place for, such as the
@@ -77,7 +84,7 @@ height of a back metal or the length of a through via. It is a list for people, 
 | `libs.tech/klayout/tech/drc/` | The rule deck and the values that only it needs |
 | `libs.tech/klayout/python/` | Python functions that draw the bump site and the ball pad, with its through via or hole where the kit has one |
 | `libs.tech/chiplet_studio/stackup_fragments/` | The body of the bump or pillar for a 3D view |
-| `interconnect/manifest/` | The bump or pillar and its rules |
+| `interconnect/manifest/` | The bump or pillar and its rules; a path in this file counts from the folder of the kit |
 | `adk/` | Two short scripts (adapters) that give the assembly checks the layers and limits of the kit, and their registry |
 | `example/` | The nets, the wires as the router wrote them (a DEF file) and the layout |
 | `provenance.json`, `facts.json` | See above |
@@ -116,6 +123,6 @@ The tests:
 pytest kits/tests
 ```
 
-They plant faults in the layouts and in the data and look for the rule that names each one. The tests
+They plant faults in the layouts and in the data and look for the rule that flags each one. The tests
 marked `adk` need a copy of the ADK, named by `ADK_ROOT` as in INTERPOSER_X.md, and are skipped without
 one. The whole set takes several minutes; `-k` picks a part, for example `-k synthetic_glass`.

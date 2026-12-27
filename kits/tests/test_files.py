@@ -41,6 +41,23 @@ def _in_the_adapter(folder):
     path.write_text(path.read_text().replace("IXN_pitch']    = ", "IXN_pitch']    = 1"))
 
 
+def _with_a_line_in_the_adapter(line):
+    def change(folder):
+        (path,) = (folder / "adk/interconnect").glob("*.drc")
+        path.write_text(path.read_text() + line + "\n")
+    return change
+
+
+def _halved_in_the_adapter(folder):
+    (path,) = (folder / "adk/interconnect").glob("*.drc")
+    path.write_text(path.read_text().replace(".0  # centre", ".0 / 2  # centre"))
+
+
+def _in_the_3d_fragment(folder):
+    (path,) = (folder / "libs.tech/chiplet_studio/stackup_fragments").glob("*.yaml")
+    path.write_text(path.read_text().replace("height: ", "height: 9"))
+
+
 def _swapped_in_the_adapter(folder):
     (path,) = (folder / "adk/interconnect").glob("*.drc")
     path.write_text(path.read_text().replace("IXN_pitch", "IXN_").replace("IXN_spacing", "IXN_pitch").replace("IXN_']", "IXN_spacing']"))
@@ -52,11 +69,16 @@ def _swapped_in_the_adapter(folder):
     (_in_the_facts(lambda facts: facts.pop()), "names a place that is not there"),
     (_in_the_adapter, "/IXN_pitch = 1"),
     (_swapped_in_the_adapter, "/IXN_spacing = "),
+    (_halved_in_the_adapter, "/ 2  # centre"),
+    (_with_a_line_in_the_adapter("interconnect_rules['IXN_pitch'] = 1.0"), "sets IXN_pitch a second time"),
+    (_with_a_line_in_the_adapter("  interconnect_rules[\"IXN_pitch\"] = 1.0"), "cannot read one number"),
+    (_in_the_3d_fragment, "/height = 9"),
     (_in_provenance(lambda rows: rows["bump_space" if "bump_space" in rows else "pillar_space"].update(formula="1 + 1")), "1 + 1 is 2"),
     (_in_provenance(lambda rows: rows["ball"].pop("source")), "ball: read, without a source"),
     (_in_provenance(lambda rows: rows["open"].pop("says")), "open: invented, without a reason"),
     (_in_provenance(lambda rows: rows["open"].update(kind="known")), "open: unknown kind known"),
 ], ids=["a number changed", "a number without a row", "a row without its number", "a number of an adapter changed", "two numbers of an adapter swapped",
+        "a calculation in an adapter", "a value of an adapter set twice", "an adapter line in another form", "a height of the 3D view changed",
         "a wrong formula",
         "no source", "no reason", "an unknown kind"])
 def test_a_wrong_number_is_found(case, tmp_path, plant, said):
@@ -132,6 +154,10 @@ def test_every_file_names_the_same_layers(case):
         assert [_pair(pair) for pair in routing["attachment"]["ubm_opening_layers"]] == [layers["FrontOpen"], layers["UBM"]]
         surface = next(m["emitter_name"] for m in routing["routing_layers"] if m["abstract_name"] == routing["attachment"]["attachment_surface_layer"])
         assert surface == case.kit.die_metal and routing["attachment"]["fab_anchor_id"] == case.kit.bump["fab_anchor"]
+        routes = routing["routability"]
+        front = [m["abstract_name"] for m in routing["routing_layers"] if m["emitter_name"] in {f["emitter_name"] for f in case.kit.front["routing_layers"]}]
+        assert routes["route_layers"] == front and (routes["min_routing_layer"], routes["max_routing_layer"]) == (front[0], front[-1])
+        assert routes["pin_layers"] == [routing["attachment"]["attachment_surface_layer"]] and routes["rc_layer"] in front
     adapter = (case.folder / f"adk/interposer/{case.name}.drc").read_text()
     read = {name: (int(a), int(b)) for name, a, b in re.findall(r"^(\w+)\s*= polygons\((\d+), (\d+)\)", adapter, re.M)}
     assert read == {"pad_open": layers["FrontOpen"], "ubm": layers["UBM"]}

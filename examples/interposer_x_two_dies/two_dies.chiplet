@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Two dies of 5 x 5 pads on Interposer X, 25 nets. A system file as described in
 # https://github.com/IHP-GmbH/chiplet-system-spec
+# The dies are invented. sg13g2 is named only because the bump method must name a die technology.
 format_version: "1.0"
 assembly:
   name: "two_dies"

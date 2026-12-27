@@ -21,7 +21,8 @@ To test a tool on a carrier that has no substrate, and whose ball side is its ow
 [provenance.json](provenance.json) has 65 rows: 29 values read, 29 calculated, 7 invented. The values
 read come from several publications. The width and space of the wires and the size, space and enclosure of
 the vias were taken together from one, with thinner copper than this kit has; its authors had no part in
-this kit and did not approve it.
+this kit and did not approve it. Invented are, in the table above, the size of the ball pad and the distance of
+metal to the edge.
 
 The vias are drawn as squares.
 
@@ -54,11 +55,11 @@ a body that carries the wires.
 ## What ran on it
 
 - The example, 64 nets from a pillar to a ball, with wires on all four metals: routed, drawn, all
-  joined, no fault found by the kit's own rule deck (32 rules).
+  joined, no fault found by the kit's own rule deck (33 rules).
 - Planted faults, each found by its rule.
 - The assembly checks of IHP-Open-ADK v2026.12.1 on two dies, good and with faults.
 
-## What did not
+## What was not run, and limits
 
 - It did not go through a chiplet design flow, and it is not a complete package; see
   [the page of the three kits](../README.md).

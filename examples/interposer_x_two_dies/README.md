@@ -16,9 +16,12 @@ the nets cross. Nothing here can be fabricated.
 
 ## What it does not show
 
-- **It did not go through a chiplet design flow.** The wires come from a router that is not part of
-  this repository, so you cannot route the example again. You can draw it from the wires and check it.
+- **It did not go through a chiplet design flow.** The wires come from
+  [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD), commit `dcf36133`, run by a program that is not
+  part of this repository, so you cannot route the example again. You can draw it from the wires and check it.
 - The dies are pads without a circuit. In the layout each is an empty cell in its place.
+  `two_dies.chiplet` names `sg13g2`, a real process, as their technology, only because the bump method must name
+  one. They are no dies of that process.
 - The good layout has no wire-bond pads (pads for a thin wire instead of a bump), so the assembly rule on
   them (ASM.g) has nothing to look at there. A planted pad shows that the rule works.
 - The wires use three of the four metals, not M1, so the rules on M1 and on V1 have nothing to look at

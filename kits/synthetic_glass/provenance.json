@@ -268,7 +268,7 @@
   "hole": {
    "value": 50.0,
    "kind": "invented",
-   "says": "across at the front; inside the 25 to 100 um that public sources give for holes in glass",
+   "says": "across at the front; chosen for this kit, inside the 30 to 100 um that the source of aspect_limit gives for one maker of glass holes",
    "used_in": [
     "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/1/min_cut_width_um"
    ]
@@ -342,7 +342,7 @@
   "metal_edge": {
    "value": 160.0,
    "kind": "invented",
-   "says": "a public thesis pulls the cover back 150 um from the glass edge; metal stays one space inside the cover",
+   "says": "the source of buildup_limit pulls the front cover back 150 um from the glass edge (PDF pages 125 and 126); metal stays one space of 10 um inside the cover",
    "used_in": [
     "facts.json#/facts/4/value",
     "libs.tech/klayout/tech/drc/synthetic_glass_rules.json#/rules/metal_to_edge"
@@ -365,7 +365,7 @@
   "line": {
    "value": 10.0,
    "kind": "invented",
-   "says": "inside the 2 to 15 um that public sources give for wires on glass; coarse on purpose",
+   "says": "chosen for this kit, coarse on purpose",
    "used_in": [
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/0/min_width_um",
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/routing_layers/1/min_width_um",
@@ -391,13 +391,13 @@
   "cu": {
    "value": 5.0,
    "kind": "invented",
-   "says": "inside the 3 to 10 um of copper that public sources give on glass",
+   "says": "chosen for this kit",
    "used_in": []
   },
   "gap": {
    "value": 10.0,
    "kind": "invented",
-   "says": "inside the 5 to 35 um of polymer on glass; also under the first metal",
+   "says": "chosen for this kit; also under the first metal",
    "used_in": []
   },
   "cover": {
@@ -411,7 +411,7 @@
   "via": {
    "value": 10.0,
    "kind": "invented",
-   "says": "as wide as the polymer is thick, the 1:1 that a public source gives for drilled small vias",
+   "says": "chosen for this kit, as wide as the polymer is thick",
    "used_in": [
     "libs.tech/adk/routing/synthetic_glass.front.routing_tech.json#/vias/0/min_cut_width_um",
     "libs.tech/adk/routing/synthetic_glass.both_faces.routing_tech.json#/vias/0/min_cut_width_um",
@@ -625,7 +625,7 @@
   "glass_eps": {
    "value": 5.5,
    "kind": "invented",
-   "says": "between two real glasses, 4.05 and 6.3 at 5 to 10 GHz",
+   "says": "chosen for this kit; it is the value of no real glass",
    "used_in": [
     "libs.tech/synthetic_glass_stack.json#/substrate/epsilon_r"
    ]
@@ -633,7 +633,7 @@
   "glass_tan": {
    "value": 0.006,
    "kind": "invented",
-   "says": "between the same two, 0.002 and 0.010, at 5 GHz",
+   "says": "as glass_eps",
    "used_in": [
     "libs.tech/synthetic_glass_stack.json#/substrate/loss_tangent"
    ]
@@ -670,7 +670,7 @@
   "cte_glass": {
    "value": 5.5,
    "kind": "invented",
-   "says": "between the glasses read, 3.2 and 9.8 ppm/K",
+   "says": "chosen for this kit, between 3.2 ppm/K in the source of k_glass and 9.8 ppm/K for a test glass in the source of ball",
    "used_in": [
     "facts.json#/facts/16/value"
    ]
@@ -687,7 +687,7 @@
   "nu_glass": {
    "value": 0.22,
    "kind": "invented",
-   "says": "between 0.21 and 0.23 of two real glasses",
+   "says": "chosen for this kit; the source of k_glass gives 0.23",
    "used_in": [
     "facts.json#/facts/18/value"
    ]
@@ -696,7 +696,7 @@
    "value": 380.0,
    "kind": "read",
    "says": "380.0 W/(m K)",
-   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (the two-face stack and the material table)",
    "used_in": [
     "facts.json#/facts/19/value"
    ]
@@ -780,7 +780,8 @@
    "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1 and 7)",
    "says": "47 um high",
    "used_in": [
-    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/connection_stack/layers/0/height"
+    "interconnect/manifest/interconnect_methods.json#/methods/g_bump/connection_stack/layers/0/height",
+    "libs.tech/chiplet_studio/stackup_fragments/g_bump.stackup.yaml#/GBump/height"
    ]
   },
   "bump_pitch": {

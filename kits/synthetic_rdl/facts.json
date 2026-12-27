@@ -1,114 +1,114 @@
 {
-  "note": "Facts of the synthetic organic layers kit that the file formats used here have no place for. Not a format of its own: a list, for people and for the next version of those formats.",
+  "note": "Facts of the synthetic organic layers kit that the file formats used here have no place for. It is a list for people, not a format of its own.",
   "no_substrate": "The format of the stack file asks for a substrate; this technology has none, so the polymer under the lowest metal takes its place.",
   "facts": [
     {
       "name": "mold body over the carrier",
       "value": 250.0,
       "unit": "um",
-      "no_field": "no format has a mold body"
+      "no_field": "No file format used here has a mold body."
     },
     {
       "name": "die thickness that fits",
       "value": 200.0,
       "unit": "um",
-      "no_field": "the same"
+      "no_field": "No file format used here has a mold body."
     },
     {
       "name": "carrier, all layers together",
       "value": 51.0,
       "unit": "um",
-      "no_field": "stack: body thickness is substrate plus attach plane"
+      "no_field": "The stack file gives the thickness of the body as the substrate plus the height of the plane the dies stand on."
     },
     {
       "name": "metal to package edge",
       "value": 50.0,
       "unit": "um",
-      "no_field": "routing tech: no distance to the outline"
+      "no_field": "The routing file has no rule for a distance to the outline."
     },
     {
       "name": "ball pad on M1, across",
       "value": 240.0,
       "unit": "um",
-      "no_field": "manifest: attach.side is top alone"
+      "no_field": "The technology manifest can name the top side only for joining something."
     },
     {
       "name": "ball pitch",
       "value": 500.0,
       "unit": "um",
-      "no_field": "the same"
+      "no_field": "The technology manifest can name the top side only for joining something."
     },
     {
       "name": "ball, across",
       "value": 255.0,
       "unit": "um",
-      "no_field": "manifest: external knows wire bond alone"
+      "no_field": "The technology manifest can describe wire bonds to the outside, not balls."
     },
     {
       "name": "copper, heat conductivity",
       "value": 380.0,
       "unit": "W/(m K)",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "copper, expansion",
       "value": 17.0,
       "unit": "ppm/K",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "copper, stiffness",
       "value": 125.0,
       "unit": "GPa",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "copper, Poisson ratio",
       "value": 0.34,
       "unit": "1",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, heat conductivity",
       "value": 0.105,
       "unit": "W/(m K)",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, expansion",
       "value": 54.0,
       "unit": "ppm/K",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, stiffness",
       "value": 2.5,
       "unit": "GPa",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, Poisson ratio",
       "value": 0.3,
       "unit": "1",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "mold, expansion",
       "value": 7.0,
       "unit": "ppm/K",
-      "no_field": "no format has a mold body; its heat conductivity was not found in an open source"
+      "no_field": "No file format used here has a mold body. Its heat conductivity was not found in an open source."
     },
     {
       "name": "mold, stiffness",
       "value": 19.0,
       "unit": "GPa",
-      "no_field": "no format has a mold body; its heat conductivity was not found in an open source"
+      "no_field": "No file format used here has a mold body. Its heat conductivity was not found in an open source."
     },
     {
       "name": "mold, Poisson ratio",
       "value": 0.26,
       "unit": "1",
-      "no_field": "no format has a mold body; its heat conductivity was not found in an open source"
+      "no_field": "No file format used here has a mold body. Its heat conductivity was not found in an open source."
     }
   ]
 }

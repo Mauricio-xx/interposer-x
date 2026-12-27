@@ -46,12 +46,13 @@ def test_the_rules_over_everything_see_every_layer(case, tmp_path):
     assert (markers["OUT.a"], markers["GRID.a"]) == (len(layers), 2 * len(layers))
 
 
-@pytest.mark.parametrize("layer", [None, (999, 0)], ids=["no shape", "a foreign layer"])
-def test_a_layout_with_nothing_to_check_gets_no_verdict(case, tmp_path, layer):
+@pytest.mark.parametrize("layer, shape", [(None, None), ((999, 0), db.Box(0, 0, 10000, 10000)), ("Text", db.Text("U1", 0, 0)), ("M1", db.Text("U1", 0, 0))],
+                         ids=["no shape", "a foreign layer", "a label", "a label on a metal"])
+def test_a_layout_with_nothing_to_check_gets_no_verdict(case, tmp_path, layer, shape):
     layout = db.Layout()
     top = layout.create_cell("TOP")
     if layer:
-        top.shapes(layout.layer(*layer)).insert(db.Box(0, 0, 10000, 10000))
+        top.shapes(layout.layer(*case.kit.layers.get(layer, layer))).insert(shape)
     layout.write(str(tmp_path / "nothing.gds"))
     with pytest.raises(RuntimeError, match="nothing to check"):
         rule_check(case.folder, tmp_path / "nothing.gds", tmp_path)

@@ -1,203 +1,203 @@
 {
-  "note": "Facts of the synthetic silicon TSV kit that the file formats used here have no place for. Not a format of its own: a list, for people and for the next version of those formats.",
+  "note": "Facts of the synthetic silicon TSV kit that the file formats used here have no place for. It is a list for people, not a format of its own.",
   "facts": [
     {
       "name": "silicon, back oxide",
       "value": 0.5,
       "unit": "um",
-      "no_field": "stack: one dielectric, front face only"
+      "no_field": "The stack file has one insulator and the front face only."
     },
     {
       "name": "polymer under BM1",
       "value": 3.0,
       "unit": "um",
-      "no_field": "the same"
+      "no_field": "The stack file has one insulator and the front face only."
     },
     {
       "name": "polymer over BM1",
       "value": 7.0,
       "unit": "um",
-      "no_field": "the same"
+      "no_field": "The stack file has one insulator and the front face only."
     },
     {
       "name": "BM1 bottom",
       "value": -108.5,
       "unit": "um",
-      "no_field": "stack: metals under z = 0"
+      "no_field": "The stack file has no metals below z = 0."
     },
     {
       "name": "BM1 top",
       "value": -103.5,
       "unit": "um",
-      "no_field": "the same"
+      "no_field": "The stack file has no metals below z = 0."
     },
     {
       "name": "lowest face of the body",
       "value": -115.5,
       "unit": "um",
-      "no_field": "stack: body thickness is substrate plus attach plane"
+      "no_field": "The stack file gives the thickness of the body as the substrate plus the height of the plane the dies stand on."
     },
     {
       "name": "through via, length as drawn; the resistance in the routing file is for 100 um",
       "value": 105.5,
       "unit": "um",
-      "no_field": "routing tech: a via has no length and does not say that it crosses the silicon"
+      "no_field": "In the routing file a via has no length and cannot say that it goes through the silicon."
     },
     {
       "name": "through via, liner oxide",
       "value": 0.5,
       "unit": "um",
-      "no_field": "routing tech: via"
+      "no_field": "The routing file has no such field for a via."
     },
     {
       "name": "through via, keep-out from its edge for M1 of another net",
       "value": 10.0,
       "unit": "um",
-      "no_field": "routing tech: via"
+      "no_field": "The routing file has no such field for a via."
     },
     {
       "name": "through via resistance at 1 GHz",
       "value": 0.045,
       "unit": "Ohm",
-      "no_field": "routing tech: DC only"
+      "no_field": "The routing file has the resistance at DC only."
     },
     {
       "name": "through via inductance at 1 GHz",
       "value": 68.0,
       "unit": "pH",
-      "no_field": "routing tech: via"
+      "no_field": "The routing file has no such field for a via."
     },
     {
       "name": "through via capacitance at 1 GHz",
       "value": 22.0,
       "unit": "fF",
-      "no_field": "routing tech: via"
+      "no_field": "The routing file has no such field for a via."
     },
     {
       "name": "silicon resistivity",
       "value": 100.0,
       "unit": "Ohm cm",
-      "no_field": "stack: substrate"
+      "no_field": "The stack file has no such field for the substrate."
     },
     {
       "name": "back pad, across",
       "value": 240.0,
       "unit": "um",
-      "no_field": "manifest: attach.side is top alone"
+      "no_field": "The technology manifest can name the top side only for joining something."
     },
     {
       "name": "back pad pitch",
       "value": 500.0,
       "unit": "um",
-      "no_field": "the same"
+      "no_field": "The technology manifest can name the top side only for joining something."
     },
     {
       "name": "ball, across",
       "value": 255.0,
       "unit": "um",
-      "no_field": "manifest: external knows wire bond alone"
+      "no_field": "The technology manifest can describe wire bonds to the outside, not balls."
     },
     {
       "name": "copper, heat conductivity",
       "value": 380.0,
       "unit": "W/(m K)",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "copper, expansion",
       "value": 16.5,
       "unit": "ppm/K",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "copper, stiffness",
       "value": 110.0,
       "unit": "GPa",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "copper, Poisson ratio",
       "value": 0.35,
       "unit": "1",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "silicon, heat conductivity",
       "value": 156.0,
       "unit": "W/(m K)",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "silicon, expansion",
       "value": 2.49,
       "unit": "ppm/K",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "silicon, stiffness",
       "value": 130.0,
       "unit": "GPa",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "silicon, Poisson ratio",
       "value": 0.3,
       "unit": "1",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "oxide, heat conductivity",
       "value": 1.3,
       "unit": "W/(m K)",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "oxide, expansion",
       "value": 0.5,
       "unit": "ppm/K",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "oxide, stiffness",
       "value": 70.0,
       "unit": "GPa",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "oxide, Poisson ratio",
       "value": 0.16,
       "unit": "1",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, heat conductivity",
       "value": 0.19,
       "unit": "W/(m K)",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, expansion",
       "value": 20.0,
       "unit": "ppm/K",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, stiffness",
       "value": 3.0,
       "unit": "GPa",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "polymer, Poisson ratio",
       "value": 0.35,
       "unit": "1",
-      "no_field": "stack: material without this property"
+      "no_field": "A material in the stack file has no such property."
     },
     {
       "name": "silicon, front oxide, z = 0 to 2 um",
       "value": 2.0,
       "unit": "um",
-      "no_field": "stack: one dielectric; the kit gives no permittivity for the oxide"
+      "no_field": "The stack file has one insulator only, and the kit gives no permittivity for the oxide."
     }
   ]
 }

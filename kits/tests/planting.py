@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """A copy of a kit's example layout to plant faults in. All sizes in um."""
+import math
+
 import klayout.db as db
 
 
@@ -31,6 +33,17 @@ class Drawing:
     def round(self, layer, x, y, size):
         self.top.shapes(self._index(layer)).insert(self.kit.polygon("round", size, x, y))
 
+    def plus(self, layer, x, y, size):
+        """A plus with the area and the width of a disc."""
+        arm = size * (1 - (1 - math.pi / 4) ** 0.5)
+        for wide, high in ((size, arm), (arm, size)):
+            half = [round(side / 2 / 0.005) * 0.005 for side in (wide, high)]
+            self.box(layer, x - half[0], y - half[1], x + half[0], y + half[1])
+
+    def diamond(self, layer, x, y, size):
+        half = size / 2
+        self.put(layer, db.Region(db.DPolygon([db.DPoint(x - half, y), db.DPoint(x, y + half), db.DPoint(x + half, y), db.DPoint(x, y - half)]).to_itype(self.layout.dbu)))
+
     def via(self, name, x, y, size=None, below=0, above=0):
         """A square cut with its two metals around it. `below` and `above` are taken off one side of a metal."""
         via = next(v for v in self.kit.tech["vias"] if v["emitter_name"] == name)
@@ -45,6 +58,9 @@ class Drawing:
         self.square(kit.die_metal, x, y, pad or kit.die_pad)
         self.round("FrontOpen", x, y, opening or kit.opening)
         self.round("UBM", x, y, ubm or kit.ubm)
+
+    def put(self, layer, region):
+        self.top.shapes(self._index(layer)).insert(region)
 
     def take(self, layer, at, reach=1.0):
         """Take the shapes of a layer near a point out of the layout and return them."""

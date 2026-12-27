@@ -485,7 +485,8 @@
    "source": "https://www.mdpi.com/1996-1944/15/5/1683 (Tables 1, 2 and 7 and text)",
    "says": "Table 1: 25 um high",
    "used_in": [
-    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/connection_stack/layers/0/height"
+    "interconnect/manifest/interconnect_methods.json#/methods/r_pillar/connection_stack/layers/0/height",
+    "libs.tech/chiplet_studio/stackup_fragments/r_pillar.stackup.yaml#/RPillar/height"
    ]
   },
   "bump_pitch": {
@@ -625,7 +626,7 @@
    "value": 380.0,
    "kind": "read",
    "says": "380.0 W/(m K)",
-   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (CC BY; the two-face stack and the material table)",
+   "source": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11356347/unicode (the two-face stack and the material table)",
    "used_in": [
     "facts.json#/facts/7/value"
    ]

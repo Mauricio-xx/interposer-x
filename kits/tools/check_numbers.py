@@ -4,7 +4,8 @@
     python check_numbers.py <kit folder>
 
 A row says where a value comes from: read from a public source, calculated from
-other rows, or invented. Nothing may stand in a file without a row, no row may
+other rows, or invented. The files are the kit's JSON files, the adapter of its
+bump or pillar and the 3D fragment. Nothing may stand in a file without a row, no row may
 disagree with a file, and each formula and each limit between two values is
 worked out again. Layer numbers are names and are not looked at here.
 Exits 1 with findings.
@@ -15,9 +16,11 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 MATHS = {"pi": math.pi, "tan": math.tan, "round": round, "__builtins__": {}}
-NAMES = re.compile(r"/(gds_layer|gds_datatype|major|min_minor)$")  # numbers that are names or versions, not values
-ADAPTER_VALUE = re.compile(r"^interconnect_rules\['(\w+)'\]\s*=\s*([\d.]+)", re.M)
+NAMES = re.compile(r"/(gds_layer|gds_datatype|index|type|major|min_minor)$")  # numbers that are names or versions, not values
+ADAPTER_VALUE = re.compile(r"interconnect_rules\['(\w+)'\]\s*=\s*([\d.]+)\s*(#.*)?")
 EXAMPLE = "example"
 
 
@@ -33,10 +36,27 @@ def _numbers(node, place=""):
         yield place, node
 
 
+def _adapter(text):
+    """The values that an adapter for the assembly checks assigns, and what is wrong with its lines."""
+    values, wrong = {}, []
+    for line in text.splitlines():
+        if "interconnect_rules" in line.split("#")[0]:
+            match = ADAPTER_VALUE.fullmatch(line)
+            if not match:
+                wrong.append(f"cannot read one number from the line '{line.strip()}'; write the value as a plain number, such as 75.0")
+            elif match[1] in values:
+                wrong.append(f"the line '{line.strip()}' sets {match[1]} a second time; keep one of the two lines")
+            else:
+                values[match[1]] = float(match[2])
+    return values, wrong
+
+
 def _document(path):
-    """A JSON file, or the values that an adapter for the assembly checks assigns."""
+    """What a data file says, and what is wrong with its lines."""
     text = path.read_text()
-    return json.loads(text) if path.suffix == ".json" else {key: float(value) for key, value in ADAPTER_VALUE.findall(text)}
+    if path.suffix == ".json":
+        return json.loads(text), []
+    return _adapter(text) if path.suffix == ".drc" else (yaml.safe_load(text), [])
 
 
 def _check_row(key, row, rows):
@@ -72,11 +92,15 @@ def check_numbers(folder):
 
     row_of = {place: key for key, row in rows.items() for place in row["used_in"]}
     found = set()
-    for path in sorted([*folder.rglob("*.json"), *folder.glob("adk/interconnect/*.drc")]):
+    for path in sorted([*folder.rglob("*.json"), *folder.glob("adk/interconnect/*.drc"), *folder.glob("libs.tech/chiplet_studio/stackup_fragments/*.yaml")]):
         relative = path.relative_to(folder)
         if path.name == "provenance.json" or relative.parts[0] == EXAMPLE:
             continue
-        for place, number in _numbers(_document(path)):
+        said, wrong = _document(path)
+        findings += [f"{relative.as_posix()}: {text}" for text in wrong]
+        for place, number in _numbers(said):
+            if path.suffix == ".yaml" and place.endswith("/z") and number == 0:
+                continue  # the reference plane of a 3D fragment
             place = f"{relative.as_posix()}#{place}"
             found.add(place)
             if place not in row_of:

@@ -21,19 +21,21 @@ name = {}
 layer = {}
 (tech["routing_layers"] + tech["vias"]).each do |l|
   name[l["abstract_name"] || l["name"]] = l["emitter_name"]
-  layer[l["emitter_name"]] = input(l["gds_layer"], l["gds_datatype"])
+  layer[l["emitter_name"]] = polygons(l["gds_layer"], l["gds_datatype"])
 end
-extra["layers"].each { |n, gds| layer[n] = input(*gds.split("/").map(&:to_i)) }
+extra["layers"].each { |n, gds| layer[n] = polygons(*gds.split("/").map(&:to_i)) }  # a label is no shape
 if layer.values.all?(&:is_empty?)
   raise "synthetic_si_tsv.drc: the layout has no shape on any layer of this kit, so there is nothing to check. Check that this is the right file."
 end
 
-# The shapes that are not round and "size" across.
+# The shapes that are not round and "size" across. A disc has the least perimeter for
+# its area, so a shape held to the area and to the perimeter of the disc is one.
 def not_round(shapes, size, tol)
   low, high = size - tol, size + tol
   disc = Math::PI / 4
   shapes - shapes.with_bbox_width(low.um, high.um).with_bbox_height(low.um, high.um)
                  .with_area(0.995 * disc * low * low, disc * high * high)
+                 .with_perimeter(0, Math::PI * high)
 end
 
 # Metals: least width (.a) and space (.b).
@@ -58,9 +60,9 @@ end
 keepout = rule["tsv_keepout"]
 # The keep-out is a distance from the via's edge, so it is round at the corners.
 # M1 inside the keep-out of a via must be a piece that reaches that via. A wire
-# of the via's own net that leaves the ring and comes back into it is named too.
+# of the via's own net that leaves the ring and comes back into it is flagged too.
 (layer["M1"] & layer["TSV"].sized(keepout.um).rounded_corners(0, keepout.um, 256)).not_interacting(layer["TSV"])
-  .output("TSV.e", "TSV.e : M1 of another net stays #{keepout} um away from a through via")
+  .output("TSV.e", "TSV.e : M1 stays #{keepout} um away from a through via, except the piece that joins the via")
 
 # Pillar sites: an opening of the front cover on M3 with the under-bump metal over it.
 fab = pillar["fab_params"]
@@ -72,6 +74,7 @@ open.sized((m3_enc - tol).um).not(layer["M3"]).output("PAD.a", "PAD.a : Min. M3 
   .output("PAD.b", "PAD.b : The under-bump metal is the opening grown by #{ubm_enc} um")
 ubm.space((space - near).um, euclidian).output("PAD.c", "PAD.c : Min. space of two pillars is #{space} um")
 not_round(ubm, width, tol).output("PAD.d", "PAD.d : A pillar site is round and #{width} um across")
+not_round(open, fab["passiv_opening_um"], tol).output("PAD.e", "PAD.e : The opening of a pillar site is round and #{fab["passiv_opening_um"]} um across")
 
 # Back pads: an opening of the back cover on BM1.
 back, size, enc, bspace = layer["BackOpen"], rule["back_opening"], rule["back_opening_enclosure"], rule["back_opening_space"]

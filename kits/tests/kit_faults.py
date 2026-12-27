@@ -6,6 +6,8 @@ place left free by the example; the ones on a ball use the ball of net n00.
 A size is wrong by STEP, two steps of the grid, or by ROUND where the deck
 allows for a round shape drawn with 64 points.
 """
+import klayout.db as db
+
 STEP, ROUND = 0.01, 0.05
 
 
@@ -67,15 +69,38 @@ def _bump_sites(kit, x, y):
         d.square(kit.die_metal, x, y, kit.die_pad)
         d.square("FrontOpen", x, y, kit.opening)
         d.square("UBM", x, y, kit.ubm)
+
+    def beside(d):
+        d.bump_site(x, y)
+        d.move("UBM", (x, y), ROUND)
+
+    def plus(layer, size):
+        def plant(d):
+            d.bump_site(x, y)
+            d.take(layer, (x, y))
+            d.plus(layer, x, y, size)
+        return plant
+
+    def island(d):
+        d.bump_site(x, y)
+        opening = d.take("FrontOpen", (x, y))
+        rest = db.Region(db.DBox(x - 0.5, y - 0.5, x + 0.5, y + 0.5).to_itype(d.layout.dbu))
+        # in two halves, cut at the corners of the circle: a file has no holes, and the cut to one could leave the grid
+        for half in (db.DBox(x - 100, y - 100, x, y + 100), db.DBox(x, y - 100, x + 100, y + 100)):
+            d.put("FrontOpen", (opening & db.Region(half.to_itype(d.layout.dbu))) - rest)
     more = 2 * ROUND
     return {
         "metal around the opening too small": ("PAD.a", lambda d: d.bump_site(x, y, pad=kit.die_pad - more)),
-        "under-bump metal too small for its opening": ("PAD.b", lambda d: d.bump_site(x, y, pad=kit.die_pad + more, opening=kit.opening + more)),
-        "under-bump metal too large for its opening": ("PAD.b", lambda d: d.bump_site(x, y, opening=kit.opening - more)),
+        "under-bump metal beside its opening": ("PAD.b", beside),
+        "under-bump metal too small for its opening": ("PAD.b PAD.e", lambda d: d.bump_site(x, y, pad=kit.die_pad + more, opening=kit.opening + more)),
+        "under-bump metal too large for its opening": ("PAD.b PAD.e", lambda d: d.bump_site(x, y, opening=kit.opening - more)),
         "under-bump metal without an opening": ("PAD.b", no_opening),
         "two bumps too close": ("PAD.c", two_sites),
-        "a bump site too large": ("PAD.d", lambda d: d.bump_site(x, y, pad=kit.die_pad + more, opening=kit.opening + more, ubm=kit.ubm + more)),
-        "a square bump site": ("PAD.d", square_site),
+        "a bump site too large": ("PAD.d PAD.e", lambda d: d.bump_site(x, y, pad=kit.die_pad + more, opening=kit.opening + more, ubm=kit.ubm + more)),
+        "a square bump site": ("PAD.d PAD.e", square_site),
+        "under-bump metal like a plus": ("PAD.b PAD.d", plus("UBM", kit.ubm)),
+        "an opening like a plus": ("PAD.b PAD.e", plus("FrontOpen", kit.opening)),
+        "a piece of the cover left in an opening": ("PAD.e", island),
     }
 
 
@@ -84,7 +109,7 @@ def _balls(kit, ball):
         def plant(d):
             d.take("BackOpen", ball)
             getattr(d, form)("BackOpen", *ball, kit.back_open + change)
-            if form == "square" or change > 0:  # metal enough for it
+            if form in ("square", "plus") or change > 0:  # metal enough for it
                 d.square(kit.ball_metal, *ball, kit.back_pad + max(change, 0))
         return plant
     return {
@@ -93,6 +118,9 @@ def _balls(kit, ball):
         # the balls stand at their least pitch, so a larger opening is also too near to the next one
         "the opening of a ball too large": ("BP.b BP.c", opening(ROUND)),
         "a square opening of a ball": ("BP.b", opening(form="square")),
+        # its sharp corners also need more metal than the pad has
+        "an opening of a ball like a diamond": ("BP.a BP.b", opening(form="diamond")),
+        "an opening of a ball like a plus": ("BP.b", opening(form="plus")),
     }
 
 
