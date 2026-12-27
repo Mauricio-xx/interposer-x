@@ -8,6 +8,8 @@ Files a design flow needs to start on Interposer X. No layer, rule or value chan
 
 - The DRC runner takes `--run_dir`, `--threads` and `--mp`, passes KLayout's output on, and gives no
   verdict when the deck did not come to its end. The report lists every rule that ran, OUT.b included.
+- The DRC deck refuses a layout without a shape on any layer of Interposer X. In 0.1.0 and 0.2.0 it calls
+  such a layout clean.
 - The manifest names a wire-bond profile. Its `seal_ring` is now `none`: the cell `sealring` stays in the
   library, but no flow draws it.
 - The method registry moved to `manifest/`, with the two modules that read it for an export beside the

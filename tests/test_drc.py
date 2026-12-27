@@ -4,6 +4,7 @@ alone, on the layout that breaks it."""
 
 import xml.etree.ElementTree as ET
 
+import klayout.db as db
 import pytest
 
 import layouts
@@ -33,6 +34,22 @@ def test_a_layout_without_outline_breaks_both_outline_rules(clean_klayout, tmp_p
     drawing = layouts.Drawing()
     drawing.box("M1", 0, 0, 10, 10)
     assert _check(drawing, tmp_path) == {"OUT.a", "OUT.b"}
+
+
+@pytest.mark.parametrize("layer", [None, (999, 0), (125, 0)], ids=["no shape", "a foreign layer", "the label layer"])
+def test_a_layout_with_nothing_to_check_gets_no_verdict(clean_klayout, tmp_path, capfd, layer):
+    layout = db.Layout()
+    top = layout.create_cell("TOP")
+    if layer:
+        top.shapes(layout.layer(*layer)).insert(db.Box(0, 0, 10000, 10000))
+    layout.write(str(tmp_path / "nothing.gds"))
+    assert run_drc.main(["--path", str(tmp_path / "nothing.gds")]) == 2
+    assert "no shape on any layer of Interposer X" in capfd.readouterr().out
+
+
+def test_a_top_cell_that_is_not_there_gets_no_verdict(clean_klayout, tmp_path):
+    clean = layouts.clean().write(tmp_path / "clean.gds")
+    assert run_drc.main(["--path", str(clean), "--topcell", "MISSING"]) == 2
 
 
 def test_overlapping_bump_sites_are_not_one_site(clean_klayout, tmp_path):
