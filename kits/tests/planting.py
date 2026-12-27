@@ -4,6 +4,8 @@ import math
 
 import klayout.db as db
 
+UNEVEN = 0.15  # um, just more than the decks leave to a circle of 200 um
+
 
 class Drawing:
     def __init__(self, kit, gds):
@@ -46,6 +48,38 @@ class Drawing:
         turn = [(2 * i + 1) * math.pi / 64 for i in range(64)]
         reach = size / 2 / math.cos(math.pi / 64)
         self.put(layer, db.Region(db.DPolygon([db.DPoint(x + round(reach * math.cos(t) / grid) * grid, y + round(reach * math.sin(t) / grid) * grid) for t in turn]).to_itype(self.layout.dbu)))
+
+    def corners(self, layer, x, y, size, count=32):
+        """A circle with too few corners, its sides on the disc."""
+        reach = size / 2 / math.cos(math.pi / count)
+        self._ring(layer, x, y, size, [(reach, 0, (2 * i + 1) * math.pi / count) for i in range(count)])
+
+    def uneven(self, layer, x, y, size, waves):
+        """No circle, though as wide as one along x and along y: for 2 waves an oval on the diagonal, for 3 a rounded triangle."""
+        turns = [2 * math.pi * i / 128 for i in range(128)]
+        start = math.pi / 4 if waves == 2 else 0
+        # a side whose normal points to t is UNEVEN further out or nearer than on the circle
+        self._ring(layer, x, y, size, [(size / 2 + UNEVEN * math.cos(waves * (t - start)), -waves * UNEVEN * math.sin(waves * (t - start)), t) for t in turns])
+
+    def ring(self, layer, x, y, size):
+        """The rim of a circle, 0.025 um wide, with nothing in its middle."""
+        rim = [db.Region(self.kit.polygon("round", across, x, y)) for across in (size + 0.03, size - 0.02)]
+        half = db.DBox(x - size, y - size, x, y + size).to_itype(self.layout.dbu)
+        for part in (half, half.moved(half.width(), 0)):  # a GDS file has no polygon with a hole
+            self.put(layer, (rim[0] - rim[1]) & db.Region(part))
+
+    def oval(self, layer, x, y, size):
+        self.uneven(layer, x, y, size, 2)
+
+    def triangle(self, layer, x, y, size):
+        self.uneven(layer, x, y, size, 3)
+
+    def _ring(self, layer, x, y, size, corners):
+        """A polygon from (distance along the normal, distance along the side, direction of the normal), its middle at (x, y)."""
+        ring = db.DPolygon([db.DPoint(h * math.cos(t) - s * math.sin(t), h * math.sin(t) + s * math.cos(t)) for h, s, t in corners])
+        middle, grid = ring.bbox().center(), self.layout.dbu * 5
+        self.put(layer, db.Region(db.DPolygon([db.DPoint(round((p.x - middle.x + x) / grid) * grid, round((p.y - middle.y + y) / grid) * grid)
+                                               for p in ring.each_point_hull()]).to_itype(self.layout.dbu)))
 
     def diamond(self, layer, x, y, size):
         half = size / 2

@@ -10,6 +10,9 @@ def _common(nets, die_metal, ball_metal):
         "nothing planted": (lambda d: None, nets, {"joined": 64}),
         "the metal of a bump taken away": (lambda d: d.take(die_metal, nets["n25"]["die"]), nets, {"joined": 63, "open": ["n25"], "no_metal": ["die of n25"]}),
         "the metal of a ball taken away": (lambda d: d.take(ball_metal, nets["n25"]["ball"]), nets, {"joined": 63, "open": ["n25"], "no_metal": ["ball of n25"]}),
+        "the opening at a bump taken away": (lambda d: d.take("FrontOpen", nets["n25"]["die"]), nets, {"joined": 63, "open": ["n25"]}),
+        "the UBM of a bump taken away": (lambda d: d.take("UBM", nets["n25"]["die"]), nets, {"joined": 63, "open": ["n25"]}),
+        "the opening at a ball taken away": (lambda d: d.take("BackOpen", nets["n25"]["ball"]), nets, {"joined": 63, "open": ["n25"]}),
         # both pieces of metal now carry one end of each net
         "two balls swapped in the list": (lambda d: None, swapped, {"joined": 62, "open": ["n12", "n34"], "shorted": [["n12", "n34"], ["n12", "n34"]]}),
     }

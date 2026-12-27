@@ -66,15 +66,12 @@ def _bump_sites(kit, x, y):
         d.bump_site(x, y)
         d.take("FrontOpen", (x, y))
 
-    def square_site(d):
-        d.square(kit.die_metal, x, y, kit.die_pad)
-        d.square("FrontOpen", x, y, kit.opening)
-        d.square("UBM", x, y, kit.ubm)
-
-    def around(d):
-        d.square(kit.die_metal, x, y, kit.die_pad)
-        d.around("FrontOpen", x, y, kit.opening)
-        d.around("UBM", x, y, kit.ubm)
+    def site(form):
+        def plant(d):
+            d.square(kit.die_metal, x, y, kit.die_pad)
+            getattr(d, form)("FrontOpen", x, y, kit.opening)
+            getattr(d, form)("UBM", x, y, kit.ubm)
+        return plant
 
     def beside(d):
         d.bump_site(x, y)
@@ -90,7 +87,7 @@ def _bump_sites(kit, x, y):
     def island(d):
         d.bump_site(x, y)
         opening = d.take("FrontOpen", (x, y))
-        rest = db.Region(db.DBox(x - 0.5, y - 0.5, x + 0.5, y + 0.5).to_itype(d.layout.dbu))
+        rest = db.Region(db.DBox(x - 0.025, y + 5, x + 0.025, y + 5.05).to_itype(d.layout.dbu))
         # in two halves, cut at the corners of the circle: a file has no holes, and the cut to one could leave the grid
         for half in (db.DBox(x - 100, y - 100, x, y + 100), db.DBox(x, y - 100, x + 100, y + 100)):
             d.put("FrontOpen", (opening & db.Region(half.to_itype(d.layout.dbu))) - rest)
@@ -103,8 +100,11 @@ def _bump_sites(kit, x, y):
         "under-bump metal without an opening": ("PAD.b", no_opening),
         "two bumps too close": ("PAD.c", two_sites),
         "a bump site too large": ("PAD.d PAD.e", lambda d: d.bump_site(x, y, pad=kit.die_pad + more, opening=kit.opening + more, ubm=kit.ubm + more)),
-        "a square bump site": ("PAD.d PAD.e", square_site),
-        "a site drawn around the disc, no fault": ("", around),
+        "a square bump site": ("PAD.d PAD.e", site("square")),
+        "an oval bump site": ("PAD.d PAD.e", site("oval")),
+        "a bump site like a rounded triangle": ("PAD.d PAD.e", site("triangle")),
+        "a bump site with 32 corners": ("PAD.d PAD.e", site("corners")),
+        "a site drawn around the disc, no fault": ("", site("around")),
         "under-bump metal like a plus": ("PAD.b PAD.d", plus("UBM", kit.ubm)),
         "an opening like a plus": ("PAD.b PAD.e", plus("FrontOpen", kit.opening)),
         "a piece of the cover left in an opening": ("PAD.e", island),
@@ -116,7 +116,7 @@ def _balls(kit, ball):
         def plant(d):
             d.take("BackOpen", ball)
             getattr(d, form)("BackOpen", *ball, kit.back_open + change)
-            if form in ("square", "plus") or change > 0:  # metal enough for it
+            if form not in ("round", "diamond") or change > 0:  # metal enough for it
                 d.square(kit.ball_metal, *ball, kit.back_pad + max(change, 0))
         return plant
     return {
@@ -128,6 +128,12 @@ def _balls(kit, ball):
         # its sharp corners also need more metal than the pad has
         "an opening of a ball like a diamond": ("BP.a BP.b", opening(form="diamond")),
         "an opening of a ball like a plus": ("BP.b", opening(form="plus")),
+        "an oval opening of a ball": ("BP.b", opening(form="oval")),
+        "an opening of a ball like a rounded triangle": ("BP.b", opening(form="triangle")),
+        # so thin that the rules on space and enclosure name it too
+        "the rim of an opening of a ball, not the opening": ("BP.a BP.b BP.c", opening(form="ring")),
+        "an opening of a ball with 32 corners": ("BP.b", opening(form="corners")),
+        "an opening of a ball drawn around the disc, no fault": ("", opening(form="around")),
     }
 
 
@@ -211,9 +217,11 @@ def glass(kit, example):
         hole(d, back=None)
         d.square("TGVBack", x, y, kit.hole_back)
 
-    def around_hole(d):
-        hole(d, form="around", back=None)
-        d.around("TGVBack", x, y, kit.hole_back)
+    def both(form):
+        def plant(d):
+            hole(d, form=form, back=None)
+            getattr(d, form)("TGVBack", x, y, kit.hole_back)
+        return plant
 
     def close_holes(d):
         hole(d)
@@ -240,7 +248,10 @@ def glass(kit, example):
         # the corners of a square also stand farther from the back opening than the taper allows
         "a square hole": ("TGV.a TGV.f", planted(form="square")),
         # both openings drawn alike, since the taper compares one with the other
-        "a hole drawn around the disc, no fault": ("", around_hole),
+        "a hole drawn around the disc, no fault": ("", both("around")),
+        "an oval hole": ("TGV.a TGV.e", both("oval")),
+        "a hole like a rounded triangle": ("TGV.a TGV.e", both("triangle")),
+        "a hole with 32 corners": ("TGV.a TGV.e", both("corners")),
         "two holes too close": ("TGV.b", close_holes),
         "the landing at the back too small": ("TGV.c", planted(below=ROUND)),
         "the landing at the front too small": ("TGV.d", planted(above=ROUND)),

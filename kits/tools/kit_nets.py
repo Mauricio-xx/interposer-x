@@ -4,7 +4,9 @@
 The layout holds no net names. Each net of the list has two places, a bump at a
 die and a ball; both must stand on one piece of metal, and no piece may join
 two nets. Through vias and holes are followed like any other via, so this is
-the check that goes from the die to the ball.
+the check that goes from the die to the ball. At each place the cover must have
+its opening too, and at a die the metal of the bump must lie over it. Where one of
+them is missing, no bump reaches the metal and the net is open.
 """
 from collections import defaultdict
 
@@ -27,7 +29,9 @@ def read_nets(kit, gds, nets):
             extractor.connect(region[via["emitter_name"]], region[emitter[metal]])
     extractor.extract_netlist()
 
-    solid = {metal: db.Region(layout.top_cell().begin_shapes_rec(layout.layer(*kit.layers[metal]))).merged() for metal in (kit.die_metal, kit.ball_metal)}
+    over = {"die": ("FrontOpen", "UBM"), "ball": ("BackOpen",)}
+    solid = {name: db.Region(layout.top_cell().begin_shapes_rec(layout.layer(*kit.layers[name]))).merged()
+             for name in (kit.die_metal, kit.ball_metal, *over["die"], *over["ball"])}
     ends_on = defaultdict(set)  # piece of metal -> the ends that stand on it
     no_metal = []
     for net, place in nets.items():
@@ -37,7 +41,7 @@ def read_nets(kit, gds, nets):
             piece = extractor.probe_net(region[metal], db.DPoint(*place[end])) if solid[metal].covering(spot).count() else None
             if piece is None:
                 no_metal.append(f"{end} of {net}")
-            else:
+            elif all(solid[name].covering(spot).count() for name in over[end]):
                 ends_on[piece.cluster_id].add((net, end))
     joined = {net for ends in ends_on.values() for net in nets if {(net, "die"), (net, "ball")} <= ends}
     shorted = sorted(sorted({net for net, _ in ends}) for ends in ends_on.values() if len({net for net, _ in ends}) > 1)

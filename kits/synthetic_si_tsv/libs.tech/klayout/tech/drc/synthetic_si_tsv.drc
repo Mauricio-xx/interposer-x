@@ -28,16 +28,24 @@ if layer.values.all?(&:is_empty?)
   raise "synthetic_si_tsv.drc: the layout has no shape on any layer of this kit, so there is nothing to check. Check that this is the right file."
 end
 
-# The shapes that are not round and "size" across. A disc has the least perimeter for
-# its area, so a shape held to the area and to the perimeter of the disc is one. Half a
-# per cent is left for the corners of a drawn circle. How wide it may be, corners
-# included, is the size and the round_allowance of the rules file.
+# The shapes that are not round and "size" across. A shape is round when it holds its
+# middle and its whole edge lies between two circles around it. The circles leave room for
+# a circle drawn with 64 corners or more, inside or around the true one, and for the
+# round_allowance of the rules file. What stays between them is not told from a circle.
 def not_round(shapes, size, tol)
   low, high = size - tol, size + tol
-  disc = Math::PI / 4
-  shapes - shapes.with_bbox_width(low.um, high.um).with_bbox_height(low.um, high.um)
-                 .with_area(0.995 * disc * low * low, disc * high * high)
-                 .with_perimeter(0, 1.005 * Math::PI * high)
+  flat = Math.cos(Math::PI / 64)  # the sides of 64 corners on a circle come this much nearer to its middle
+  wrong = polygon_layer
+  shapes.data.each_merged do |shape|
+    drawn = shape.to_dtype(dbu)
+    box = drawn.bbox
+    good = [box.width, box.height].all? { |across| across > low && across < high } &&
+           drawn.inside?(box.center) &&
+           drawn.each_point_hull.all? { |corner| corner.distance(box.center) <= high / 2 / flat } &&
+           drawn.each_edge.all? { |side| side.euclidian_distance(box.center) >= low / 2 * flat }
+    wrong.data.insert(shape) unless good
+  end
+  wrong
 end
 
 # Metals: least width (.a) and space (.b).
