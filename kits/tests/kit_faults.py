@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """The planted faults of the three kits: name -> (the rules that must fire, how to draw it).
 
-Exactly the named rules must fire, no others; one entry is no fault and names none. Each fault is drawn at (x, y), a
-place left free by the example; the ones on a ball use the ball of net n00.
+Exactly the named rules must fire, no others; an entry that names none is no fault.
+Each fault is drawn at (x, y), a place left free by the example; the ones on a ball
+use the ball of net n00.
 A size is wrong by STEP, two steps of the grid, or by ROUND where the deck
 allows for a round shape drawn with 64 points.
 """
@@ -196,8 +197,8 @@ def glass(kit, example):
     rules, half = kit.extra["rules"], kit.landing / 2
     space = next(v["min_cut_spacing_um"] for v in kit.tech["vias"] if v["emitter_name"] == "TGV")
 
-    def hole(d, at=(x, y), front=kit.hole, back=kit.hole_back, off_axis=0.0, square=False, below=0.0, above=0.0):
-        (d.square if square else d.round)("TGV", *at, front)
+    def hole(d, at=(x, y), front=kit.hole, back=kit.hole_back, off_axis=0.0, form="round", below=0.0, above=0.0):
+        getattr(d, form)("TGV", *at, front)
         if back:
             d.round("TGVBack", at[0] + off_axis, at[1], back)
         for metal, less in (("BM1", below), ("M1", above)):
@@ -209,6 +210,10 @@ def glass(kit, example):
     def square_back(d):
         hole(d, back=None)
         d.square("TGVBack", x, y, kit.hole_back)
+
+    def around_hole(d):
+        hole(d, form="around", back=None)
+        d.around("TGVBack", x, y, kit.hole_back)
 
     def close_holes(d):
         hole(d)
@@ -233,7 +238,9 @@ def glass(kit, example):
         # the landing is the least one, so a wider hole also breaks its enclosure and its taper
         "a hole too wide": ("TGV.a TGV.c TGV.d TGV.f", planted(front=kit.hole + 4 * ROUND)),
         # the corners of a square also stand farther from the back opening than the taper allows
-        "a square hole": ("TGV.a TGV.f", planted(square=True)),
+        "a square hole": ("TGV.a TGV.f", planted(form="square")),
+        # both openings drawn alike, since the taper compares one with the other
+        "a hole drawn around the disc, no fault": ("", around_hole),
         "two holes too close": ("TGV.b", close_holes),
         "the landing at the back too small": ("TGV.c", planted(below=ROUND)),
         "the landing at the front too small": ("TGV.d", planted(above=ROUND)),

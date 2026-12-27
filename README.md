@@ -2,12 +2,13 @@
 
 A collection of open design kits (PDKs) for interposers that do not exist. Every kit here is
 invented: its process is fictional, its layers, dimensions and limits were chosen for the kit, and
-nothing drawn with it can be fabricated. None of them describes the process of a foundry. The kits in
-`kits/` take some of their values from open publications, which each kit names; in synthetic_si_tsv and
-synthetic_rdl these include rules of the wires. The authors of the publications had no part in the kits and
-did not approve them. The collection is
-a personal project of its author, not a product or an offer of IHP, the research institute whose open
-design kits are mentioned here.
+nothing drawn with it can be fabricated. None of them describes the process of a foundry. One example uses a
+real interposer kit instead, IntM4TM2, with [an invented die](#a-test-on-another-interposer).
+
+The kits in `kits/` take some of their values from open publications, which each kit names; in
+synthetic_si_tsv and synthetic_rdl these include rules of the wires. The authors of the publications had no
+part in the kits and did not approve them. The collection is a personal project of its author, not a product
+or an offer of IHP, the research institute whose open design kits are mentioned here.
 
 ## Why it exists
 

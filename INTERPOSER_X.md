@@ -31,7 +31,7 @@ It is useful for:
   and nothing about manufacturing.
 - The package is not made of data only. The rule deck, the ADK adapters and the cell library are
   scripts; the layers, limits, stack and routing description are data.
-- Of a chiplet design flow, only single steps were run on it: a router and the assembly rules, on
+- Of a chiplet design flow, only single steps were run on it: the router OpenROAD and the assembly rules, on
   [an example of two dies](examples/interposer_x_two_dies/README.md). The layout of that example was
   drawn with a script of this repository.
 - It is the same kind of interposer as OpenIntM4TM2: silicon, with four aluminium metals on one face
