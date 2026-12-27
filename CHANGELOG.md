@@ -12,7 +12,8 @@ Files a design flow needs to start on Interposer X. No layer, rule or value chan
   verdict when the deck did not come to its end. The report lists every rule that ran, OUT.b included.
 - The manifest names a wire-bond profile. Its `seal_ring` is now `none`: the cell `sealring` stays in the
   library, but no flow draws it.
-- The method registry moved to `interconnect/manifest/`, and the ADK registry names the kit's folder.
+- The method registry moved to `manifest/`, with the two modules that read it for an export beside the
+  cells, so one folder serves as the interposer and as the interconnect kit. The ADK registry names it.
 
 The versions below are versions of Interposer X.
 

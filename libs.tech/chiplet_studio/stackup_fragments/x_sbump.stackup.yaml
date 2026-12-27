@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Process X solder bump 3D stackup fragment (fictional, illustrative only).
-# Heights mirror the connection_stack of x_sbump in interconnect/manifest/interconnect_methods.json.
+# Heights mirror the connection_stack of x_sbump in manifest/interconnect_methods.json.
 #
 # z = 0 is the top of the interposer's TM. A viewer adds attachment_surface_z_um of
 # libs.tech/interposer_x_stack.json to place the ball in the whole stack.

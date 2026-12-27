@@ -56,9 +56,10 @@ files with each other.
 | `libs.tech/interposer_x_stack.json` | Physical stack: substrate, metals, dielectric, passivation |
 | `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the DRC deck with its runner |
 | `libs.tech/klayout/python/interposer_x_pycells/` | `InterposerX` cell library: bondpad, bumppad, sealring |
+| `libs.tech/klayout/python/*.py` | Two modules an export tool imports, copied unchanged; see `COPIED.md` there |
 | `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
-| `interconnect/manifest/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
+| `manifest/interconnect_methods.json` | Interconnect method registry with the `x_sbump` solder bump |
 | `adk/` | Assembly DRC adapters `interposer_x` and `x_sbump`, and their registry |
 | `tests/` | The pytest suite |
 

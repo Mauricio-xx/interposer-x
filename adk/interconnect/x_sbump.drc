@@ -2,7 +2,7 @@
 #
 # Process X solder bump interconnect adapter (fictional, illustrative only).
 #
-# The numbers are the x_sbump method of interconnect/manifest/interconnect_methods.json
+# The numbers are the x_sbump method of manifest/interconnect_methods.json
 # in this repository. No layer is named here: the IXN rules run on the
 # attachment region the interposer adapter exposes.
 

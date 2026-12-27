@@ -24,7 +24,7 @@ from conftest import ROOT
 ADK = ROOT / "libs.tech/adk"
 TECH = ROOT / "libs.tech/klayout/tech"
 MANIFEST = ADK / "technology.json"
-REGISTRY = ROOT / "interconnect/manifest/interconnect_methods.json"
+REGISTRY = ROOT / "manifest/interconnect_methods.json"
 PYCELLS = ROOT / "libs.tech/klayout/python/interposer_x_pycells/__init__.py"
 RULE_VALUES = ROOT / "libs.tech/klayout/tech/drc/rule_decks/x_sbump_rules.json"
 DECK_READ = re.compile(r"\b(?:input|polygons)\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)")
@@ -278,3 +278,10 @@ def test_the_adk_registry_names_both_adapters():
     method, anchor = _method()
     assert set(registry["adapters"]) == {anchor["adk_attachment_adapter"], method["adapter"]}
     assert all((ROOT / "adk" / path).is_file() for path in registry["adapters"].values())
+
+
+def test_the_copied_modules_are_the_recorded_bytes():
+    folder = ROOT / "libs.tech/klayout/python"
+    recorded = dict(re.findall(r"\| `(\w+\.py)` \| `([0-9a-f]{64})` \|", (folder / "COPIED.md").read_text(encoding="utf-8")))
+    assert set(recorded) == {path.name for path in folder.glob("*.py")}
+    assert {name: hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in recorded} == recorded
