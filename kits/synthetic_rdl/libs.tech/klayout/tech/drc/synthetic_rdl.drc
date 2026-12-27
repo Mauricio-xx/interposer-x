@@ -33,6 +33,8 @@ end
 # middle and its whole edge lies between two circles around it. The circles leave room for
 # a circle drawn with 64 corners or more, inside or around the true one, and for the
 # round_allowance of the rules file. What stays between them is not told from a circle.
+# A circle must also keep its width along x and along y: one whose corners are turned away
+# from the axes can be refused, though it is drawn properly.
 def not_round(shapes, size, tol)
   low, high = size - tol, size + tol
   flat = Math.cos(Math::PI / 64)  # the sides of 64 corners on a circle come this much nearer to its middle

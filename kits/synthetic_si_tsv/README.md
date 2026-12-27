@@ -67,5 +67,6 @@ The through via is drawn as a square and stands for a round one.
   comes back into them.
 - Between M1 and the silicon there are 2 um of oxide. The stack file has one insulator only, polyimide, and
   the kit gives no permittivity for the oxide, so a capacitance to the silicon cannot be taken from it.
+- The rule deck can refuse a circle that is drawn properly when its corners are turned away from the axes.
 
 How to run it: [the page of the three kits](../README.md#running).

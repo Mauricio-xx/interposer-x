@@ -67,5 +67,6 @@ a body that carries the wires.
 - The mold body is in no file but [facts.json](facts.json): no format used here has a place for it.
 - The shift of dies in the mold, warpage and heat were not looked at.
 - There is no rule for vias on top of each other.
+- The rule deck can refuse a circle that is drawn properly when its corners are turned away from the axes.
 
 How to run it: [the page of the three kits](../README.md#running).

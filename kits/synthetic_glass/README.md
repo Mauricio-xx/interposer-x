@@ -64,5 +64,6 @@ them need care:
 - A tapered hole has no field in the routing file, which knows one width. The second width is in the
   values of the rule deck and in [facts.json](facts.json).
 - Cracking, warpage and heat, which matter for glass, were not looked at.
+- The rule deck can refuse a circle that is drawn properly when its corners are turned away from the axes.
 
 How to run it: [the page of the three kits](../README.md#running).
