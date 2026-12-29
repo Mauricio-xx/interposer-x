@@ -2,11 +2,13 @@
 """The system files against the dies, the kits, the wires that are kept and the README."""
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 import yaml
-from check_status import EXPECTED, differences
+from check_run import EXPECTED
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -105,29 +107,48 @@ def test_the_readme_names_the_tools_that_are_fetched():
     assert sorted(re.findall(r"^\| (\S+) \| `([0-9a-f]{40})` \|", README, re.M)) == sorted(fetched)
 
 
-def _status(*changes):
-    """A status with the expected results, but for (check, old result, new result or None for no such row)."""
-    checks = [{"kind": kind, "word": word, "decides": True} for kind, word in EXPECTED.elements()]
-    for kind, old, new in changes:
-        row = next(check for check in checks if (check["kind"], check["word"]) == (kind, old))
-        row["word"] = new
-    return {"signed": {"checks": [check for check in checks if check["word"]]}}
+def _run(folder, status=(), finding=None, moved=False, wires=True):
+    """A run folder as run.sh leaves it, good but for: the results (row, new result or None for no such row), a problem
+    that a step found, a wire that was moved."""
+    checks = [{"kind": kind, "origin": origin, "word": word, "decides": True} for kind, origin, word in EXPECTED.elements()]
+    checks.append({"kind": "chiplet.drc", "origin": "declared", "word": "NOT_DECLARED", "decides": False})
+    for kind, word in status:
+        next(check for check in checks if check["kind"] == kind)["word"] = word
+    nets = _json(HERE / "wires" / f"{DESIGNS[0]}.json")["nets"]
+    nets[3]["segments"][0]["x1"] += moved
+    for net in nets:
+        net["vias"] = [{**via, "bottom_layer": via["between"][0], "top_layer": via["between"][1]} for via in net["vias"]]
+    files = {"status.json": {"signed": {"checks": [check for check in checks if check["word"]]}},
+             "design/runs/one/run/manifest.json": {"stages": [{"id": "spec"}, {"id": "gds", "design_finding": finding}]},
+             "design/runs/one/run/pnr/traces.json": {"nets": nets}}
+    for name, content in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(json.dumps(content), encoding="utf-8")
+    return subprocess.run([sys.executable, "-B", HERE / "check_run.py", folder, DESIGNS[0] if wires else "new"],
+                          capture_output=True, text=True, check=False)
 
 
-def test_the_expected_results_are_accepted():
-    assert differences(_status()) == []
+def test_a_good_run_is_accepted(tmp_path):
+    result = _run(tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert _json(tmp_path / "wires.json")["nets"] == _json(HERE / "wires" / f"{DESIGNS[0]}.json")["nets"]
 
 
-@pytest.mark.parametrize("change", [("chiplet.drc", "PASS", "FAIL"), ("interposer.drc", "PASS", "FAIL"),
-                                    ("assembly.drc", "PASS", None), ("assembly.lvs", "PASS", "FAIL"),
-                                    ("assembly.lvs", "PASS", "NOT_DECLARED"), ("chiplet.lvs", "NOT_DECLARED", "FAIL")])
-def test_another_result_is_named(change):
-    kind, _, _ = change
-    lines = differences(_status(change))
-    assert lines and all(kind in line for line in lines)
+@pytest.mark.parametrize("change, told", [
+    ({"status": [("chiplet.drc", "FAIL")]}, "chiplet.drc run_here FAIL"),
+    ({"status": [("chiplet.lvs", "FAIL")]}, "chiplet.lvs declared FAIL"),
+    ({"status": [("interposer.drc", "FAIL")]}, "interposer.drc run_here FAIL"),
+    ({"status": [("assembly.drc", None)]}, "expected and not there: assembly.drc run_here PASS"),
+    ({"status": [("assembly.lvs", "NOT_DECLARED")]}, "assembly.lvs run_here NOT_DECLARED"),
+    ({"finding": "gds: a bump was moved"}, "a step found a problem: gds: a bump was moved"),
+    ({"moved": True}, "other wires than those kept"),
+    ({"wires": False}, "other wires than those kept")])
+def test_a_bad_run_is_refused(tmp_path, change, told):
+    result = _run(tmp_path, **change)
+    assert result.returncode == 1 and told in result.stdout
 
 
-def test_a_row_that_does_not_decide_is_not_judged():
-    status = _status()
-    status["signed"]["checks"].append({"kind": "chiplet.drc", "word": "NOT_DECLARED", "decides": False})
-    assert differences(status) == []
+def test_run_sh_ends_as_the_judge_does():
+    """`set -e` and the judge as the last command: the exit code of run.sh is the judge's."""
+    lines = (HERE / "run.sh").read_text(encoding="utf-8").splitlines()
+    assert "set -eu" in lines and lines[-1] == 'python3 -B "$HERE/check_run.py" "$OUT" "$DESIGN"'

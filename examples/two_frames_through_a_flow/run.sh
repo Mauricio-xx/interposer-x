@@ -4,6 +4,10 @@
 # of its checks and its wires with those kept here. The README says what has to be there before.
 set -eu
 [ $# = 2 ] || { sed -n '3,4s/^# //p' "$0"; exit 2; }
+# The tools read many variables, some of which put another program or folder in the place of the one fetched here. So
+# this script starts itself again with these few alone.
+[ "${ONLY_THESE:-}" = "$0" ] || exec env -i ONLY_THESE="$0" HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" \
+    XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}" OPENROAD="${OPENROAD:-}" PDK_ROOT="${PDK_ROOT:-}" bash "$0" "$@"
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
 T=$HERE/tools
@@ -47,7 +51,6 @@ export CHIPLET_FLOW_ASSEMBLY_LVS=$T/bin/assembly-lvs PYTHONPATH=$T/chiplet-flow/
 export PATH=$T/bin:$T/venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1 LC_ALL=C.UTF-8
 export KLAYOUT_HOME=$T/home XDG_CONFIG_HOME=$T/home  # no settings of the user's own
 export NIX_CONFIG="extra-experimental-features = nix-command"  # the line above hides the user's nix.conf, which may hold this
-unset KLAYOUT_PATH PDK ADK_TOOLS_ROOT GDS_TO_KICAD_ROOT CHIPLET_KICAD_PLUGIN_ROOT
 
 # The flow writes into its records which programs it ran. This is the list it takes them from.
 grep -E '^NIX_(OPENROAD|SG13G2_PDK)_OUTPATH=' "$T/adk-tools/staging.pin" > "$OUT/pins"
@@ -78,9 +81,6 @@ packaging-flow run "$DESIGN.chiplet" --workspace "$OUT" --tier full --no-review 
 echo "the flow ended with exit $code; its log is $OUT/run.log"
 [ $code = 26 ] || { echo "exit 26 was expected: finished without a review, and not every check has a result" >&2; exit 1; }
 RUN=$(echo "$OUT"/design/runs/*/run)
-packaging-flow verify-status "$RUN" || true  # for the reader; the next lines judge
+packaging-flow verify-status "$RUN" || true  # for the reader; the last line judges
 packaging-flow verify-status "$RUN" --json > "$OUT/status.json" || true
-bad=0
-python3 -B "$HERE/check_status.py" "$OUT/status.json" || bad=1
-python3 -B "$REPO/examples/interposer_x_dense/compare_wires.py" "$RUN/pnr/traces.json" "$HERE/wires/$DESIGN.json" || bad=1
-exit $bad
+python3 -B "$HERE/check_run.py" "$OUT" "$DESIGN"

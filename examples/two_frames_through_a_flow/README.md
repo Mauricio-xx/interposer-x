@@ -51,7 +51,7 @@ On each of them:
 | `wires/` | The wires and vias that the router gave |
 | `get_tools.sh` | Fetches the tools at their commits and installs them in `tools/` |
 | `run.sh` | Takes one design through the flow and compares its results with those kept here |
-| `check_status.py` | The results that the checks of a run have to give |
+| `check_run.py` | Judges a run: its checks, its steps and its wires |
 | `test_two_frames.py` | Compares the system files with the dies, the kits, the wires and this page |
 
 `pytest examples/two_frames_through_a_flow` runs the tests. They need none of the tools.
@@ -107,14 +107,17 @@ examples/two_frames_through_a_flow/run.sh synthetic_rdl out_rdl
 ```
 
 `run.sh` first prints which OpenROAD, KLayout, router and design kit it uses. It stops with a sentence when one of them
-is missing or is not the one that ADK-Tools names. Each run takes one to two minutes and writes everything into the new
+is missing or is not the one that the tools name; of KLayout it compares the version only. Each run takes one to two minutes and writes everything into the new
 folder it is given. Then it should print:
 
 1. `the flow ended with exit 26`: the run is finished, without a review, and not every check has a result;
 2. a table of the checks. PASS for the DRC of both dies, of the interposer and of the assembly, and for the LVS of the
    assembly. NOT_DECLARED for the LVS of both dies, for the reason above;
-3. `the checks have the results that the README lists`;
-4. `{"nets_kept": 17, "nets_new": 17, "different": []}`: every net has the wires kept here.
+3. `the checks have the results that the README lists, and all 17 nets the wires kept here`.
 
-`run.sh` ends with exit 0 only when all four hold. To run a design on another kit, put its `.chiplet` file here under the
-name of the kit's folder in `kits/`, and the wires of its first run into `wires/`.
+`run.sh` ends with exit 0 only then. Otherwise it names each result that is not as expected, each problem that a step
+found and each net with other wires.
+
+To run these dies on another kit, put a system file here under the name of the kit's folder in `kits/`. The first run
+finds no wires to compare with, and writes its own to `wires.json` in its folder. Look at them, copy the file to
+`wires/` under the name of the design, and add a column to the table above.
