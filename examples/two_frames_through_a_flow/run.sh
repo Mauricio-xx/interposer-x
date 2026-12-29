@@ -13,6 +13,8 @@ KIT=$REPO/kits/$DESIGN  # a design has the name of its kit; Interposer X is the 
 [ -d "$KIT" ] || KIT=$REPO
 INTERCONNECT=$KIT/interconnect
 [ -d "$INTERCONNECT" ] || INTERCONNECT=$KIT
+ID=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["id"])' "$KIT/libs.tech/adk/technology.json")
+[ "$ID" = "$DESIGN" ] || { echo "no kit is named $DESIGN: $KIT/libs.tech/adk/technology.json names $ID" >&2; exit 2; }
 [ -d "$T" ] || { echo "$T is not there: start get_tools.sh first" >&2; exit 2; }
 stop() { echo "$1. The README says how to get it." >&2; exit 2; }
 pinned() { sed -n "s/^NIX_$1_OUTPATH=\"\(.*\)\"$/\1/p" "$T/adk-tools/staging.pin"; }
