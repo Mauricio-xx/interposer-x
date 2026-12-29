@@ -36,8 +36,9 @@ without wires. On each of the three kits:
 
 What was not done:
 
-- **No kit here went through a chiplet design flow.** The example was routed and drawn with the
-  scripts in `tools/`.
+- **synthetic_si_tsv and synthetic_glass did not go through a chiplet design flow.**
+  [One small design](../examples/two_frames_through_a_flow/README.md) on synthetic_rdl did, with development versions
+  of the tools and without its balls. The example in each kit was routed and drawn with the scripts in `tools/`.
 - synthetic_si_tsv and synthetic_glass are not complete packages. The package check of
   [chiplet-system-spec](https://github.com/IHP-GmbH/chiplet-system-spec) v2026.12.1 has three sets: for
   geometry and assembly (A), for automated design (B) and for analysis (C). These two pass none of them.
@@ -49,8 +50,10 @@ What was not done:
 - synthetic_rdl has these entries, without the current limits. It is written in version 2.0 of the package
   format, which no released tool reads yet, and it says of its balls only that they are there.
 - A layout export that takes the interposer from its kit, as the KiCad export of the design flow does, refuses
-  all three. It needs the layer sheet, which the first two could add, and the outer connection. Version 1 of the
-  package format knows only wire bonds there, and these kits reach the outside through balls on the back.
+  synthetic_si_tsv and synthetic_glass. It needs the layer sheet, which they could add, and the outer connection.
+  Version 1 of the package format knows only wire bonds there, and these kits reach the outside through balls on the
+  back. Version 2.0 lets a package say that its outer connection is not described, as synthetic_rdl does, and a
+  development version of the export takes that kit.
 - The first two have no board template for KiCad, and no layer file for KLayout. Each kit's page lists its layers.
 - Their bumps name no die technology, and a flow that looks for one mounts no die on them.
 - Nothing was simulated: no signal, no heat, no warpage.

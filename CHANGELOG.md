@@ -13,6 +13,8 @@ their own.
   100 um. Its manifest uses version 2.0 of the package format; no released tool reads it yet.
 - The assembly checks must take the kit's distances, so IHP-Open-ADK v2026.12.1 refuses synthetic_rdl
   and Interposer X.
+- `examples/two_frames_through_a_flow`: two designs, one on Interposer X and one on synthetic_rdl, that went through
+  the steps of a chiplet design flow, with the commits of its tools and the commands. The tools are not released yet.
 - One DRC runner and one tool for the KiCad template serve every kit. For Interposer X nothing changes but the
   comment on top of its KiCad rules file.
 

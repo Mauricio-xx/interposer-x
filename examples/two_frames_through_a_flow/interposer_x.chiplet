@@ -1,0 +1,39 @@
+# Two stand-in dies, pads and no circuit, flipped onto Interposer X, the carrier of a fictional process.
+format_version: "1.4"
+_metadata:
+  finalize_required: true
+  finalizer: "packaging-flow run"
+assembly:
+  name: ix_two_frames
+  description: "Two SG13G2 pad frames on Interposer X with its solder bump, fifteen links and two rails; no wire-bond pads"
+  units: um
+interposer:
+  adapter: interposer_x
+system:
+  carrier: {technology: interposer_x, top_cell: IX_CARRIER, size: [3150, 1800]}
+  dies:
+    - {id: U1, die: inputs/dies/IX_FRAME_A, at: [900, 900], rotation: 0, method: x_sbump, admission: admission.json}
+    - {id: U2, die: inputs/dies/IX_FRAME_B, at: [2250, 900], rotation: 0, method: x_sbump, admission: admission.json}
+  links:
+    - {a: "U1.d[0]", b: "U2.d[4]", net: d00}
+    - {a: "U2.d[3]", b: "U1.d[1]", net: d01}
+    - {a: "U1.d[2]", b: "U2.d[2]", net: d02}
+    - {a: "U2.d[1]", b: "U1.d[3]", net: d03}
+    - {a: "U1.d[4]", b: "U2.d[0]", net: d04}
+    - {a: "U2.d[5]", b: "U1.d[5]", net: d05}
+    - {a: "U1.d[6]", b: "U2.d[6]", net: d06}
+    - {a: "U2.d[7]", b: "U1.d[7]", net: d07}
+    - {a: "U1.d[8]", b: "U2.d[8]", net: d08}
+    - {a: "U2.d[9]", b: "U1.d[9]", net: d09}
+    - {a: "U1.d[10]", b: "U2.d[10]", net: d10}
+    - {a: "U2.d[11]", b: "U1.d[11]", net: d11}
+    - {a: "U1.d[12]", b: "U2.d[12]", net: d12}
+    - {a: "U2.d[13]", b: "U1.d[13]", net: d13}
+    - {a: "U1.d[14]", b: "U2.d[14]", net: d14}
+  rails:
+    - {name: VDD, class: power, ports: [U1.VDD, U2.VDD]}
+    - {name: VSS, class: ground, ports: [U1.VSS, U2.VSS]}
+flow:
+  packaging_flow:
+    route: {tech: interposer_x, interconnect_adapter: x_sbump}
+    checks: {template: signoff}

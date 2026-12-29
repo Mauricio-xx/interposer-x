@@ -31,12 +31,12 @@ It is useful for:
   and nothing about manufacturing.
 - The package is not made of data only. The rule deck, the ADK adapters and the cell library are
   scripts; the layers, limits, stack and routing description are data.
-- One system went through a chiplet design flow on it, with a development version of the tools that is not
-  released, so you cannot repeat that run yet. The system was two dies with pads and no circuit, joined by 17
-  nets. The run went from the system file to the comparison of the drawn connections with the intended ones
+- [One system](examples/two_frames_through_a_flow/README.md) went through a chiplet design flow on it, with
+  development versions of the tools that are not released, so you cannot repeat that run yet. The system was two dies
+  with pads and no circuit, joined by 17 nets. The run went from the system file to the comparison of the drawn connections with the intended ones
   (assembly LVS), and nobody reviewed or signed it. It had no metal fill, no seal ring, no wire-bond pads and no
   files for a fab, so it says nothing about those.
-- The files of that run are not in this repository. The examples here, [two dies](examples/interposer_x_two_dies/README.md)
+- The other two examples, [two dies](examples/interposer_x_two_dies/README.md)
   and [a denser one](examples/interposer_x_dense/README.md), were drawn with scripts of this repository, and only
   single steps of a flow were run on them.
 - It is the same kind of interposer as OpenIntM4TM2: silicon, with four aluminium metals on one face

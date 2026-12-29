@@ -1,0 +1,39 @@
+# Two stand-in dies, pads and no circuit, on the synthetic organic layers kit, an invented process without a substrate.
+format_version: "1.4"
+_metadata:
+  finalize_required: true
+  finalizer: "packaging-flow run"
+assembly:
+  name: organic_two_frames
+  description: "Two SG13G2 pad frames 120 um apart on the synthetic organic layers kit with its pillar, fifteen links and two rails; no way out"
+  units: um
+interposer:
+  adapter: synthetic_rdl
+system:
+  carrier: {technology: synthetic_rdl, top_cell: RDL_CARRIER, size: [3120, 1800]}
+  dies:
+    - {id: U1, die: inputs/dies/IX_FRAME_A, at: [900, 900], rotation: 0, method: r_pillar, admission: admission.json}
+    - {id: U2, die: inputs/dies/IX_FRAME_B, at: [2220, 900], rotation: 0, method: r_pillar, admission: admission.json}
+  links:
+    - {a: "U1.d[0]", b: "U2.d[4]", net: d00}
+    - {a: "U2.d[3]", b: "U1.d[1]", net: d01}
+    - {a: "U1.d[2]", b: "U2.d[2]", net: d02}
+    - {a: "U2.d[1]", b: "U1.d[3]", net: d03}
+    - {a: "U1.d[4]", b: "U2.d[0]", net: d04}
+    - {a: "U2.d[5]", b: "U1.d[5]", net: d05}
+    - {a: "U1.d[6]", b: "U2.d[6]", net: d06}
+    - {a: "U2.d[7]", b: "U1.d[7]", net: d07}
+    - {a: "U1.d[8]", b: "U2.d[8]", net: d08}
+    - {a: "U2.d[9]", b: "U1.d[9]", net: d09}
+    - {a: "U1.d[10]", b: "U2.d[10]", net: d10}
+    - {a: "U2.d[11]", b: "U1.d[11]", net: d11}
+    - {a: "U1.d[12]", b: "U2.d[12]", net: d12}
+    - {a: "U2.d[13]", b: "U1.d[13]", net: d13}
+    - {a: "U1.d[14]", b: "U2.d[14]", net: d14}
+  rails:
+    - {name: VDD, class: power, ports: [U1.VDD, U2.VDD]}
+    - {name: VSS, class: ground, ports: [U1.VSS, U2.VSS]}
+flow:
+  packaging_flow:
+    route: {interconnect_adapter: r_pillar}
+    checks: {template: signoff}

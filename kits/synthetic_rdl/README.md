@@ -70,10 +70,13 @@ The pins of M1 to M4 are on datatype 2 of the metal, such as 610/2. In KLayout,
 - Planted faults, each found by its rule.
 - The assembly checks of IHP-Open-ADK on two dies, good and with faults. They ran with a development version
   that takes the kit's own distances. Two dies 100 um apart pass, and 99 um apart they do not.
+- [Two dies joined by 17 nets](../../examples/two_frames_through_a_flow/README.md), through the steps of a chiplet
+  design flow, with development versions of its tools: no fault found by the kit's rule deck and by the assembly
+  checks, and all nets as intended.
 
 ## What was not run, and limits
 
-- It did not go through a chiplet design flow.
+- In that design flow no net reached a ball. No tool of the flow knows a pad on the lowest metal yet.
 - Its manifest is written in version 2.0 of the package format, which no released tool reads yet. The pillar is
   said to fit dies of ihp-sg13g2; this is invented too. There are no current limits, and the balls are named
   in one sentence, because the format has no place for them. See [the page of the three kits](../README.md).

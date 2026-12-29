@@ -1,0 +1,13 @@
+{
+ "about": "The admission of U1 and U2, named by their die rows in the two system files beside this one.",
+ "reason": "pad frame: an ihp-sg13g2 die with pads and no circuit, written by chiplet-die-flow pad-frame",
+ "scope": "placement, routing and composition of this assembly; no fab, electrical or functional statement",
+ "not_verified": [
+  "a circuit on the die",
+  "die DRC",
+  "die LVS",
+  "ESD protection on any pad",
+  "the joint on the die's TopMetal2 pads",
+  "the die's thickness"
+ ]
+}

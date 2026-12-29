@@ -1,0 +1,132 @@
+{
+  "format": "chiplet_die_flow.pad_frame",
+  "version": 1,
+  "top_cell": "IX_FRAME_B",
+  "pdk": "ihp-sg13g2",
+  "die_um": [
+    "1200",
+    "1200"
+  ],
+  "pad_centre_inset_um": "150",
+  "pads": [
+    {
+      "name": "d[0]",
+      "side": "E",
+      "at_um": 300,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[1]",
+      "side": "E",
+      "at_um": 450,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[2]",
+      "side": "E",
+      "at_um": 600,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[3]",
+      "side": "E",
+      "at_um": 750,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[4]",
+      "side": "E",
+      "at_um": 900,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[5]",
+      "side": "N",
+      "at_um": 300,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[6]",
+      "side": "N",
+      "at_um": 450,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[7]",
+      "side": "N",
+      "at_um": 600,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[8]",
+      "side": "N",
+      "at_um": 750,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[9]",
+      "side": "N",
+      "at_um": 900,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[10]",
+      "side": "S",
+      "at_um": 300,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[11]",
+      "side": "S",
+      "at_um": 450,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[12]",
+      "side": "S",
+      "at_um": 600,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[13]",
+      "side": "S",
+      "at_um": 750,
+      "direction": "OUTPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "d[14]",
+      "side": "S",
+      "at_um": 900,
+      "direction": "INPUT",
+      "role": "SIGNAL"
+    },
+    {
+      "name": "VDD",
+      "side": "W",
+      "at_um": 450,
+      "direction": "INOUT",
+      "role": "POWER"
+    },
+    {
+      "name": "VSS",
+      "side": "W",
+      "at_um": 750,
+      "direction": "INOUT",
+      "role": "GROUND"
+    }
+  ]
+}

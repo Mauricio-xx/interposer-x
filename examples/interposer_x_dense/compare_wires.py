@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Compare a new route of the dense design with the wires kept here, net by net.
+"""Compare a new route of the dense design, or of another one, with the wires that are kept, net by net.
 
-    python compare_wires.py <traces.json>
+    python compare_wires.py <traces.json> [<wires.json>]
 
-<traces.json> is what `interposer-pnr route` writes. Two nets are the same when
+<traces.json> is what `interposer-pnr route` writes. <wires.json> are the wires of another design, kept in the
+same form. Two nets are the same when
 they have the same wires, with layer, ends and width, and the same vias, with
 place, layers and size. The order does not count, nor which end of a wire comes
 first. A via of the kit's own size is written without a size, by the router and
@@ -43,7 +44,7 @@ def differences(new, kept):
 
 
 if __name__ == "__main__":
-    kept = json.loads((HERE / "wires.json").read_text())["nets"]
+    kept = json.loads(Path(sys.argv[2] if len(sys.argv) > 2 else HERE / "wires.json").read_text())["nets"]
     new = wires_of(json.loads(Path(sys.argv[1]).read_text()))
     different = differences(new, kept)
     print(json.dumps({"nets_kept": len(kept), "nets_new": len(new), "different": different}))
