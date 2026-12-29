@@ -2,11 +2,12 @@
 """The ADK assembly DRC on Interposer X, through this repository's adapters.
 
 The adapters are selected by id through ``$ADK_REGISTRY_DIR`` pointing at
-``adk/``, so the ADK itself is used unchanged. A known-good two-die assembly is
-clean, and each known-bad one breaks the rules it is drawn to break, no others.
+``adk/``, and the distances come from the kit's own file, so the ADK itself is
+used unchanged. A known-good two-die assembly is clean, and each known-bad one
+breaks the rules it is drawn to break, no others.
 Interposer X's own deck runs on the same layouts, to show what it cannot see.
-These tests need an ADK checkout, named by ``ADK_ROOT``; without one they are
-skipped and say so.
+These tests need an ADK checkout that takes such a file, named by ``ADK_ROOT``;
+without one they are skipped and say so.
 """
 
 import json
@@ -25,19 +26,24 @@ import run_drc
 from repository import ROOT
 
 ADK_ROOT = Path(os.environ["ADK_ROOT"]) if os.environ.get("ADK_ROOT") else None
+RUNNER = "klayout/drc/run_drc.py"
+TAKES_OWN_RULES = ADK_ROOT is not None and "--assembly-rules" in (ADK_ROOT / RUNNER).read_text()
 pytestmark = [pytest.mark.adk,
               pytest.mark.skipif(ADK_ROOT is None, reason="ADK_ROOT names no ADK checkout")]
+needs_own_rules = pytest.mark.skipif(
+    not TAKES_OWN_RULES, reason="the ADK at ADK_ROOT does not take the distances of a kit")
+RULES = ROOT / json.loads((ROOT / "libs.tech/adk/technology.json").read_text())["assembly_rules"]["path"]
 
 DIE = 1000.0
 INTERPOSER = (0.0, 0.0, 3000.0, 1600.0)
 
 
 def _asm_b():
-    return json.loads((ADK_ROOT / "config/rule_params.json").read_text())["rules"]["ASM_b"]
+    return json.loads(RULES.read_text())["rules"]["ASM_b"]
 
 
 def _asm_g():
-    return json.loads((ADK_ROOT / "config/rule_params.json").read_text())["rules"]["ASM_g"]
+    return json.loads(RULES.read_text())["rules"]["ASM_g"]
 
 
 def _bond_pad(d, cx, cy):
@@ -83,8 +89,8 @@ def _place_die(drawing, name, box, pad_openings=()):
     drawing.top.insert(db.DCellInstArray(die, db.DTrans(box[0], box[1])))
 
 
-def _run(tmp_path, drawing, boundaries, interconnect=True, die_pads=()):
-    """Marker count per rule. Fails when ASM.g was reported as not applicable."""
+def _start(tmp_path, drawing, boundaries, interconnect=True, die_pads=(), own_rules=True):
+    """The finished run of the ADK, and the report it was told to write."""
     for i, box in enumerate(boundaries):
         _place_die(drawing, f"die{i}_plain", box, die_pads)
     gds = drawing.write(tmp_path / "assembly.gds")
@@ -95,15 +101,22 @@ def _run(tmp_path, drawing, boundaries, interconnect=True, die_pads=()):
                     for i, (x0, y0, x1, y1) in enumerate(boundaries)]}
     (tmp_path / "assembly.boundaries.json").write_text(json.dumps(manifest))
     report = tmp_path / "assembly_adk.lyrdb"
-    cmd = [sys.executable, str(ADK_ROOT / "klayout/drc/run_drc.py"), "--path", str(gds),
+    cmd = [sys.executable, str(ADK_ROOT / RUNNER), "--path", str(gds),
            "--interposer-adapter", "interposer_x", "--report", str(report),
            "--run_dir", str(tmp_path / "run"), "--threads", "1"]
+    if own_rules:
+        cmd += ["--assembly-rules", str(RULES)]
     if interconnect:
         cmd += ["--interconnect-adapter", "x_sbump"]
     env = {**os.environ, "ADK_REGISTRY_DIR": str(ROOT / "adk"), "XDG_CONFIG_HOME": str(tmp_path / "xdg")}
+    return subprocess.run(cmd, env=env, timeout=600, capture_output=True, text=True), report
+
+
+def _run(*args, **kwargs):
+    """Marker count per rule. Fails when ASM.g was reported as not applicable."""
     # The runner exits 0 when clean and 1 with findings, but 1 also when it
     # refuses its inputs, so a report must exist and agree with the status.
-    run = subprocess.run(cmd, env=env, timeout=600, capture_output=True, text=True)
+    run, report = _start(*args, **kwargs)
     assert report.exists(), run.stderr
     root = ET.parse(report).getroot()
     rules = {c.findtext("name").strip("'"): c.findtext("description") for c in root.findall("categories/category")}
@@ -121,22 +134,37 @@ def test_the_registry_resolves_both_adapters(clean_klayout, tmp_path):
         assert f"{adapter}\t{ROOT / 'adk'}" in listed, listed
 
 
+@needs_own_rules
 def test_a_good_assembly_is_clean(clean_klayout, tmp_path):
     assert _run(tmp_path, *_assembly(gap=2 * _asm_b())) == {}
 
 
-def test_dies_too_close(clean_klayout, tmp_path):
-    assert set(_run(tmp_path, *_assembly(gap=_asm_b() / 2))) == {"ASM.b"}
+@needs_own_rules
+@pytest.mark.parametrize("gap, expected", [(_asm_b() - 1, {"ASM.b"}), (_asm_b(), set())],
+                         ids=["1 um too close", "at the smallest distance"])
+def test_two_dies_at_the_distance_of_the_kit(clean_klayout, tmp_path, gap, expected):
+    assert set(_run(tmp_path, *_assembly(gap=gap))) == expected
 
 
+def test_the_distances_of_the_kit_are_never_left_out_in_silence(clean_klayout, tmp_path):
+    """Started without the kit's file, an ADK of any version stops and names what is missing."""
+    run, report = _start(tmp_path, *_assembly(gap=2 * _asm_b()), own_rules=False)
+    assert run.returncode != 0 and "--assembly-rules" in run.stdout + run.stderr
+    # v2026.12.1 leaves a report behind; it names no rule, so nobody can take it for a clean one.
+    assert not report.exists() or not ET.parse(report).getroot().findall("categories/category")
+
+
+@needs_own_rules
 def test_a_wire_bond_pad_too_close_to_a_die(clean_klayout, tmp_path):
     assert set(_run(tmp_path, *_assembly(gap=2 * _asm_b(), bond_pad_space=_asm_g() - 1))) == {"ASM.g"}
 
 
+@needs_own_rules
 def test_a_wire_bond_pad_at_the_least_distance(clean_klayout, tmp_path):
     assert _run(tmp_path, *_assembly(gap=2 * _asm_b(), bond_pad_space=_asm_g())) == {}
 
 
+@needs_own_rules
 def test_wire_bond_pads_are_not_held_to_the_bump_pitch(clean_klayout, tmp_path):
     drawing, dies = _assembly(gap=2 * _asm_b())
     for y in (800, 800 + 0.7 * layouts.BUMP_PITCH):
@@ -144,18 +172,22 @@ def test_wire_bond_pads_are_not_held_to_the_bump_pitch(clean_klayout, tmp_path):
     assert _run(tmp_path, drawing, dies) == {}
 
 
+@needs_own_rules
 def test_a_pad_of_a_die_is_not_a_pad_of_the_interposer(clean_klayout, tmp_path):
     assert _run(tmp_path, *_assembly(gap=2 * _asm_b()), die_pads=[(100.0, 100.0)]) == {}
 
 
+@needs_own_rules
 def test_bumps_closer_than_the_method_pitch(clean_klayout, tmp_path):
     assert set(_run(tmp_path, *_assembly(gap=2 * _asm_b(), close_bump=True))) == {"IXN.b", "IXN.e"}
 
 
+@needs_own_rules
 def test_without_the_interconnect_adapter_the_bump_pitch_is_not_checked(clean_klayout, tmp_path):
     assert _run(tmp_path, *_assembly(gap=2 * _asm_b(), close_bump=True), interconnect=False) == {}
 
 
+@needs_own_rules
 def test_a_bump_across_a_die_edge(clean_klayout, tmp_path):
     assert set(_run(tmp_path, *_assembly(gap=2 * _asm_b(), straddling_bump=True))) == {"ASM.f"}
 

@@ -68,6 +68,16 @@ def test_the_seal_ring_cuts_are_the_via_rules():
         name: (via.size, via.space) for name, via in layouts.VIAS.items()}
 
 
+@pytest.mark.parametrize("key, layer", [("pad_metal_shape", "TM"), ("passivation_opening_shape", "PadOpen")])
+def test_bumppad_draws_the_shapes_the_package_states(key, layer):
+    manifest = json.loads((ROOT / "libs.tech/adk/technology.json").read_text(encoding="utf-8"))
+    drawing, cell = _place("bumppad", {})
+    drawn = db.Region(cell.begin_shapes_rec(drawing.layout.layer(*layouts.LAYERS[layer]))).merged()
+    box = drawn.bbox()
+    assert drawn.count() == 1 and drawn.is_box() and box.width() == box.height()
+    assert manifest["attach"]["landings"]["x_sbump"][key] == "square"
+
+
 def test_bumppad_is_one_bump_site():
     drawing, cell = _place("bumppad", {})
     assert _bbox(drawing, cell, "PadOpen").width() == layouts.BUMP_OPENING

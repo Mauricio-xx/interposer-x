@@ -10,8 +10,8 @@ the nets cross. Nothing here can be fabricated.
 - The 25 nets are joined and none is shorted, read back from the drawing by `read_nets.py`.
 - The design rule check (DRC), which tests the widths, spaces and overlaps of what is drawn, finds
   nothing. Its rules are the rule deck of Interposer X.
-- The assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) v2026.12.1, without a
-  change to them, find nothing. They look at the places of the dies and at their bumps.
+- The assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) find nothing, without a
+  change to them. They look at the places of the dies and at their bumps.
 - Each fault that `faults.py` plants is found by its own rule, or by the net check.
 
 ## What it does not show

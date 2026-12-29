@@ -1,0 +1,14 @@
+{
+  "description": "Assembly rules of Interposer X, which describes no real process.",
+  "version": "0.3",
+  "rules": {
+    "ASM_b": 120.0,
+    "ASM_e": 10000.0,
+    "ASM_g": 200.0
+  },
+  "rule_descriptions": {
+    "ASM_b": "Smallest distance between two dies in um. Invented.",
+    "ASM_e": "Smallest area of a die in um2. The number IHP-Open-ADK uses, stated here because this file is used whole.",
+    "ASM_g": "Smallest distance from the edge of a die to a wire-bond pad in um. The number IHP-Open-ADK uses, stated here because this file is used whole."
+  }
+}

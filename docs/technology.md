@@ -170,13 +170,22 @@ ring by itself, and the cell is there for a layout drawn by hand.
 ## Adapters for the assembly design kit (ADK)
 
 The [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) holds the assembly rules. These files tell
-it about Interposer X:
+it about Interposer X, and give it the distances of this kit in place of its own:
 
+- `libs.tech/adk/assembly_rules.json`: the three numbers of the table below. The ADK's checks take the file with
+  `--assembly-rules`. The adapter stops them when they are started without it, so the ADK's own 200 um between two dies
+  is never used in its place. IHP-Open-ADK v2026.12.1 does not know that option and stops.
 - `adk/interposer/interposer_x.drc`: `chiplet_attachment_input` = UBM and PadOpen intersection. It
-  changes no limit of the ADK's own rules (`drc_rules`). `wire_bond_pad_input` = PadOpen without UBM, for the rule ASM.g.
+  sets no limit itself. `wire_bond_pad_input` = PadOpen without UBM, for the rule ASM.g.
 - `adk/interconnect/x_sbump.drc`: the three IXN keys from the table above.
 - `adk/registry.json`: an `adk-registry` 1.0 file that registers both ids and the folder of this kit, for
   `$ADK_REGISTRY_DIR`, so the ADK itself changes nothing.
+
+| Rule | Value |
+|---|---|
+| Smallest distance between two dies (ASM_b) | 120 um, invented |
+| Smallest area of a die (ASM_e) | 10000 um2, the number the ADK uses |
+| Smallest distance from the edge of a die to a wire-bond pad (ASM_g) | 200 um, the number the ADK uses |
 
 ## What the tests prove
 
@@ -189,7 +198,8 @@ it about Interposer X:
 3. The layer sheet, the `.lyp`, the descriptor and the decks agree, and the manifest's occupied
    pairs are recomputed by a test in the repository, which `measured_by` names.
 4. The ADK assembly DRC, selected with `--interposer-adapter interposer_x` and
-   `--interconnect-adapter x_sbump` through `$ADK_REGISTRY_DIR`, gives the expected verdicts on
+   `--interconnect-adapter x_sbump` through `$ADK_REGISTRY_DIR`, and with the kit's `--assembly-rules`, gives the
+   expected verdicts on
    good two-die layouts and on four with one fault each. The test draws them, each with the file that
    lists the die outlines. The deck of this repository, on a good one and on the three without a
    wire-bond pad fault, reports only the bumps that are too close, because it knows no dies.

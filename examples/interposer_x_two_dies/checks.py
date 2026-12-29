@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Run the rule deck of Interposer X, or the assembly checks of the ADK, on a layout and read the report."""
+import json
 import os
 import subprocess
 import sys
@@ -8,6 +9,13 @@ from collections import Counter
 from pathlib import Path
 
 from draw import INTERPOSER_X
+
+
+ADK_RUNNER = Path(os.environ["ADK_ROOT"]).resolve() / "klayout/drc/run_drc.py" if os.environ.get("ADK_ROOT") else None
+# Why the assembly checks cannot run here, or None.
+NO_ASSEMBLY_CHECKS = ("ADK_ROOT names no ADK checkout" if ADK_RUNNER is None else
+                      None if "--assembly-rules" in ADK_RUNNER.read_text() else
+                      "the ADK at ADK_ROOT does not take the distances of a kit")
 
 
 def _check(runner, gds, folder, *options, **environment):
@@ -31,7 +39,8 @@ def own_deck(gds, folder):
 
 
 def assembly_checks(gds, folder):
-    """The copy of the ADK is the one ADK_ROOT names."""
-    return _check(Path(os.environ["ADK_ROOT"]).resolve() / "klayout/drc/run_drc.py", gds, folder,
+    """The copy of the ADK is the one ADK_ROOT names, the distances are those of Interposer X."""
+    package = json.loads((INTERPOSER_X / "libs.tech/adk/technology.json").read_text())
+    return _check(ADK_RUNNER, gds, folder, "--assembly-rules", str(INTERPOSER_X / package["assembly_rules"]["path"]),
                   "--interposer-adapter", "interposer_x", "--interconnect-adapter", "x_sbump",
                   "--run_dir", str(folder / "run"), "--threads", "1", ADK_REGISTRY_DIR=str(INTERPOSER_X / "adk"))

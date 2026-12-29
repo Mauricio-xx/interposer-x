@@ -169,7 +169,7 @@
       "ASM_b",
       "ASM_e"
     ],
-    "parity_scope": "The values of the assembly rules stay in config/rule_params.json of the ADK; this file only names them.",
+    "parity_scope": "The values of the assembly rules are this kit's own, in libs.tech/adk/assembly_rules.json; this file only names them.",
     "notes": "A check made from this file while routing is a first filter; the DRC decks decide."
   },
   "fab": {

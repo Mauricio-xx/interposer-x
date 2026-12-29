@@ -5,7 +5,7 @@
 
 Writes the system file ix_dense.chiplet, the pad list of each die as a router
 reads it, and pads.json, the same pads where they stand on the interposer. The
-dies stand 200 um apart, the least the assembly rules allow. Heights and the
+dies stand 200 um apart, the least that the ADK's own rules allow. Heights and the
 size of the pads come from the files of Interposer X.
 """
 import json

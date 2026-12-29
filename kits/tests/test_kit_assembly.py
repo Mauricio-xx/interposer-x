@@ -133,8 +133,10 @@ def test_own_distances_are_never_left_out_in_silence(adk, own, tmp_path):
     assembly = Assembly(own.kit)
     assembly.draw_dies_and_balls()
     run = _run(adk, own.folder, own.kit, assembly.write(tmp_path), tmp_path, "--interconnect-adapter", own.kit.method)
-    assert run.returncode != 0 and not (tmp_path / "assembly.lyrdb").exists()
-    assert "--assembly-rules" in run.stdout + run.stderr
+    assert run.returncode != 0 and "--assembly-rules" in run.stdout + run.stderr
+    # v2026.12.1 leaves a report behind; it names no rule, so nobody can take it for a clean one.
+    report = tmp_path / "assembly.lyrdb"
+    assert not report.exists() or not ET.parse(report).getroot().findall("categories/category")
 
 
 def test_a_die_too_small(adk, case, assembly, tmp_path):

@@ -5,7 +5,6 @@ They draw the layout from the wires kept here. None of them runs the router.
 """
 import copy
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -15,7 +14,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "interposer_x_two_dies")]
 
-from checks import assembly_checks, own_deck  # noqa: E402  (found through the line above)
+from checks import NO_ASSEMBLY_CHECKS, assembly_checks, own_deck  # noqa: E402  (found through the line above)
 from compare_wires import differences, wires_of  # noqa: E402
 from draw import Drawing, Kit  # noqa: E402
 from make_design import write  # noqa: E402
@@ -85,7 +84,7 @@ def test_the_rule_deck_finds_nothing(layout, tmp_path):
 
 
 @pytest.mark.adk
-@pytest.mark.skipif(not os.environ.get("ADK_ROOT"), reason="ADK_ROOT names no ADK checkout")
+@pytest.mark.skipif(NO_ASSEMBLY_CHECKS is not None, reason=str(NO_ASSEMBLY_CHECKS))
 def test_the_assembly_checks_find_nothing(layout, tmp_path):
     assert assembly_checks(layout, tmp_path)[1] == {}
 

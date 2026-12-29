@@ -2,7 +2,7 @@
 
 Two dies on [Interposer X](../../INTERPOSER_X.md), an invented interposer, which is a carrier that joins
 several dies. Each die has 16 x 16 pads, 150 um apart, with a bump (a solder ball) on every pad, and the dies
-stand 200 um apart, the least that the assembly rules allow. There are 256 nets, each a pair of pads to be
+stand 200 um apart, the least that the rules of IHP-Open-ADK allow; Interposer X itself allows 120 um. There are 256 nets, each a pair of pads to be
 joined, one of each die. The rows are reversed, so the nets cross. Nothing here can be fabricated.
 
 [The example of two dies](../interposer_x_two_dies/README.md) is the small one, with planted faults. This one
@@ -17,7 +17,7 @@ not public yet.
   rules are the rule deck of Interposer X.
 - Every pad has its metal, its opening in the cover and the metal of its bump, one over the other. Without one of
   them its net would count as open.
-- The assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) v2026.12.1 find nothing. They
+- The assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) find nothing. They
   look at the places of the dies and at their bumps.
 - The wires can be made again and compared, net by net, with those kept here.
 

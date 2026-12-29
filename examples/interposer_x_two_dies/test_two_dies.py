@@ -5,7 +5,6 @@ The good layout passes all of them, and each planted fault is named by its own
 rule. The assembly checks need a checkout of the ADK, named by ADK_ROOT.
 """
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -14,7 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from checks import assembly_checks, own_deck  # noqa: E402  (found through the line above)
+from checks import NO_ASSEMBLY_CHECKS, assembly_checks, own_deck  # noqa: E402  (found through the line above)
 from draw import HERE, Drawing, Kit  # noqa: E402
 from faults import FAULTS  # noqa: E402
 from read_nets import read_nets  # noqa: E402
@@ -83,7 +82,7 @@ def test_the_rule_deck_does_not_see_an_open_net(tmp_path):
 
 
 @pytest.mark.adk
-@pytest.mark.skipif(not os.environ.get("ADK_ROOT"), reason="ADK_ROOT names no ADK checkout")
+@pytest.mark.skipif(NO_ASSEMBLY_CHECKS is not None, reason=str(NO_ASSEMBLY_CHECKS))
 @pytest.mark.parametrize("fault", ASSEMBLY)
 def test_the_assembly_checks(fault, tmp_path):
     gds = _draw(tmp_path, fault)

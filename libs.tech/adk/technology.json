@@ -1,6 +1,6 @@
 {
   "schema": "technology-package",
-  "schema_version": "1.1",
+  "schema_version": "2.0",
   "id": "interposer_x",
   "roles": [
     "carrier"
@@ -22,18 +22,25 @@
     "variants": {
       "base": {
         "path": "libs.tech/adk/routing/interposer_x.routing_tech.json",
-        "sha256": "79f055156d7bbece39540758d0954b51d548d7eb36d45690cd9fd92cc1c2502d"
+        "sha256": "74308bc44387b2b2b03e4f9f1a5f07726d0cf5c058a77ce72dfe38f0de4d12ca"
       }
     }
   },
   "stack": {
     "path": "libs.tech/interposer_x_stack.json"
   },
+  "outline_layer": "Outline",
   "attach": {
     "side": "top",
     "methods": [
       "x_sbump"
-    ]
+    ],
+    "landings": {
+      "x_sbump": {
+        "pad_metal_shape": "square",
+        "passivation_opening_shape": "square"
+      }
+    }
   },
   "external": {
     "wire_bond": {
@@ -44,6 +51,13 @@
       }
     },
     "default_profile": "interposer_x_wire_bond_v0"
+  },
+  "adapters": {
+    "interposer": "interposer_x",
+    "interconnect": "x_sbump"
+  },
+  "assembly_rules": {
+    "path": "libs.tech/adk/assembly_rules.json"
   },
   "occupied_pairs": {
     "state": "measured",

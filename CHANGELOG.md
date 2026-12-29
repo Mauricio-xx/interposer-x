@@ -5,10 +5,14 @@ their own.
 
 ## Not released yet
 
+- Interposer X states its own distance between two dies, 120 um, invented like its other values. Before, the 200 um of
+  IHP-Open-ADK held. It also states its adapters, its outline layer and the shape of its pads, in version 2.0 of the
+  package format, which no released tool reads yet.
 - synthetic_rdl, revision 0.1.0, is described as a package that a design flow can take: layer file, KiCad template,
   runner of its rule deck, pin layers, outline layer, the shape of its pads, and its own distance between dies,
   100 um. Its manifest uses version 2.0 of the package format; no released tool reads it yet.
-- The assembly checks must take the kit's distances, so IHP-Open-ADK v2026.12.1 refuses synthetic_rdl.
+- The assembly checks must take the kit's distances, so IHP-Open-ADK v2026.12.1 refuses synthetic_rdl
+  and Interposer X.
 - One DRC runner and one tool for the KiCad template serve every kit. For Interposer X nothing changes but the
   comment on top of its KiCad rules file.
 

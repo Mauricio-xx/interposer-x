@@ -34,7 +34,7 @@ PATH_KEYS = [
     ("layer_properties", "lyp"), ("layer_properties", "lyt"), ("stack", "path"),
     ("drc", "main_deck"), ("drc", "deck_folder"), ("drc", "runner"),
     ("kicad_template", "board"), ("kicad_template", "project"), ("kicad_template", "rules"),
-    ("em_limits", "path"),
+    ("em_limits", "path"), ("assembly_rules", "path"),
 ]
 
 
@@ -186,6 +186,26 @@ def test_the_attach_methods_are_the_registrys_for_this_carrier():
             if anchor["adk_attachment_adapter"] == _manifest()["id"]}
     methods = sorted(name for name, method in registry["methods"].items() if method["fab_anchor"] in ours)
     assert methods and _manifest()["attach"]["methods"] == methods
+
+
+def test_the_adapters_are_the_ones_the_registries_name():
+    method, anchor = _method()
+    assert _manifest()["adapters"] == {"interposer": anchor["adk_attachment_adapter"], "interconnect": method["adapter"]}
+    assert list(_manifest()["attach"]["landings"]) == _manifest()["attach"]["methods"]
+
+
+def test_the_outline_layer_is_the_profiles():
+    external = _manifest()["external"]
+    profile = _json(ROOT / external["wire_bond"]["profiles"][external["default_profile"]])
+    assert f"{_manifest()['outline_layer']}.drawing" == profile["gds_layers"]["boundary"]
+
+
+def test_the_assembly_rules_are_the_ones_the_document_and_the_descriptor_name():
+    rules = _json(ROOT / _manifest()["assembly_rules"]["path"])
+    assert set(rules["rule_descriptions"]) == set(rules["rules"]) >= set(_descriptor()["inloop_drc"]["assembly_rule_keys"])
+    document = (ROOT / "docs/technology.md").read_text(encoding="utf-8")
+    rows = {key: float(value) for key, value in re.findall(r"\((ASM_\w)\) \| ([\d.]+) um", document)}
+    assert rows == rules["rules"]
 
 
 def test_every_attach_method_names_the_dies_it_mounts():

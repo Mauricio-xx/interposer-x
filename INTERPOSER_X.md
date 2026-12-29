@@ -67,6 +67,7 @@ files with each other.
 | `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py`, which does the same for another kit with `--kit` |
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
 | `manifest/interconnect_methods.json` | The ways to join a die to the interposer; here one, the `x_sbump` solder bump |
+| `libs.tech/adk/assembly_rules.json` | How near two dies may stand, how small a die may be, and how near a die a wire-bond pad may stand |
 | `adk/` | Two short scripts (adapters) that give the assembly rules the layers and limits of this kit, and their registry |
 | `examples/interposer_x_two_dies/` | Two dies, routed and drawn, with their checks |
 | `examples/interposer_x_dense/` | Two dies with 256 nets, their wires, and the commands that route them again with a router that is not public yet |
@@ -85,7 +86,8 @@ pip install "git+https://github.com/IHP-GmbH/chiplet-system-spec@v2026.12.1#subd
 ```
 
 The last line installs `chiplet_format_io`, whose technology package validator the tests run. It also reads
-the system files of the examples. Without it those tests are skipped.
+the system files of the examples. Without it those tests are skipped. The validator of v2026.12.1 does not read
+this package, which is written in version 2.0 of the format, so the test of the package is skipped with it too.
 
 ## Using it in KLayout and KiCad
 
@@ -131,7 +133,9 @@ the ones in this tree.
 The tests marked `adk` run the assembly rules of the ADK on small two-die layouts that the tests
 draw. Some are good, one of them with wire-bond pads nearer to each other than bumps may be. The others have
 one fault each: dies too close, bumps too close, a bump across a die edge, a wire-bond pad too close to a
-die. They need a copy of the ADK and are skipped without one:
+die. They need a copy of the ADK that takes the distances of a kit, and are skipped without one. No released
+version does yet. With v2026.12.1 one test runs, and shows that the checks stop there and do not go on with the ADK's
+own distances:
 
 ```
 git clone --branch v2026.12.1 https://github.com/IHP-GmbH/IHP-Open-ADK ../IHP-Open-ADK

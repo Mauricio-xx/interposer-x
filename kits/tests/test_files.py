@@ -247,7 +247,7 @@ def test_the_kicad_template_is_the_one_the_tool_writes(package):
 def test_the_package_check_passes_the_sets_a_flow_needs(package):
     """Set C needs current limits, which the kit does not state. The balls are the one thing the check says it did not look at."""
     library = pytest.importorskip("chiplet_format_io.technology_package", reason="chiplet_format_io is not installed")
-    if not hasattr(library, "read_landing"):
+    if library.SUPPORTED_TECHNOLOGY_PACKAGE_VERSION.startswith("1."):
         pytest.skip("this chiplet_format_io does not read packages of 2.x")
     report = library.check_package(package.folder)
     assert (report.passes("A"), report.passes("B")) == (True, True)

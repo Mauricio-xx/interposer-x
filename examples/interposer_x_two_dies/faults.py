@@ -141,7 +141,7 @@ FAULTS = {
     "GRID.a": off_grid,
     # faults of the assembly: a die outline moved or added, the wires and bumps stay as they are
     "ASM.a": lambda d: d.dies.update(extra=[1150.0, 700.0, 1350.0, 900.0]),
-    "ASM.b": lambda d: d.dies["U2"].__setitem__(0, 1390.0),
+    "ASM.b": lambda d: d.dies["U2"].__setitem__(0, 1310.0),
     "ASM.e": lambda d: d.dies.update(extra=[100.0, 1505.0, 190.0, 1595.0]),
     "ASM.f": lambda d: d.dies["U1"].__setitem__(2, 1000.0),
     # and a pad added on the interposer
