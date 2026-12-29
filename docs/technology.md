@@ -82,7 +82,8 @@ Routing pitch is minimum width plus minimum space.
 | V2 | 1.0 x 1.0 | 1.0 | 0.3 | 0.3 | 0.4 ohm/cut |
 | TV | 2.0 x 2.0 | 2.0 | 0.5 | 1.0 | 0.1 ohm/cut |
 
-Electromigration limits, for checks of the current:
+Electromigration limits, for checks of the current. They hold for the average direct current at 100 degrees
+Celsius, for a life of 10 years with 0.1 percent failures. The limits and these conditions are invented:
 
 | Layer or via | Current limit |
 |---|---|

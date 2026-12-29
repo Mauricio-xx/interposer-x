@@ -3,6 +3,15 @@
 The versions below are releases of this repository and of Interposer X. The kits in `kits/` have a revision of
 their own.
 
+## 0.3.1
+
+No layer, rule or limit changed.
+
+- `libs.tech/adk/em_limits.json`, the current limits of Interposer X, has the form that the supply check of the
+  router reads. That check refuses the file of 0.3.0. The limits now state the temperature and the life they hold
+  for, invented like the limits.
+- `kits/README.md` says that a layout export which takes the interposer from its kit refuses the three kits.
+
 ## 0.3.0
 
 Files a design flow needs to start on Interposer X. No layer, rule or value changed.

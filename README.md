@@ -54,7 +54,7 @@ interposer of IHP. The closed die, of which only a name, a size and a list of pa
 
 ## Versions
 
-Version 0.3.0 is the first release of the collection, and Interposer X has the same number in it. The tags
+The collection begins with version 0.3.0, and Interposer X has the number of the collection. The tags
 `v0.1.0` and `v0.2.0` hold Interposer X alone. The kits in `kits/` have their own revision, in their
 `technology.json`; it is 0.0.1 for each. [CHANGELOG.md](CHANGELOG.md) says what changed. To use a kit in a
 test, name a tag or a commit, so that the result can be repeated.

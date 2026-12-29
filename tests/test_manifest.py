@@ -222,8 +222,23 @@ def test_the_stack_metals_are_the_descriptors():
 def test_the_em_limits_name_every_layer_and_via():
     limits = _json(ROOT / _manifest()["em_limits"]["path"])
     descriptor = _descriptor()
-    assert set(limits["layers"]) == {layer["emitter_name"] for layer in descriptor["routing_layers"]}
-    assert set(limits["vias"]) == {via["emitter_name"] for via in descriptor["vias"]}
+    assert set(limits["metal"]) == {layer["emitter_name"] for layer in descriptor["routing_layers"]}
+    assert set(limits["cut"]) == {via["emitter_name"] for via in descriptor["vias"]}
+
+
+def test_the_em_limits_have_the_form_the_supply_check_reads():
+    """interposer-pnr takes these keys and no other, and refuses a file that lacks one."""
+    limits = _json(ROOT / _manifest()["em_limits"]["path"])
+    assert set(limits) == {"schema_version", "conditions", "applicability", "applicability_note", "source",
+                           "metal", "cut"}
+    assert limits["schema_version"] == "1.0"
+    assert set(limits["conditions"]) == {"temperature_c", "lifetime_years", "failure_fraction_percent", "current"}
+    assert limits["conditions"]["current"] == "average"
+    assert limits["applicability"] == "assumed" and "invented" in limits["applicability_note"]
+    assert set(limits["source"]) == {"document", "revision", "section", "page"}
+    assert limits["source"]["revision"] == _version()
+    assert all(set(row) == {"dc_avg_ma_per_um"} for row in limits["metal"].values())
+    assert all(set(row) == {"dc_avg_ma_per_cut"} for row in limits["cut"].values())
 
 
 def test_the_kicad_template_is_the_one_the_tool_writes():

@@ -10,5 +10,5 @@ authors:
     given-names: Mauricio
 repository-code: "https://github.com/Mauricio-xx/synthetic-interposer-pdks"
 license: Apache-2.0
-version: "0.3.0"  # the release of this repository; Interposer X has the same number, the kits in kits/ their own revision
-date-released: "2026-12-27"
+version: "0.3.1"  # the release of this repository; Interposer X has the same number, the kits in kits/ their own revision
+date-released: "2027-01-02"

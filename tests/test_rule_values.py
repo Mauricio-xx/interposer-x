@@ -54,8 +54,8 @@ def test_the_doc_via_table_is_the_descriptors():
 def test_the_doc_current_limits_are_the_em_limits():
     table = sources.doc_table("Layer or via")
     limits = _json("libs.tech/adk/em_limits.json")
-    expected = {name: limit["j_max_ma_per_um"] for name, limit in limits["layers"].items()}
-    expected |= {name: limit["i_max_ma_per_cut"] for name, limit in limits["vias"].items()}
+    expected = {name: limit["dc_avg_ma_per_um"] for name, limit in limits["metal"].items()}
+    expected |= {name: limit["dc_avg_ma_per_cut"] for name, limit in limits["cut"].items()}
     assert {name: sources.numbers(cells[0])[0] for name, cells in table.items()} == expected
 
 

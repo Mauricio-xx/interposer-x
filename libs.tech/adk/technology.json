@@ -5,7 +5,7 @@
   "roles": [
     "carrier"
   ],
-  "revision": "0.3.0",
+  "revision": "0.3.1",
   "description": "Interposer X, the passive silicon interposer of the fictional process X. Illustrative only: it describes no real process and cannot be fabricated.",
   "dbu_um": 0.001,
   "manufacturing_grid_um": 0.005,
@@ -22,7 +22,7 @@
     "variants": {
       "base": {
         "path": "libs.tech/adk/routing/interposer_x.routing_tech.json",
-        "sha256": "22d0abb69da5572986b942f1e1aedc8e220ff902359d4b1925368838a4e82eab"
+        "sha256": "79f055156d7bbece39540758d0954b51d548d7eb36d45690cd9fd92cc1c2502d"
       }
     }
   },

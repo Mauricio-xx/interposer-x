@@ -45,6 +45,9 @@ What was not done, on any of the three:
   the rule deck, the fill (metal added to even out its density) and the seal ring (a closed metal frame along
   the edge) for B; the current limits for C. The rule deck exists, the
   manifest does not name it.
+- A layout export that takes the interposer from its kit, as the KiCad export of the design flow does, refuses
+  them. It needs the outer connection, and the form of `technology.json` knows only wire bonds for it. These
+  kits reach the outside through balls on the back.
 - They have no board template for KiCad, and no layer file for KLayout. Each kit's page lists its layers.
 - Their bumps and pillars name no die technology, and a flow that looks for one mounts no die on them.
 - Nothing was simulated: no signal, no heat, no warpage.
