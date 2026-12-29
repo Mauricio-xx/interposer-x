@@ -18,6 +18,7 @@ fetch adk-tools ADK-Tools 495fb569a840fe0e978b6c308120cf89defa7116
 fetch interposer-pnr interposer-pnr 3f150343109217af1af6a959203220d67148383d
 fetch packaging-flow packaging-flow bf881d02c57974ff749dae1b04323a6f0b946f16
 fetch chiplet-flow chiplet-die-flow 3f80526e4bf565aff5818441d5ce6041af108b02
+fetch gds_to_kicad gds2kicad adbfdced31aa54aa5058228816f780c828620320
 fetch assembly-lvs assembly-lvs b76234308196b5a24db187ce9468a67605259bf8
 T=$PWD/tools
 python3 -m venv "$T/venv"
