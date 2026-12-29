@@ -31,7 +31,7 @@ On each of them:
 
 ## What it does not show
 
-- **Development versions.** `get_tools.sh` names the commit of each tool. None of them is a release.
+- **Development versions.** None of the tools was at a release; [their commits](#the-tools) are below.
 - Nobody reviewed or signed the runs.
 - For the outline layer and the shape of the pads, the tools were extended with synthetic_rdl in mind. So its run does
   not show that a kit goes through with data alone. The kits also bring scripts: the rule deck and the adapter.
@@ -54,6 +54,26 @@ On each of them:
 | `test_two_frames.py` | Compares the system files with the dies, the kits and the wires |
 
 `pytest examples/two_frames_through_a_flow` runs the tests. They need none of the tools.
+
+## The tools
+
+The runs were made with these commits:
+
+| Repository | Commit | What it does here |
+| --- | --- | --- |
+| chiplet-system-spec | `234afb36335213c5145ce659af49f672eebdb86b` | The format of the system file and its reader |
+| packaging-flow | `bf881d02c57974ff749dae1b04323a6f0b946f16` | The flow, which starts all the others |
+| chiplet-die-flow | `3f80526e4bf565aff5818441d5ce6041af108b02` | Draws the pad frames |
+| interposer-pnr | `3f150343109217af1af6a959203220d67148383d` | The router, on top of OpenROAD |
+| Chiplets-KiCad-Plugin | `90fdf121962e46e75f2610d3143871b9db7ceae9` | Writes the layout of the interposer and of the assembly |
+| gds2kicad | `adbfdced31aa54aa5058228816f780c828620320` | Draws the schematic of the system |
+| IHP-Open-ADK | `34f899432f4af433b32ad7897790bcdf5e531acc` | The assembly checks |
+| assembly-lvs | `b76234308196b5a24db187ce9468a67605259bf8` | Compares the drawn connections with the intended ones |
+| ADK-Tools | `495fb569a840fe0e978b6c308120cf89defa7116` | Names the versions of OpenROAD, KLayout and the design kit, and starts the interposer's DRC |
+
+`get_tools.sh` also names the git tree of each, which stands for the content of all its files, and stops when what it
+fetched has another tree. So you can tell that you hold the tools of these runs, also where a repository gives them
+under another commit.
 
 ## Running
 
