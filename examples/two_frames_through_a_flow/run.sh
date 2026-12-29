@@ -21,7 +21,10 @@ for program in git nix klayout; do
     command -v "$program" > /dev/null || stop "The program $program is not on PATH"
 done
 [ "$(klayout -v)" = "KLayout 0.30.5" ] || stop "KLayout 0.30.5 is needed, and $(command -v klayout) is $(klayout -v)"
-[ -x "$T/venv/bin/interposer-pnr" ] || stop "The router is not in $T/venv"
+for tool in venv/bin/interposer-pnr venv/bin/packaging-flow bin/chiplet-die-flow bin/chiplet-export bin/adk-verify-carrier-drc \
+    bin/adk-drc bin/assembly-lvs; do
+    [ -x "$T/$tool" ] || stop "$T/$tool is not there or cannot be started"
+done
 echo "openroad  $(readlink -f "$OPENROAD")  $("$OPENROAD" -version)"
 echo "klayout  $(readlink -f "$(command -v klayout)")  $(klayout -v)"
 echo "router  $T/venv/bin/interposer-pnr  commit $(git -C "$T/interposer-pnr" rev-parse HEAD)"

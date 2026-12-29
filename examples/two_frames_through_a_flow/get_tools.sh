@@ -42,6 +42,6 @@ start() {  # <command> <line>: a command that starts its tool from the checkout
 PY=$T/venv/bin/python3
 start adk-drc "exec '$PY' '$T/adk/klayout/drc/run_drc.py'"
 start chiplet-export "exec env -u PYTHONPATH '$PY' '$T/chiplet_kicad_plugin/plugins/chiplet_export/chiplet_export_cli.py'"
-start assembly-lvs "PYTHONPATH='$T/assembly-lvs/src' exec '$PY' -m assembly_lvs.cli"
+start assembly-lvs "PYTHONPATH='$T/assembly-lvs/src' exec '$PY' -m assembly_lvs"
 start chiplet-die-flow "PYTHONPATH='$T/chiplet-flow/src' exec '$PY' -m chiplet_die_flow.die_cli"
-cp "$T/adk-tools/bin/adk-verify-carrier-drc" "$T/bin/"
+install -m 755 "$T/adk-tools/bin/adk-verify-carrier-drc" "$T/bin/"
