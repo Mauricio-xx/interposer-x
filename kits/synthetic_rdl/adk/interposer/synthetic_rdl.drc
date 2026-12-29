@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Synthetic organic layers kit, four copper metals in polymer under moulded dies, without a substrate. Invented: it describes no real process and cannot be fabricated.
 
-raise "This kit states its own distances between dies, and this check was started without them. Give the kit's file with --assembly-rules. If this ADK does not know that option, use a newer ADK." unless defined?(kit_assembly_rules) && kit_assembly_rules
+raise "This kit states its own distances between dies, and this check was started without them. Give the kit's file with --assembly-rules. If this ADK does not know that option, use a newer ADK." unless defined?(kit_assembly_rules) && kit_assembly_rules  # Without that file the ADK's own drc_rules would hold.
 
 # What the assembly checks take as the place of a pillar: the under-bump metal
 # (631/0, the pillar's own width) over an opening of the top cover (630/0).
