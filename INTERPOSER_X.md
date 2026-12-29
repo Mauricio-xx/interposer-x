@@ -64,7 +64,7 @@ files with each other.
 | `libs.tech/klayout/tech/` | Layer sheet, `.lyp`, `.lyt` and the rule deck with its runner |
 | `libs.tech/klayout/python/interposer_x_pycells/` | `InterposerX` cell library: bondpad, bumppad, sealring |
 | `libs.tech/klayout/python/*.py` | Two modules for a tool that writes a layout from a board, copied unchanged, see `COPIED.md` there; nothing in this repository uses them |
-| `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py` |
+| `libs.tech/kicad/` | KiCad board, project and rules template, written by `tools/kicad_template.py`, which does the same for another kit with `--kit` |
 | `libs.tech/chiplet_studio/stackup_fragments/` | 3D stack fragment of the solder bump, for the viewer Chiplet Studio |
 | `manifest/interconnect_methods.json` | The ways to join a die to the interposer; here one, the `x_sbump` solder bump |
 | `adk/` | Two short scripts (adapters) that give the assembly rules the layers and limits of this kit, and their registry |

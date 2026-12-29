@@ -3,14 +3,25 @@
 import hashlib
 import json
 import re
+import runpy
 import shutil
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 
 import pytest
 
 from check_numbers import check_numbers
 
-from kit_cases import CASES
+from kit_cases import CASES, KITS
+
+ROOT = KITS.parent
+PACKAGES = [case for case in CASES.values() if case.for_a_flow]
+
+
+@pytest.fixture(params=PACKAGES, ids=lambda case: case.name)
+def package(request):
+    """A kit whose manifest describes a package a design flow can take."""
+    return request.param
 
 
 def _json(path):
@@ -151,6 +162,8 @@ def test_every_file_names_the_same_layers(case):
         entries = {e["emitter_name"]: (e["gds_layer"], e["gds_datatype"]) for e in routing["routing_layers"] + routing["vias"]}
         assert entries.items() <= layers.items()
         assert {name: _pair(purposes["NET"]) for name, purposes in routing["gds_layermap"].items()} == entries
+        metals = {name: _pair(purposes["PIN"]) for name, purposes in routing["gds_layermap"].items() if "PIN" in purposes}
+        assert metals == ({m["emitter_name"]: (m["gds_layer"], 2) for m in routing["routing_layers"]} if case.for_a_flow else {})
         assert [_pair(pair) for pair in routing["attachment"]["ubm_opening_layers"]] == [layers["FrontOpen"], layers["UBM"]]
         surface = next(m["emitter_name"] for m in routing["routing_layers"] if m["abstract_name"] == routing["attachment"]["attachment_surface_layer"])
         assert surface == case.kit.die_metal and routing["attachment"]["fab_anchor_id"] == case.kit.bump["fab_anchor"]
@@ -190,6 +203,59 @@ def test_the_method_and_its_files_agree(case):
     assert said == {"index": entry["gds_layer"], "type": entry["gds_datatype"], "z": 0, "height": body["height"]}
 
 
+def _sheet(case):
+    """name.purpose of each layer in the kit's layer file, with its GDS pair."""
+    sheet = ET.parse(case.folder / case.manifest["layer_properties"]["lyp"]).getroot()
+    return {entry.findtext("name"): _pair(entry.findtext("source")) for entry in sheet.findall("properties")}
+
+
+def test_the_package_names_the_layers_it_uses(package):
+    """The layer file has the drawn layers and the pin layer of each metal, and no other; a die may use none of them."""
+    sheet = _sheet(package)
+    pins = {f"{name}.pin": _pair(purposes["PIN"]) for name, purposes in package.kit.tech["gds_layermap"].items() if "PIN" in purposes}
+    assert sheet == {f"{name}.drawing": pair for name, pair in package.kit.layers.items()} | pins
+    assert [tuple(pair) for pair in package.manifest["occupied_pairs"]["pairs"]] == sorted(sheet.values())
+    assert package.manifest["occupied_pairs"]["measured_by"] == "kits/tests/test_files.py::test_the_package_names_the_layers_it_uses"
+    assert f"{package.manifest['outline_layer']}.drawing" in sheet
+
+
+def test_the_package_states_the_shapes_its_cell_draws(package):
+    drawn = {layer: {"square": "square", "round": "circle"}[form] for layer, form, *_ in package.kit.shapes("front_pad")}
+    landing = package.manifest["attach"]["landings"][package.kit.method]
+    assert landing == {"pad_metal_shape": drawn[package.kit.die_metal], "passivation_opening_shape": drawn["FrontOpen"]}
+    assert drawn["UBM"] == drawn["FrontOpen"]  # the package states one shape for both
+
+
+def test_the_package_names_its_adapters_and_its_root(package):
+    assert package.manifest["adapters"] == {"interposer": package.name, "interconnect": package.kit.method}
+    root = _json(package.folder / "adk/registry.json")["roots"][package.name]
+    assert (package.folder / "adk" / root).resolve() == package.folder
+
+
+def test_every_kit_with_a_runner_has_the_same_one(package):
+    runner = package.folder / package.manifest["drc"]["runner"]
+    assert runner.read_bytes() == (ROOT / "libs.tech/klayout/tech/drc/run_drc.py").read_bytes()
+
+
+def test_the_kicad_template_is_the_one_the_tool_writes(package):
+    main = runpy.run_path(str(ROOT / "tools/kicad_template.py"))["main"]
+    assert main(["--kit", str(package.folder), "--check"]) == 0
+    names = {path.relative_to(package.folder).as_posix() for path in (package.folder / "libs.tech/kicad").iterdir()}
+    assert set(package.manifest["kicad_template"].values()) == names
+
+
+def test_the_package_check_passes_the_sets_a_flow_needs(package):
+    """Set C needs current limits, which the kit does not state. The balls are the one thing the check says it did not look at."""
+    library = pytest.importorskip("chiplet_format_io.technology_package", reason="chiplet_format_io is not installed")
+    if not hasattr(library, "read_landing"):
+        pytest.skip("this chiplet_format_io does not read packages of 2.x")
+    report = library.check_package(package.folder)
+    assert (report.passes("A"), report.passes("B")) == (True, True)
+    assert [finding.message_id for finding in report.findings["C"]] == ["PACKAGE_MEMBER_ABSENT"]
+    assert [note.message_id for note in report.notes] == ["PACKAGE_EXTERNAL_NOT_DESCRIBED"]
+
+
+@pytest.mark.parametrize("case", [case for case in CASES.values() if not case.for_a_flow], ids=lambda case: case.name)
 def test_the_package_check_names_what_the_kit_does_not_have(case):
     """The released check of technology packages passes none of its three sets: seven parts are missing, and nothing else is wrong."""
     package = pytest.importorskip("chiplet_format_io.technology_package", reason="chiplet_format_io is not installed")

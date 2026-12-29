@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Rule deck of the synthetic organic layers kit, an invented process. No rule value
 # stands here: all come from the kit's JSON files.
-#   klayout -b -r synthetic_rdl.drc -rd input=<layout> [-rd report=<file.lyrdb>] [-rd package=<folder>]
+# Run it through run_drc.py, or directly:
+#   klayout -b -r synthetic_rdl.drc -rd input=<layout> [-rd topcell=<cell>] [-rd report=<file.lyrdb>] [-rd threads=<n>] [-rd package=<folder>]
 # Whether the dies fit the mold body is no matter of a layout and is not checked here.
 
 require 'json'
@@ -15,8 +16,9 @@ tol   = rule["round_allowance"]
 grid = tech["identity"]["manufacturing_grid_um"]
 near = 2 * grid  # corners lie on the grid, so two round shapes may stand this much nearer than their centres say
 
-source($input)
+$topcell ? source($input, $topcell) : source($input)
 report("Synthetic organic layers kit", File.expand_path($report || "#{File.basename($input, ".*")}_drc.lyrdb"))
+threads($threads.to_i) if $threads
 
 name = {}
 layer = {}
@@ -99,10 +101,13 @@ drawn = layer.reject { |n, _| n == "Outline" || n == "Text" }.values
 drawn.inject(:+).not(outline).output("OUT.a", "OUT.a : Every shape lies inside the outline")
 (outline.count == 1 ? polygon_layer : extent).output("OUT.b", "OUT.b : The layout has exactly one outline")
 (drawn + [outline]).map { |l| l.ongrid(grid.um) }.inject(:+).output("GRID.a", "GRID.a : Every corner is on the #{grid} um grid")
-known = (tech["routing_layers"] + tech["vias"]).map { |l| "#{l["gds_layer"]}/#{l["gds_datatype"]}" } + extra["layers"].values
+known = tech["gds_layermap"].values.flat_map(&:values) + extra["layers"].values  # drawn layers and the pin layer of each metal
 strange = polygon_layer
 source.layout.layer_infos.each do |i|
   gds = "#{i.layer}/#{i.datatype}"
   strange += input(i.layer, i.datatype) unless known.include?(gds)
 end
 strange.output("LAY.a", "LAY.a : Every shape is on a layer of the kit")
+
+# Read by the runner and by a flow: without it the check has no verdict.
+puts "DRC check complete for interposer backend layers"

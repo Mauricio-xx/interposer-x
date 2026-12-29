@@ -720,6 +720,22 @@
    "used_in": [
     "facts.json#/facts/17/value"
    ]
+  },
+  "die_gap": {
+   "value": 100.0,
+   "kind": "invented",
+   "says": "smallest distance between two dies in the mold; no value taken from a source",
+   "used_in": [
+    "libs.tech/adk/assembly_rules.json#/rules/ASM_b"
+   ]
+  },
+  "die_area": {
+   "value": 10000.0,
+   "kind": "invented",
+   "says": "smallest area of a die, a square of 100 um; the number IHP-Open-ADK uses, stated because a kit's own file is used whole",
+   "used_in": [
+    "libs.tech/adk/assembly_rules.json#/rules/ASM_e"
+   ]
   }
  }
 }

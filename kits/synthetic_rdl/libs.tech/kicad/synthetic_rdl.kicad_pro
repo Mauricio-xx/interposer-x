@@ -1,0 +1,13 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.001
+      }
+    }
+  },
+  "meta": {
+    "filename": "synthetic_rdl.kicad_pro",
+    "version": 3
+  }
+}

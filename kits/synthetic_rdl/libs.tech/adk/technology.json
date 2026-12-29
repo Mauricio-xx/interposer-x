@@ -1,14 +1,18 @@
 {
   "schema": "technology-package",
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "id": "synthetic_rdl",
   "roles": [
     "carrier"
   ],
-  "revision": "0.0.1",
+  "revision": "0.1.0",
   "description": "Synthetic organic layers kit, four copper metals in polymer under moulded dies, without a substrate. Invented: it describes no real process and cannot be fabricated.",
   "dbu_um": 0.001,
   "manufacturing_grid_um": 0.005,
+  "layer_properties": {
+    "lyp": "libs.tech/klayout/tech/synthetic_rdl.lyp",
+    "lyt": "libs.tech/klayout/tech/synthetic_rdl.lyt"
+  },
   "routing": {
     "accepted": {
       "major": 1,
@@ -18,17 +22,120 @@
     "variants": {
       "wires": {
         "path": "libs.tech/adk/routing/synthetic_rdl.wires.routing_tech.json",
-        "sha256": "c016094a59ae34a177d33bfdfce7dfaca2dae27deb53fcf24a501c75e635b333"
+        "sha256": "b2856672c4ea38e302119de8e674acc6c59b878b364f57d6ceaa869806aea9c1"
       }
     }
   },
   "stack": {
     "path": "libs.tech/synthetic_rdl_stack.json"
   },
+  "outline_layer": "Outline",
   "attach": {
     "side": "top",
     "methods": [
       "r_pillar"
-    ]
+    ],
+    "landings": {
+      "r_pillar": {
+        "pad_metal_shape": "square",
+        "passivation_opening_shape": "circle"
+      }
+    }
+  },
+  "external": {
+    "not_described": "Balls on M1, the lowest metal, 240 um across and 500 um from centre to centre."
+  },
+  "adapters": {
+    "interposer": "synthetic_rdl",
+    "interconnect": "r_pillar"
+  },
+  "assembly_rules": {
+    "path": "libs.tech/adk/assembly_rules.json"
+  },
+  "occupied_pairs": {
+    "state": "measured",
+    "pairs": [
+      [
+        551,
+        36
+      ],
+      [
+        610,
+        0
+      ],
+      [
+        610,
+        2
+      ],
+      [
+        611,
+        0
+      ],
+      [
+        612,
+        0
+      ],
+      [
+        612,
+        2
+      ],
+      [
+        613,
+        0
+      ],
+      [
+        614,
+        0
+      ],
+      [
+        614,
+        2
+      ],
+      [
+        615,
+        0
+      ],
+      [
+        616,
+        0
+      ],
+      [
+        616,
+        2
+      ],
+      [
+        630,
+        0
+      ],
+      [
+        631,
+        0
+      ],
+      [
+        632,
+        0
+      ],
+      [
+        633,
+        0
+      ],
+      [
+        634,
+        0
+      ]
+    ],
+    "measured_by": "kits/tests/test_files.py::test_the_package_names_the_layers_it_uses"
+  },
+  "drc": {
+    "main_deck": "libs.tech/klayout/tech/drc/synthetic_rdl.drc",
+    "deck_folder": "libs.tech/klayout/tech/drc",
+    "runner": "libs.tech/klayout/tech/drc/run_drc.py"
+  },
+  "fill": "none",
+  "seal_ring": "none",
+  "kicad_template": {
+    "board": "libs.tech/kicad/synthetic_rdl.kicad_pcb",
+    "project": "libs.tech/kicad/synthetic_rdl.kicad_pro",
+    "rules": "libs.tech/kicad/synthetic_rdl.kicad_dru"
   }
 }

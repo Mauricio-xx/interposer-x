@@ -1,0 +1,30 @@
+(version 1)
+# Synthetic organic layers kit: minimum width and space per metal, from synthetic_rdl.wires.routing_tech.json.
+
+(rule "M1 width"
+	(layer "B.Cu")
+	(constraint track_width (min 0.004mm)))
+(rule "M1 space"
+	(layer "B.Cu")
+	(constraint clearance (min 0.004mm)))
+
+(rule "M2 width"
+	(layer "In2.Cu")
+	(constraint track_width (min 0.004mm)))
+(rule "M2 space"
+	(layer "In2.Cu")
+	(constraint clearance (min 0.004mm)))
+
+(rule "M3 width"
+	(layer "In1.Cu")
+	(constraint track_width (min 0.004mm)))
+(rule "M3 space"
+	(layer "In1.Cu")
+	(constraint clearance (min 0.004mm)))
+
+(rule "M4 width"
+	(layer "F.Cu")
+	(constraint track_width (min 0.004mm)))
+(rule "M4 space"
+	(layer "F.Cu")
+	(constraint clearance (min 0.004mm)))

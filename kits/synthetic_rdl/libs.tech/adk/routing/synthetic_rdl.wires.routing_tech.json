@@ -2,7 +2,7 @@
   "schema_version": "1.3.0",
   "identity": {
     "name": "synthetic_rdl",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "dbu_um": 0.001,
     "manufacturing_grid_um": 0.005,
     "redistributable": true,
@@ -140,16 +140,20 @@
   },
   "gds_layermap": {
     "M1": {
-      "NET": "610/0"
+      "NET": "610/0",
+      "PIN": "610/2"
     },
     "M2": {
-      "NET": "612/0"
+      "NET": "612/0",
+      "PIN": "612/2"
     },
     "M3": {
-      "NET": "614/0"
+      "NET": "614/0",
+      "PIN": "614/2"
     },
     "M4": {
-      "NET": "616/0"
+      "NET": "616/0",
+      "PIN": "616/2"
     },
     "V1": {
       "NET": "611/0"

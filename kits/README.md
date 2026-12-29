@@ -28,28 +28,31 @@ done with it, on each of the three kits:
 It has one die. So for the assembly rules the tests draw small layouts of two dies, with bumps and balls and
 without wires. On each of the three kits:
 
-- the assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK) v2026.12.1, without
-  a change to them, accept a good assembly of two dies and find the planted faults. Six of their seven
+- the assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK), v2026.12.1 for the first
+  two kits and a development version for synthetic_rdl, accept a good assembly of two dies and find the planted
+  faults. Six of their seven
   rules ran. The seventh, ASM.g, is the distance from a die to a wire-bond pad; these kits have no such
   pad, and the checks report the rule as not applicable.
 
-What was not done, on any of the three:
+What was not done:
 
 - **No kit here went through a chiplet design flow.** The example was routed and drawn with the
   scripts in `tools/`.
-- They are not complete packages. The package check of
+- synthetic_si_tsv and synthetic_glass are not complete packages. The package check of
   [chiplet-system-spec](https://github.com/IHP-GmbH/chiplet-system-spec) v2026.12.1 has three sets: for
-  geometry and assembly (A), for automated design (B) and for analysis (C). The kits pass none of them.
+  geometry and assembly (A), for automated design (B) and for analysis (C). These two pass none of them.
   Seven entries are missing in `technology.json`: the layer sheet, the outer connection (how the
   interposer is joined to the outside) and the occupied layer pairs (the GDS numbers the kit uses) for A;
   the rule deck, the fill (metal added to even out its density) and the seal ring (a closed metal frame along
   the edge) for B; the current limits for C. The rule deck exists, the
   manifest does not name it.
+- synthetic_rdl has these entries, without the current limits. It is written in version 2.0 of the package
+  format, which no released tool reads yet, and it says of its balls only that they are there.
 - A layout export that takes the interposer from its kit, as the KiCad export of the design flow does, refuses
-  them. It needs the layer sheet, which can be added, and the outer connection, for which the form of
-  `technology.json` knows only wire bonds. These kits reach the outside through balls on the back.
-- They have no board template for KiCad, and no layer file for KLayout. Each kit's page lists its layers.
-- Their bumps and pillars name no die technology, and a flow that looks for one mounts no die on them.
+  all three. It needs the layer sheet, which the first two could add, and the outer connection. Version 1 of the
+  package format knows only wire bonds there, and these kits reach the outside through balls on the back.
+- The first two have no board template for KiCad, and no layer file for KLayout. Each kit's page lists its layers.
+- Their bumps name no die technology, and a flow that looks for one mounts no die on them.
 - Nothing was simulated: no signal, no heat, no warpage.
 - The assembly checks see the edges of the dies and the bumps under them. They see no through via, no
   wire and no ball. A fault in those is for the kit's own deck or for the net check.

@@ -30,6 +30,7 @@
       "description": "Copper pillar on the top metal (invented kit)",
       "vendor": "none, invented",
       "fab_anchor": "r_pillar_anchor",
+      "die_processes": ["sg13g2"],
       "body_diameter_um": 20.0,
       "layers_3d": [
         "RPillar"

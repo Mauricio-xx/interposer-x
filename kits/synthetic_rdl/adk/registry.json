@@ -4,5 +4,8 @@
   "adapters": {
     "synthetic_rdl": "interposer/synthetic_rdl.drc",
     "r_pillar": "interconnect/r_pillar.drc"
+  },
+  "roots": {
+    "synthetic_rdl": ".."
   }
 }

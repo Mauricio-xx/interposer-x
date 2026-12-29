@@ -1,5 +1,5 @@
 (version 1)
-# Interposer X (fictional process X): minimum width and space per metal, from interposer_x.routing_tech.json.
+# Interposer X: minimum width and space per metal, from interposer_x.routing_tech.json.
 
 (rule "M1 width"
 	(layer "B.Cu")

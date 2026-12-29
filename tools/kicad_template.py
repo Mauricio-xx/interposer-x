@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Write the Interposer X KiCad template from the stack and the routing descriptor.
+"""Write the KiCad template of a kit from the stack and the routing descriptor its manifest names.
 
-    python tools/kicad_template.py [--check]
+    python tools/kicad_template.py [--kit FOLDER] [--check]
 
-The board's copper layers carry the process metal names (M1 on B.Cu up to TM
+The kit is Interposer X unless --kit names the folder of another one. The board's
+copper layers carry the process metal names (the lowest on B.Cu up to the top one
 on F.Cu, as the descriptor's kicad_copper_layer says), its stackup is the
 physical stack in mm, and the rules file holds each metal's minimum width and
 space. With --check nothing is written and the exit status says whether the
@@ -16,12 +17,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STACK = ROOT / "libs.tech/interposer_x_stack.json"
-DESCRIPTOR = ROOT / "libs.tech/adk/routing/interposer_x.routing_tech.json"
-KICAD = ROOT / "libs.tech/kicad"
-NAME = "interposer_x"
-# KiCad layer ids of the copper layers, top to bottom.
-COPPER_IDS = {"F.Cu": 0, "In1.Cu": 4, "In2.Cu": 6, "B.Cu": 2}
 USER_LAYERS = """\t\t(5 "F.SilkS" user "F.Silkscreen")
 \t\t(1 "F.Mask" user)
 \t\t(17 "Dwgs.User" user "User.Drawings")
@@ -38,29 +33,47 @@ def _mm(um):
     return f"{um / 1000:.7g}"
 
 
-def _copper():
+def _copper_id(kicad):
+    """The number KiCad gives a copper layer: F.Cu 0, B.Cu 2, In1.Cu 4, In2.Cu 6 and so on."""
+    return {"F.Cu": 0, "B.Cu": 2}.get(kicad) if not kicad.startswith("In") else 2 * int(kicad[2:-3]) + 2
+
+
+class Kit:
+    """What the template takes from the kit in ``folder``."""
+
+    def __init__(self, folder):
+        manifest = json.loads((folder / "libs.tech/adk/technology.json").read_text())
+        routing = manifest["routing"]
+        self.name, self.title = manifest["id"], manifest["description"].split(",")[0]
+        self.descriptor = folder / routing["variants"][routing["default_variant"]]["path"]
+        self.stack = json.loads((folder / manifest["stack"]["path"]).read_text())
+        self.metals = json.loads(self.descriptor.read_text())["routing_layers"]
+
+
+def _copper(kit):
     """(kicad layer, metal, zmin, zmax), top to bottom."""
-    stack = json.loads(STACK.read_text())
+    stack = kit.stack
     z = {m["name"]: (m["zmin_um"], m["zmax_um"]) for m in stack["beol"]["metals"]}
-    layers = json.loads(DESCRIPTOR.read_text())["routing_layers"]
-    rows = [(l["kicad_copper_layer"], l["emitter_name"], *z[l["emitter_name"]]) for l in layers]
-    return stack, sorted(rows, key=lambda row: -row[2])
+    rows = [(l["kicad_copper_layer"], l["emitter_name"], *z[l["emitter_name"]]) for l in kit.metals]
+    return sorted(rows, key=lambda row: -row[2])
 
 
-def board():
-    stack, copper = _copper()
+def board(kit):
+    stack, copper = kit.stack, _copper(kit)
     dielectric = stack["beol"]["dielectric"]
     substrate = stack["substrate"]
-    lines = ["(kicad_pcb", "\t(version 20241229)", '\t(generator "interposer_x_kicad_template")',
+    lines = ["(kicad_pcb", "\t(version 20241229)", f'\t(generator "{kit.name}_kicad_template")',
              "\t(general", f"\t\t(thickness {_mm(substrate['thickness_um'] + stack['beol']['attachment_surface_z_um'])})",
              "\t)", '\t(paper "A4")', "\t(layers"]
-    lines += [f'\t\t({COPPER_IDS[kicad]} "{kicad}" signal "{metal}")' for kicad, metal, _, _ in copper]
+    lines += [f'\t\t({_copper_id(kicad)} "{kicad}" signal "{metal}")' for kicad, metal, _, _ in copper]
     lines += [USER_LAYERS.rstrip("\n"), "\t)", "\t(setup", "\t\t(stackup"]
-    # Each copper layer sits on the oxide down to the next metal's top, the
-    # lowest one on the base oxide down to the substrate.
+    # Each copper layer sits on the dielectric down to the next metal's top, the
+    # lowest one on what is left down to the substrate.
     tops_below = [row[3] for row in copper[1:]] + [0.0]
     for i, ((kicad, _, zmin, zmax), next_top) in enumerate(zip(copper, tops_below), 1):
         lines += [f'\t\t\t(layer "{kicad}"', '\t\t\t\t(type "copper")', f"\t\t\t\t(thickness {_mm(zmax - zmin)})", "\t\t\t)"]
+        if zmin == next_top:
+            continue  # the lowest metal may lie on the substrate itself
         lines += [f'\t\t\t(layer "dielectric {i}"', '\t\t\t\t(type "prepreg")', f"\t\t\t\t(thickness {_mm(zmin - next_top)} locked)",
                   f'\t\t\t\t(material "{dielectric["material"]}")', f"\t\t\t\t(epsilon_r {dielectric['epsilon_r']:g})",
                   f"\t\t\t\t(loss_tangent {dielectric['loss_tangent']:g})", "\t\t\t)"]
@@ -75,9 +88,9 @@ def board():
     return "\n".join(lines) + "\n"
 
 
-def rules():
-    lines = ["(version 1)", f"# Interposer X (fictional process X): minimum width and space per metal, from {DESCRIPTOR.name}.", ""]
-    for layer in json.loads(DESCRIPTOR.read_text())["routing_layers"]:
+def rules(kit):
+    lines = ["(version 1)", f"# {kit.title}: minimum width and space per metal, from {kit.descriptor.name}.", ""]
+    for layer in kit.metals:
         kicad, metal = layer["kicad_copper_layer"], layer["emitter_name"]
         lines += [f'(rule "{metal} width"', f'\t(layer "{kicad}")',
                   f"\t(constraint track_width (min {_mm(layer['min_width_um'])}mm)))",
@@ -86,21 +99,24 @@ def rules():
     return "\n".join(lines)
 
 
-def project():
+def project(kit):
     return json.dumps({"board": {"design_settings": {"defaults": {"board_outline_line_width": 0.001}}},
-                       "meta": {"filename": f"{NAME}.kicad_pro", "version": 3}}, indent=2) + "\n"
+                       "meta": {"filename": f"{kit.name}.kicad_pro", "version": 3}}, indent=2) + "\n"
 
 
-FILES = {f"{NAME}.kicad_pcb": board, f"{NAME}.kicad_dru": rules, f"{NAME}.kicad_pro": project}
+FILES = {"kicad_pcb": board, "kicad_dru": rules, "kicad_pro": project}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--kit", type=Path, default=ROOT, help="folder of the kit (default: Interposer X)")
     parser.add_argument("--check", action="store_true", help="compare, do not write")
     args = parser.parse_args(argv)
-    stale = []
-    for name, make in FILES.items():
-        path, text = KICAD / name, make()
+    kit, folder, stale = Kit(args.kit), args.kit / "libs.tech/kicad", []
+    folder.mkdir(exist_ok=True)
+    for suffix, make in FILES.items():
+        name = f"{kit.name}.{suffix}"
+        path, text = folder / name, make(kit)
         if args.check:
             if not path.exists() or path.read_text() != text:
                 stale.append(name)

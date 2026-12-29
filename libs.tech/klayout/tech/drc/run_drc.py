@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Run the Interposer X DRC deck on a layout and summarise the report.
+"""Run the rule deck beside this file on a layout and summarise the report.
 
     python run_drc.py --path layout.gds [--topcell TOP] [--report out.lyrdb]
     python run_drc.py --path layout.gds --topcell TOP --run_dir folder [--threads N]
@@ -10,7 +10,7 @@ elsewhere.
 
 Exit status: 0 when the layout is clean, 1 when a rule fired, 2 when the deck
 could not run, did not come to its end, or its report could not be read.
-KLayout must be on PATH.
+KLayout must be on PATH. Every kit of this repository with a runner has this same file.
 """
 
 import argparse
@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-DECK = Path(__file__).resolve().parent / "interposer_x.drc"
+(DECK,) = Path(__file__).resolve().parent.glob("*.drc")
 TIMEOUT_S = 600
 #: The deck prints it after its last rule.
 COMPLETE = "DRC check complete for interposer backend layers"
@@ -69,7 +69,7 @@ def main(argv=None):
     try:
         counts = run(args.path, report, args.topcell, args.threads)
     except (OSError, subprocess.SubprocessError, ET.ParseError, AttributeError) as error:
-        print(f"interposer_x DRC did not run: {error}", file=sys.stderr)
+        print(f"{DECK.stem} DRC did not run: {error}", file=sys.stderr)
         return 2
     for rule, count in sorted(counts.items()):
         print(f"{rule}: {count}")

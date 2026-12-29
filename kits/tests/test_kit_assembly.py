@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The assembly checks of IHP-Open-ADK on each kit, with the ADK as it was released.
+"""The assembly checks of IHP-Open-ADK on each kit, without a change to them.
 
 They see the edges of the dies and the bumps under them. They see no through
 via, no metal and no ball, and they have no wire-bond pads to check (ASM.g). The kit gives them its registry and two adapters.
+A kit that states its own distances needs an ADK that takes them.
 Needs a checkout of the ADK, named by ADK_ROOT.
 """
 import json
@@ -15,6 +16,7 @@ import xml.etree.ElementTree as ET
 import klayout.db as db
 import pytest
 
+from kit_cases import CASES
 from rule_check import clean_environment, read_report
 
 pytestmark = pytest.mark.adk
@@ -55,18 +57,44 @@ class Assembly:
         return folder / "assembly.gds"
 
 
-def assembly_check(adk, folder, kit, gds, work, interconnect=True):
+OWN = [case for case in CASES.values() if case.assembly_rules]
+
+
+def _takes_own_rules(adk):
+    return "--assembly-rules" in (adk / "klayout/drc/run_drc.py").read_text()
+
+
+@pytest.fixture
+def case(case, adk):
+    if case.assembly_rules and not _takes_own_rules(adk):
+        pytest.skip(f"{case.name} states its own distances between dies, and the ADK at ADK_ROOT does not take them")
+    return case
+
+
+def _least_distance(case):
+    """The smallest distance between two dies that the checks take for this kit."""
+    return json.loads(case.assembly_rules.read_text())["rules"]["ASM_b"] if case.assembly_rules else 200.0
+
+
+def _run(adk, folder, kit, gds, work, *more):
     env = {**clean_environment(work), "ADK_REGISTRY_DIR": str(folder / "adk"), "XDG_CONFIG_HOME": str(work / "xdg")}
     command = [sys.executable, str(adk / "klayout/drc/run_drc.py"), "--path", str(gds), "--interposer-adapter", kit.name,
-               "--report", str(work / "assembly.lyrdb"), "--run_dir", str(work / "run"), "--threads", "1"]
-    command += ["--interconnect-adapter", kit.method] if interconnect else []
-    run = subprocess.run(command, env=env, cwd=work, capture_output=True, text=True, timeout=300)
+               "--report", str(work / "assembly.lyrdb"), "--run_dir", str(work / "run"), "--threads", "1", *more]
+    return subprocess.run(command, env=env, cwd=work, capture_output=True, text=True, timeout=300)
+
+
+def assembly_check(adk, folder, kit, gds, work, interconnect=True):
+    rules = json.loads((folder / "libs.tech/adk/technology.json").read_text()).get("assembly_rules")
+    more = ["--interconnect-adapter", kit.method] if interconnect else []
+    more += ["--assembly-rules", str(folder / rules["path"])] if rules else []
+    run = _run(adk, folder, kit, gds, work, *more)
     assert (work / "assembly.lyrdb").exists(), run.stdout + run.stderr
-    rules, markers = read_report(work / "assembly.lyrdb")
+    _, markers = read_report(work / "assembly.lyrdb")
     assert run.returncode == (1 if markers else 0), run.stdout + run.stderr
-    assert ("IXN.b" in rules) == interconnect
     described = {c.findtext("name").strip("'"): c.findtext("description") for c in ET.parse(work / "assembly.lyrdb").getroot().findall("categories/category")}
-    assert {rule for rule, text in described.items() if "not applicable" in text} == {"ASM.g"}  # no wire-bond pads in these kits
+    applied = {rule for rule, text in described.items() if "not applicable" not in text}
+    assert "ASM.g" in described and "ASM.g" not in applied  # no wire-bond pads in these kits
+    assert ("IXN.b" in applied) == interconnect
     return markers
 
 
@@ -89,13 +117,24 @@ def test_a_good_assembly_is_clean(adk, case, assembly, tmp_path):
     assert assembly_check(adk, case.folder, case.kit, assembly.write(tmp_path), tmp_path) == {}
 
 
-@pytest.mark.parametrize("space, rule", [(-100, "ASM.a"), (100, "ASM.b")], ids=["dies overlap", "dies too close"])
-def test_two_dies(adk, case, assembly, tmp_path, space, rule):
-    shift = GAP - space
+@pytest.mark.parametrize("space, markers", [(lambda least: -least, {"ASM.a": 1}), (lambda least: least - 1, {"ASM.b": 1}), (lambda least: least, {})],
+                         ids=["dies overlap", "dies too close", "dies at the smallest distance"])
+def test_two_dies(adk, case, assembly, tmp_path, space, markers):
+    shift = GAP - space(_least_distance(case))
     x0, y0, x1, y1 = assembly.right
     assembly.dies = [assembly.left, (x0 - shift, y0, x1 - shift, y1)]
     assembly.draw_dies_and_balls()
-    assert assembly_check(adk, case.folder, case.kit, assembly.write(tmp_path), tmp_path) == {rule: 1}
+    assert assembly_check(adk, case.folder, case.kit, assembly.write(tmp_path), tmp_path) == markers
+
+
+@pytest.mark.parametrize("own", OWN, ids=lambda case: case.name)
+def test_own_distances_are_never_left_out_in_silence(adk, own, tmp_path):
+    """Started without the kit's file, an ADK of any version stops and names what is missing."""
+    assembly = Assembly(own.kit)
+    assembly.draw_dies_and_balls()
+    run = _run(adk, own.folder, own.kit, assembly.write(tmp_path), tmp_path, "--interconnect-adapter", own.kit.method)
+    assert run.returncode != 0 and not (tmp_path / "assembly.lyrdb").exists()
+    assert "--assembly-rules" in run.stdout + run.stderr
 
 
 def test_a_die_too_small(adk, case, assembly, tmp_path):

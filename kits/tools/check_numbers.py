@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 MATHS = {"pi": math.pi, "tan": math.tan, "round": round, "__builtins__": {}}
-NAMES = re.compile(r"/(gds_layer|gds_datatype|index|type|major|min_minor)$")  # numbers that are names or versions, not values
+NAMES = re.compile(r"/(gds_layer|gds_datatype|index|type|major|min_minor|occupied_pairs/pairs/\d+/\d)$")  # numbers that are names or versions, not values
 ADAPTER_VALUE = re.compile(r"interconnect_rules\['(\w+)'\]\s*=\s*([\d.]+)\s*(#.*)?")
 EXAMPLE = "example"
 

@@ -3,6 +3,15 @@
 The versions below are releases of this repository and of Interposer X. The kits in `kits/` have a revision of
 their own.
 
+## Not released yet
+
+- synthetic_rdl, revision 0.1.0, is described as a package that a design flow can take: layer file, KiCad template,
+  runner of its rule deck, pin layers, outline layer, the shape of its pads, and its own distance between dies,
+  100 um. Its manifest uses version 2.0 of the package format; no released tool reads it yet.
+- The assembly checks must take the kit's distances, so IHP-Open-ADK v2026.12.1 refuses synthetic_rdl.
+- One DRC runner and one tool for the KiCad template serve every kit. For Interposer X nothing changes but the
+  comment on top of its KiCad rules file.
+
 ## 0.3.1
 
 No layer, rule or limit changed.
