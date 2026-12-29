@@ -1,12 +1,15 @@
 #!/bin/bash
 # SPDX-License-Identifier: Apache-2.0
 # Fetch the tools the two designs were run with into tools/ and install them there. FROM names another place for the
-# repositories, such as a folder of clones. python3 is Python 3.11 or newer.
+# repositories, by its address or as the full path of a folder with bare clones, such as ADK-Tools.git. python3 is Python
+# 3.11 or newer.
 set -eu
 cd "$(dirname "$0")"
+[ ! -e tools ] || { echo "$PWD/tools is there already. Remove it first to fetch the tools again." >&2; exit 2; }
 FROM=${FROM:-https://github.com/IHP-GmbH}
-# The folder, the repository, the commit to fetch and the git tree in it. The tree names the content of all files, so
-# another commit with the same tree holds the same tool.
+# The folder in which the flow looks for the tool, the repository, the commit to fetch and the git tree in it. The tree
+# names the content of all files. When a repository gives the same files under another commit, write that commit here and
+# leave the tree: the check below then tells whether it is the same tool.
 TOOLS="
 chiplet-spec chiplet-system-spec 234afb36335213c5145ce659af49f672eebdb86b 21be8a64b6d55d098df8694e84d0ac8cc532446e
 adk IHP-Open-ADK 34f899432f4af433b32ad7897790bcdf5e531acc dfc8e9f6e924f2d423d40f53d0ee68d48edebed4

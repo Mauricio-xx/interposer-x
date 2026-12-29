@@ -6,3 +6,5 @@ __pycache__/
 *.lyrdb
 /clean.gds
 examples/*/tools/
+/out_x/
+/out_rdl/

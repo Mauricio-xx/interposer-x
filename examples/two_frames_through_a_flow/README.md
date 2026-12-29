@@ -9,11 +9,11 @@ The other examples were drawn with scripts of this repository. These two designs
 flow, from one system file to the comparison of the drawn connections with the intended ones (assembly LVS).
 
 **You cannot run this yet.** Some of the tools are not public, and those that are public do not have these commits
-in a release. When they are open, the commands below run it again.
+in a release. When they are open, this page will say so, and the commands below run the designs again.
 
 ## What was run
 
-| | Interposer X | synthetic_rdl |
+| | `interposer_x` | `synthetic_rdl` |
 | --- | --- | --- |
 | Nets, two of them supplies | 17 | 17 |
 | Distance between the dies | 150 um | 120 um |
@@ -26,7 +26,7 @@ On each of them:
 - the rules of ihp-sg13g2 found nothing on the two dies;
 - the kit's own rule deck found nothing on the interposer: 34 rules for Interposer X, 33 for synthetic_rdl;
 - the assembly checks of [IHP-Open-ADK](https://github.com/IHP-GmbH/IHP-Open-ADK), with the distance that the kit
-  states, found nothing. The 200 um that they take without a kit's word would refuse both designs;
+  states, found nothing. The 200 um that they ask for when a kit states no distance would refuse both designs;
 - the assembly LVS found the connections of the system file, and no others.
 
 ## What it does not show
@@ -50,8 +50,9 @@ On each of them:
 | `admission.json` | Why these two dies may be used although no circuit was checked |
 | `wires/` | The wires and vias that the router gave |
 | `get_tools.sh` | Fetches the tools at their commits and installs them in `tools/` |
-| `run.sh` | Takes one design through the flow and compares its wires with those in `wires/` |
-| `test_two_frames.py` | Compares the system files with the dies, the kits and the wires |
+| `run.sh` | Takes one design through the flow and compares its results with those kept here |
+| `check_status.py` | The results that the checks of a run have to give |
+| `test_two_frames.py` | Compares the system files with the dies, the kits, the wires and this page |
 
 `pytest examples/two_frames_through_a_flow` runs the tests. They need none of the tools.
 
@@ -72,8 +73,8 @@ The runs were made with these commits:
 | ADK-Tools | `495fb569a840fe0e978b6c308120cf89defa7116` | Names the versions of OpenROAD, KLayout and the design kit, and starts the interposer's DRC |
 
 `get_tools.sh` also names the git tree of each, which stands for the content of all its files, and stops when what it
-fetched has another tree. So you can tell that you hold the tools of these runs, also where a repository gives them
-under another commit.
+fetched has another tree. When a repository gives the same files under another commit, that commit goes into
+`get_tools.sh`, and the tree still tells that the tool is the one of these runs.
 
 ## Running
 
@@ -106,12 +107,14 @@ examples/two_frames_through_a_flow/run.sh synthetic_rdl out_rdl
 ```
 
 `run.sh` first prints which OpenROAD, KLayout, router and design kit it uses. It stops with a sentence when one of them
-is missing. Each run takes one to two minutes and writes everything into the new folder it is given. Then it should
-print:
+is missing or is not the one that ADK-Tools names. Each run takes one to two minutes and writes everything into the new
+folder it is given. Then it should print:
 
 1. `the flow ended with exit 26`: the run is finished, without a review, and not every check has a result;
 2. a table of the checks. PASS for the DRC of both dies, of the interposer and of the assembly, and for the LVS of the
    assembly. NOT_DECLARED for the LVS of both dies, for the reason above;
-3. `verify-status ended with exit 13`, for the same reason;
-4. `{"nets_kept": 17, "nets_new": 17, "different": []}`: every net has the wires kept here. Another version of
-   OpenROAD may choose others.
+3. `the checks have the results that the README lists`;
+4. `{"nets_kept": 17, "nets_new": 17, "different": []}`: every net has the wires kept here.
+
+`run.sh` ends with exit 0 only when all four hold. To run a design on another kit, put its `.chiplet` file here under the
+name of the kit's folder in `kits/`, and the wires of its first run into `wires/`.
